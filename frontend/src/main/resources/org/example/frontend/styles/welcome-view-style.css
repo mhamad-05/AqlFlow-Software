@@ -1,0 +1,107 @@
+/* ==========================================
+   WELCOME VIEW STYLE SHEET — AQLFLOW ✨
+   ========================================== */
+
+/* ---------- THEME VARIABLES ---------- */
+.root {
+    -fx-accent: #0078D7;              /* Primary blue */
+    -fx-text-fill: #1C1C1E;           /* Main text color */
+    -fx-bg-color: #F5F7FA;            /* Light background */
+    -fx-muted-text: #6E6E73;          /* Subtle gray text */
+}
+
+/* ---------- ROOT CONTAINER ---------- */
+.welcome-root {
+    -fx-alignment: center;
+    -fx-padding: 40;
+    -fx-spacing: 20;
+    -fx-background-radius: 12;
+    -fx-background-color: -fx-bg-color; /* safe background */
+}
+
+/* ---------- APP BRAND ---------- */
+.app-name {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-accent;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 5, 0, 0, 2);
+}
+
+.app-tagline {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 16px;
+    -fx-text-fill: -fx-muted-text;
+}
+
+/* ---------- SLIDE SHOW ---------- */
+.slide-frame {
+    -fx-background-color: rgba(0,0,0,0.05);
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0, 0, 4);
+    -fx-alignment: center;
+}
+
+.hero-image {
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 15, 0, 0, 4);
+}
+
+/* ---------- NAV BUTTONS ---------- */
+.slide-nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-accent;
+    -fx-font-size: 18px;
+    -fx-cursor: hand;
+    -fx-padding: 6 10;
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.slide-nav-btn:hover {
+    -fx-background-color: #339DFF;
+    -fx-text-fill: white;
+}
+
+/* ---------- DOT INDICATORS ---------- */
+.dot-active {
+    -fx-text-fill: -fx-accent;
+    -fx-font-size: 14px;
+}
+.dot-inactive {
+    -fx-text-fill: -fx-muted-text;
+    -fx-font-size: 14px;
+}
+
+/* ---------- PROCEED BUTTON ---------- */
+.proceed-btn {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 30;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 6, 0, 0, 2);
+}
+
+.proceed-btn:hover {
+    -fx-background-color: #0062B3; /* slightly darker */
+    -fx-translate-y: -2;
+}
+
+.proceed-hint {
+    -fx-text-fill: -fx-muted-text;
+    -fx-font-size: 12px;
+    -fx-font-family: "Segoe UI";
+}
+
+/* ---------- RESPONSIVE BEHAVIOR ---------- */
+@media screen and (max-width: 800px) {
+    .hero-image {
+        -fx-fit-width: 600;
+    }
+}

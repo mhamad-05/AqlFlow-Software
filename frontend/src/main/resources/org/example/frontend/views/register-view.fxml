@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.frontend.controller.RegisterController"
+      alignment="CENTER"
+      spacing="24.0">
+
+    <!-- Page padding -->
+    <padding>
+        <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+    </padding>
+
+    <!-- Header / Branding -->
+    <VBox alignment="CENTER" spacing="4.0">
+        <Label fx:id="registerTitle"
+               text="Create Your Company Account"
+               styleClass="auth-title"/>
+        <Label text="Set up your workspace. Invite your team later."
+               styleClass="auth-subtitle"
+               wrapText="true"/>
+    </VBox>
+
+    <!-- =========================
+         Company Information Block
+         ========================= -->
+    <VBox spacing="12.0">
+
+        <!-- Company Name Field -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                <image>
+                    <Image url="@../images/company.gif"/>
+                </image>
+            </ImageView>
+            <TextField fx:id="companyNameField"
+                       promptText="Company Name"/>
+        </HBox>
+
+        <!-- Industry Field -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                <image>
+                    <Image url="@../images/lock.gif"/>
+                </image>
+            </ImageView>
+            <TextField fx:id="industryField"
+                       promptText="Industry (e.g. SaaS, Finance, Retail)"/>
+        </HBox>
+
+        <!-- Company Size Dropdown -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                <image>
+                    <Image url="@../images/team.gif"/>
+                </image>
+            </ImageView>
+        </HBox>
+
+        <!-- Phone Number -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                <image>
+                    <Image url="@../images/phone.gif"/>
+                </image>
+            </ImageView>
+            <TextField fx:id="phoneField"
+                       promptText="Company Phone (+1 555 0100)"/>
+        </HBox>
+
+        <!-- Website -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                <image>
+                    <Image url="@../images/web.gif"/>
+                </image>
+            </ImageView>
+            <TextField fx:id="websiteField"
+                       promptText="Company Website (https://...)"/>
+        </HBox>
+    </VBox>
+
+    <!-- Divider -->
+    <Separator prefWidth="320.0"/>
+
+    <!-- =========================
+         Account Owner / Admin Info
+         ========================= -->
+    <VBox spacing="12.0">
+
+        <!-- Work Email -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                <image>
+                    <Image url="@../images/email.gif"/>
+                </image>
+            </ImageView>
+            <TextField fx:id="emailField"
+                       promptText="Work Email Address"/>
+        </HBox>
+
+        <!-- Password -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                <image>
+                    <Image url="@../images/lock.gif"/>
+                </image>
+            </ImageView>
+            <PasswordField fx:id="passwordField"
+                           promptText="Password"/>
+        </HBox>
+
+        <!-- Confirm Password -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                <image>
+                    <Image url="@../images/lock.gif"/>
+                </image>
+            </ImageView>
+            <PasswordField fx:id="confirmPasswordField"
+                           promptText="Confirm Password"/>
+        </HBox>
+    </VBox>
+
+    <!-- Terms Checkbox -->
+    <CheckBox fx:id="termsCheckBox"
+              wrapText="true"
+              text="I agree to the Terms of Service &amp; Privacy Policy"/>
+
+    <!-- Submit Button -->
+    <Button fx:id="registerButton"
+            text="Create Account"
+            styleClass="primary-btn"
+            onAction="#register"/>
+
+    <!-- Footer: Back to Login -->
+    <HBox alignment="CENTER" spacing="5.0">
+        <Label text="Already have an account?"/>
+        <Hyperlink fx:id="loginLink"
+                   text="Login"
+                   onAction="#switchToLoginView"/>
+    </HBox>
+
+</VBox>
