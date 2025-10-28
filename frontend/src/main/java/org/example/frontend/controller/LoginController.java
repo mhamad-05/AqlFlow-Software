@@ -10,6 +10,7 @@ import javafx.scene.control.TextField;
 import org.example.frontend.theme.ThemeManager;
 import org.example.frontend.util.SceneManager;
 import org.example.frontend.util.Scenes;
+import org.example.frontend.client.AuthClient;
 
 import java.io.IOException;
 
@@ -33,9 +34,14 @@ public class LoginController {
 
     @FXML
     private void handleLogin() {
-        // Placeholder for authentication integration
-        System.out.printf("Login attempt: %s (remember=%s)%n",
-                emailField.getText(), rememberMeCheckBox.isSelected());
+        boolean loggedIn = AuthClient.login(emailField.getText(), passwordField.getText());
+        if(loggedIn) {
+            try {
+                SceneManager.switcher(Scenes.welcome());
+            } catch (IOException e) {
+                throw new RuntimeException("Unable to open register view", e);
+            }
+        }
     }
 
     @FXML

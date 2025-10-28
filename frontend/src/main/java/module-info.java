@@ -2,6 +2,7 @@ module org.example.frontend {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.graphics;
+    requires java.sql;
 
 
     // 👇 Add this if not already there

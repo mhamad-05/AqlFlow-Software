@@ -21,11 +21,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class WelcomeController {
 
     private static final double SLIDE_WIDTH = 1280;
     private static final double SLIDE_HEIGHT = 720;
-
+    private static final String image1 = "org/example/frontend/images/imageSlide1.jpg";
+    private static final String image2 = "org/example/frontend/images/imageSlide2.jpg";
+    private static final String image3 = "org/example/frontend/images/imageSlide3.jpg";
     @FXML
     private ImageView heroImage;
     @FXML
@@ -91,13 +94,23 @@ public class WelcomeController {
 
     private void buildSlides() {
         slides.clear();
-        slides.add(createSlide("Automate workflows", "Orchestrate approvals and tasks with drag-and-drop builders.",
-                Color.web("#2563EB"), Color.web("#60A5FA")));
-        slides.add(createSlide("Monitor performance", "Dashboards keep teams aligned with real-time insights.",
-                Color.web("#7C3AED"), Color.web("#A855F7")));
-        slides.add(createSlide("Collaborate instantly", "Bring conversations, docs, and data into one workspace.",
-                Color.web("#10B981"), Color.web("#34D399")));
+
+        // Load your static image files from resources
+        slides.add(loadImage("/org/example/frontend/images/imageSlide1.png"));
+        slides.add(loadImage("/org/example/frontend/images/imageSlide2.png"));
+        slides.add(loadImage("/org/example/frontend/images/imageSlide3.png"));
     }
+
+    private Image loadImage(String path) {
+        try {
+            return new Image(getClass().getResource(path).toExternalForm(), SLIDE_WIDTH, SLIDE_HEIGHT, true, true);
+        } catch (NullPointerException e) {
+            System.err.println("⚠️ Image not found: " + path);
+            // return a fallback image to avoid crash
+            return new WritableImage((int) SLIDE_WIDTH, (int) SLIDE_HEIGHT);
+        }
+    }
+
 
     private void buildDots() {
         dotContainer.getChildren().clear();
@@ -122,7 +135,7 @@ public class WelcomeController {
         themeToggleButton.setText(ThemeManager.isDarkMode() ? "\uD83C\uDF1E" : "🌙");
         themeToggleButton.setAccessibleText(ThemeManager.isDarkMode() ? "Switch to light theme" : "Switch to dark theme");
     }
-
+/*
     private Image createSlide(String title, String description, Color primary, Color secondary) {
         Canvas canvas = new Canvas(SLIDE_WIDTH, SLIDE_HEIGHT);
         GraphicsContext gc = canvas.getGraphicsContext2D();
@@ -148,4 +161,5 @@ public class WelcomeController {
         canvas.snapshot(null, snapshot);
         return snapshot;
     }
+    */
 }
