@@ -55,7 +55,7 @@ public final class Scenes {
                 .resizable(true)
                 .backgroundColor(Color.gray(0.5))
                 .theme(ThemeManager.getBaseStylesheet())
-                .css(REGISTER_CSS)
+                .css(HOME_CSS)
                 .withTransition("fade", Duration.millis(250))
                 .build();
     }

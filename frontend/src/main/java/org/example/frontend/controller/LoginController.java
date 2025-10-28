@@ -60,7 +60,7 @@ public class LoginController {
                 SceneManager.switcher(Scenes.home());
 
             } catch (IOException e) {
-                throw new RuntimeException("Unable to open register view", e);
+                throw new RuntimeException("Unable to open home view", e);
             }
         }
     }

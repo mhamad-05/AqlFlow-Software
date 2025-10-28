@@ -6,6 +6,7 @@ module org.example.frontend {
     requires java.prefs;
 
 
+
     // 👇 Add this if not already there
     opens org.example.frontend to javafx.fxml;
     opens org.example.frontend.controller to javafx.fxml;
