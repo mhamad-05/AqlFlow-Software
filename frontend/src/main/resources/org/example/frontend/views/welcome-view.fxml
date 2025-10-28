@@ -1,61 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.layout.*?>
-
-<?import javafx.scene.control.*?>
-
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.image.ImageView?>
-<BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.example.frontend.controller.WelcomeController"
-            prefWidth="960.0" prefHeight="600.0"
-            styleClass="welcome-root">
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-    <!-- TOP: Brand and tagline -->
-    <top>
-        <VBox alignment="CENTER" spacing="4.0" BorderPane.alignment="CENTER">
-            <Label text="AqlFlow" styleClass="app-name"/>
-            <Label text="Modern Company Management, Simplified." styleClass="app-tagline"/>
-        </VBox>
-    </top>
-
-    <!-- CENTER: Slideshow and indicators -->
-    <center>
-        <VBox alignment="CENTER" spacing="16.0" BorderPane.alignment="CENTER">
-            <!-- 16:9 container -->
-            <StackPane styleClass="slide-frame">
-                <!-- current slide image -->
-                <ImageView fx:id="heroImage"
-                           preserveRatio="true"
-                           fitWidth="800.0" fitHeight="450.0"
-                           pickOnBounds="true"
-                           styleClass="hero-image"/>
-                <!-- you can also overlay text badges here if you want -->
-            </StackPane>
-
-            <!-- controls under the image -->
-            <HBox alignment="CENTER" spacing="16.0">
-                <Button fx:id="prevBtn" text="◀" styleClass="slide-nav-btn"/>
-                <HBox fx:id="dotContainer" alignment="CENTER" spacing="6.0">
-                    <!-- dots will be Labels like ● / ○ that you can update in controller -->
-                    <Label text="●" styleClass="dot-active"/>
-                    <Label text="○" styleClass="dot-inactive"/>
-                    <Label text="○" styleClass="dot-inactive"/>
-                </HBox>
-                <Button fx:id="nextBtn" text="▶" styleClass="slide-nav-btn"/>
-            </HBox>
-        </VBox>
-    </center>
-
-    <!-- BOTTOM: Proceed CTA -->
-    <bottom>
-        <VBox alignment="CENTER" spacing="8.0" BorderPane.alignment="CENTER">
-            <Button fx:id="proceedBtn"
-                    text="Get Started"
-                    styleClass="proceed-btn"/>
-            <Label text="Continue to login / signup"
-                   styleClass="proceed-hint"/>
-        </VBox>
-    </bottom>
-</BorderPane>
-
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.frontend.controller.WelcomeController"
+           prefHeight="720.0" prefWidth="1280.0"
+           styleClass="scene-root">
+    <children>
+        <BorderPane maxWidth="960.0" prefWidth="960.0" styleClass="welcome-root">
+            <top>
+                <VBox alignment="CENTER" spacing="6.0" BorderPane.alignment="CENTER">
+                    <Label text="AqlFlow" styleClass="app-name"/>
+                    <Label text="Modern Company Management, Simplified." styleClass="app-tagline"/>
+                </VBox>
+            </top>
+            <center>
+                <VBox alignment="CENTER" spacing="24.0" BorderPane.alignment="CENTER">
+                    <StackPane styleClass="slide-frame">
+                        <ImageView fx:id="heroImage"
+                                   fitHeight="450.0" fitWidth="800.0"
+                                   pickOnBounds="true"
+                                   preserveRatio="true"
+                                   styleClass="hero-image"/>
+                    </StackPane>
+                    <HBox alignment="CENTER" spacing="18.0">
+                        <Button fx:id="prevBtn"
+                                mnemonicParsing="false"
+                                text="◀"
+                                styleClass="slide-nav-btn"/>
+                        <HBox fx:id="dotContainer" alignment="CENTER" spacing="10.0"/>
+                        <Button fx:id="nextBtn"
+                                mnemonicParsing="false"
+                                text="▶"
+                                styleClass="slide-nav-btn"/>
+                    </HBox>
+                </VBox>
+            </center>
+            <bottom>
+                <VBox alignment="CENTER" spacing="10.0" BorderPane.alignment="CENTER">
+                    <Button fx:id="proceedBtn"
+                            mnemonicParsing="false"
+                            onAction="#handleProceed"
+                            styleClass="proceed-btn"
+                            text="Get Started"/>
+                    <Label text="Continue to login / signup"
+                           styleClass="proceed-hint"/>
+                </VBox>
+            </bottom>
+        </BorderPane>
+        <Button fx:id="themeToggleButton"
+                mnemonicParsing="false"
+                onAction="#handleThemeToggle"
+                styleClass="theme-toggle-button"
+                text="🌙"
+                StackPane.alignment="BOTTOM_LEFT">
+            <StackPane.margin>
+                <Insets bottom="24.0" left="24.0"/>
+            </StackPane.margin>
+        </Button>
+    </children>
+</StackPane>

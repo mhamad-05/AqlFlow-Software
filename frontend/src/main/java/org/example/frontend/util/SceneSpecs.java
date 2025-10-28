@@ -113,7 +113,12 @@ public class SceneSpecs {
         public Builder backgroundColor(Color color) { this.backgroundColor = color; return this; }
         public Builder theme(String stylesheet) { this.themeStylesheet = stylesheet; return this; }
         public Builder css(String path) { this.customCssPath = path; return this; }
-        public Builder withTransition(String type, Duration duration) { this.enableTransition = true; this.transitionType = type; this.transitionDuration = duration; return this; }
+        public Builder withTransition(String type, Duration duration) {
+            this.enableTransition = true;
+            this.transitionType = type;
+            this.transitionDuration = duration;
+            return this;
+        }
         public Builder controllerData(Object data) { this.controllerData = data; return this; }
         public Builder onLoaded(Consumer<Object> callback) { this.onLoadedCallback = callback; return this; }
 
