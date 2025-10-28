@@ -3,6 +3,7 @@ module org.example.frontend {
     requires javafx.fxml;
     requires javafx.graphics;
     requires java.sql;
+    requires java.prefs;
 
 
     // 👇 Add this if not already there
