@@ -1,14 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
+<BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.example.frontend.controller.HomeController"
-            prefHeight="400.0" prefWidth="600.0">
-
-</AnchorPane>
+            prefHeight="720.0"
+            prefWidth="1280.0"
+            styleClass="home-root">
+    <stylesheets>
+        <URL value="@../styles/home-view-style.css"/>
+    </stylesheets>
+    <top>
+        <HBox fx:id="mainHeader"
+              alignment="CENTER_LEFT"
+              spacing="20.0"
+              BorderPane.alignment="CENTER"
+              styleClass="main-header">
+            <children>
+                <Label text="AqlFlow"
+                       styleClass="brand-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox alignment="CENTER_RIGHT" spacing="12.0" styleClass="header-actions">
+                    <children>
+                        <StackPane prefHeight="36.0"
+                                   prefWidth="36.0"
+                                   styleClass="user-avatar">
+                            <children>
+                                <Label text="JD"/>
+                            </children>
+                        </StackPane>
+                        <Button mnemonicParsing="false"
+                                text="🌙"
+                                styleClass="theme-switch"/>
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets bottom="12.0" left="16.0" right="16.0" top="12.0"/>
+            </padding>
+        </HBox>
+    </top>
+    <left>
+        <VBox fx:id="sidebar"
+              alignment="TOP_CENTER"
+              spacing="12.0"
+              BorderPane.alignment="CENTER"
+              styleClass="sidebar">
+            <padding>
+                <Insets bottom="24.0" left="18.0" right="18.0" top="24.0"/>
+            </padding>
+            <children>
+                <Label text="Main Dashboard"
+                       styleClass="sidebar-title"/>
+                <Button mnemonicParsing="false"
+                        text="Dashboard"
+                        styleClass="sidebar-button"/>
+                <Button mnemonicParsing="false"
+                        text="Projects"
+                        styleClass="sidebar-button"/>
+                <Button mnemonicParsing="false"
+                        text="HR"
+                        styleClass="sidebar-button"/>
+                <Button mnemonicParsing="false"
+                        text="Finance"
+                        styleClass="sidebar-button"/>
+                <Button mnemonicParsing="false"
+                        text="Settings"
+                        styleClass="sidebar-button"/>
+            </children>
+        </VBox>
+    </left>
+    <center>
+        <VBox alignment="TOP_LEFT"
+              spacing="18.0"
+              BorderPane.alignment="CENTER"
+              styleClass="content-area">
+            <padding>
+                <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
+            </padding>
+            <children>
+                <HBox fx:id="miniHeader"
+                      alignment="CENTER_LEFT"
+                      spacing="12.0"
+                      styleClass="mini-header">
+                    <children>
+                        <Label text="Dashboard Overview"
+                               styleClass="mini-header-title"/>
+                    </children>
+                    <padding>
+                        <Insets bottom="10.0" left="18.0" right="18.0" top="10.0"/>
+                    </padding>
+                </HBox>
+                <StackPane fx:id="sectionContainer"
+                           prefHeight="540.0"
+                           styleClass="section-container"/>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
