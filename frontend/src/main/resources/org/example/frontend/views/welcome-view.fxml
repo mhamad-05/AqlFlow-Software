@@ -51,8 +51,6 @@
                             onAction="#handleProceed"
                             styleClass="proceed-btn"
                             text="Get Started"/>
-                    <Label text="Continue to login / signup"
-                           styleClass="proceed-hint"/>
                 </VBox>
             </bottom>
         </BorderPane>

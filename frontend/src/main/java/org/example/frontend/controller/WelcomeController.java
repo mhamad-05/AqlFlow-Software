@@ -119,7 +119,7 @@ public class WelcomeController {
     }
 
     private void syncThemeToggleIcon() {
-        themeToggleButton.setText(ThemeManager.isDarkMode() ? "☀️" : "🌙");
+        themeToggleButton.setText(ThemeManager.isDarkMode() ? "\uD83C\uDF1E" : "🌙");
         themeToggleButton.setAccessibleText(ThemeManager.isDarkMode() ? "Switch to light theme" : "Switch to dark theme");
     }
 
