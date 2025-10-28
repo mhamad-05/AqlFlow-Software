@@ -2,8 +2,28 @@
 
 .root {
     -fx-font-family: "Inter", "Segoe UI", "Sans-Serif";
-    -fx-background-color: -color-bg-app;
-    -fx-text-fill: -color-text-primary;
+}
+
+.theme-light {
+    -fx-background-color: #F5F7FA;
+    -fx-base: #FFFFFF;
+    -fx-control-inner-background: #F8FAFC;
+    -fx-text-base-color: #0F172A;
+    -fx-text-fill: #0F172A;
+    -fx-accent: #2563EB;
+    -fx-focus-color: #2563EB;
+    -fx-faint-focus-color: rgba(37, 99, 235, 0.25);
+}
+
+.theme-dark {
+    -fx-background-color: #0F172A;
+    -fx-base: #111827;
+    -fx-control-inner-background: #111827;
+    -fx-text-base-color: #E2E8F0;
+    -fx-text-fill: #E2E8F0;
+    -fx-accent: #3B82F6;
+    -fx-focus-color: #3B82F6;
+    -fx-faint-focus-color: rgba(59, 130, 246, 0.35);
 }
 
 .scene-root {
@@ -11,51 +31,47 @@
 }
 
 .label {
-    -fx-text-fill: -color-text-primary;
-}
-
-.label.muted-text {
-    -fx-text-fill: -color-text-secondary;
+    -fx-text-fill: -fx-text-base-color;
 }
 
 .hyperlink {
-    -fx-text-fill: -color-accent;
+    -fx-text-fill: -fx-accent;
     -fx-font-weight: 600;
 }
 
 .hyperlink:visited {
-    -fx-text-fill: -color-accent;
+    -fx-text-fill: -fx-accent;
 }
 
 .text-input {
-    -fx-background-color: -color-input-bg;
-    -fx-text-fill: -color-text-primary;
+    -fx-background-color: -fx-control-inner-background;
+    -fx-text-fill: -fx-text-base-color;
     -fx-border-color: transparent;
     -fx-background-radius: 12;
     -fx-border-radius: 12;
     -fx-padding: 10 14;
-    -fx-effect: none;
+    -fx-effect: null;
 }
 
 .text-input:focused {
-    -fx-border-color: -color-accent;
+    -fx-border-color: -fx-accent;
     -fx-border-width: 1.5;
-    -fx-effect: dropshadow(gaussian, -color-shadow, 18, 0.32, 0, 6);
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.32), 18, 0.32, 0, 6);
 }
 
 .password-field.text-input {
-    -fx-highlight-fill: -color-accent;
+    -fx-highlight-fill: -fx-accent;
 }
 
 .primary-button {
-    -fx-background-color: -color-accent;
-    -fx-text-fill: -color-accent-contrast;
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: white;
     -fx-background-radius: 16;
     -fx-padding: 12 28;
     -fx-font-size: 15px;
     -fx-font-weight: 700;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, -color-shadow, 24, 0.35, 0, 8);
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.35), 24, 0.35, 0, 8);
 }
 
 .primary-button:hover {
@@ -67,11 +83,11 @@
 }
 
 .muted-check {
-    -fx-text-fill: -color-text-secondary;
+    -fx-text-fill: -fx-text-base-color;
 }
 
 .accent-link {
-    -fx-text-fill: -color-accent;
+    -fx-text-fill: -fx-accent;
     -fx-font-weight: 600;
 }
 
@@ -80,29 +96,59 @@
 }
 
 .muted-link {
-    -fx-text-fill: -color-text-secondary;
+    -fx-text-fill: -fx-text-base-color;
 }
 
 .muted-link:hover {
-    -fx-text-fill: -color-accent;
+    -fx-text-fill: -fx-accent;
 }
 
 .theme-toggle-button {
-    -fx-background-color: -color-bg-surface;
-    -fx-text-fill: -color-text-primary;
-    -fx-border-color: -color-border;
+    -fx-background-color: -fx-base;
+    -fx-text-fill: -fx-text-base-color;
     -fx-border-radius: 999;
     -fx-background-radius: 999;
     -fx-padding: 8 12;
     -fx-font-size: 16px;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, -color-shadow, 16, 0.24, 0, 4);
 }
 
-.theme-toggle-button:hover {
-    -fx-background-color: -color-bg-elevated;
+.theme-light .label.muted-text,
+.theme-light .muted-check,
+.theme-light .muted-link,
+.theme-light .proceed-hint,
+.theme-light .auth-hero-body,
+.theme-light .auth-subtitle,
+.theme-light .field-label {
+    -fx-text-fill: #475569;
+}
+
+.theme-dark .label.muted-text,
+.theme-dark .muted-check,
+.theme-dark .muted-link,
+.theme-dark .proceed-hint,
+.theme-dark .auth-hero-body,
+.theme-dark .auth-subtitle,
+.theme-dark .field-label {
+    -fx-text-fill: #CBD5F5;
+}
+
+.theme-light .theme-toggle-button {
+    -fx-border-color: #E2E8F0;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.24), 16, 0.24, 0, 4);
 }
 
 .theme-dark .theme-toggle-button {
-    -fx-text-fill: -color-accent-contrast;
+    -fx-border-color: #1F2937;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 16, 0.30, 0, 4);
+    -fx-text-fill: #E2E8F0;
+}
+
+.theme-dark .primary-button {
+    -fx-text-fill: #0B1120;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 24, 0.35, 0, 8);
+}
+
+.theme-dark .text-input:focused {
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.45), 18, 0.32, 0, 6);
 }
