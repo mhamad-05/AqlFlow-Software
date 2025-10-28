@@ -7,10 +7,24 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import java.io.IOException;
 
+import org.example.frontend.theme.ThemeManager;
+
 public class SceneManager {
-    private static final Stage stage = new Stage();
+    private static Stage stage;
+    private static boolean stageInitialized;
+
+    private SceneManager() {
+    }
+
+    public static void initialize(Stage primaryStage) {
+        stage = primaryStage;
+        stageInitialized = false;
+    }
 
     public static void switcher(SceneSpecs specs) throws IOException {
+        if (stage == null) {
+            throw new IllegalStateException("SceneManager.initialize must be called before switching scenes");
+        }
         FXMLLoader loader = new FXMLLoader(
                 SceneManager.class.getResource("/org/example/frontend/views/" + specs.getViewName() + ".fxml")
         );
@@ -19,15 +33,34 @@ public class SceneManager {
         scene.setFill(specs.getBackgroundColor());
 
         // Apply CSS or theme
-        if (specs.getThemeStylesheet() != null)
-            scene.getStylesheets().add(specs.getThemeStylesheet());
-        if (specs.getCustomCssPath() != null)
-            scene.getStylesheets().add(SceneManager.class.getResource(specs.getCustomCssPath()).toExternalForm());
+        String baseStylesheet = ThemeManager.getBaseStylesheet();
+        if (!scene.getStylesheets().contains(baseStylesheet)) {
+            scene.getStylesheets().add(baseStylesheet);
+        }
+        if (specs.getThemeStylesheet() != null) {
+            String stylesheet = specs.getThemeStylesheet();
+            String resolved = stylesheet.startsWith("/") || !stylesheet.contains(":/")
+                    ? SceneManager.class.getResource(stylesheet).toExternalForm()
+                    : stylesheet;
+            if (!scene.getStylesheets().contains(resolved)) {
+                scene.getStylesheets().add(resolved);
+            }
+        }
+        if (specs.getCustomCssPath() != null) {
+            String resolved = SceneManager.class.getResource(specs.getCustomCssPath()).toExternalForm();
+            if (!scene.getStylesheets().contains(resolved)) {
+                scene.getStylesheets().add(resolved);
+            }
+        }
 
         // Setup stage
-        stage.initStyle(specs.getStageStyle());
+        if (!stageInitialized) {
+            stage.initStyle(specs.getStageStyle());
+            stageInitialized = true;
+        }
         stage.setTitle(specs.getTitle());
         stage.setResizable(specs.isResizable());
+        stage.setFullScreen(specs.isFullscreen());
         stage.setScene(scene);
 
         // Pass data to controller (if needed)
@@ -50,6 +83,8 @@ public class SceneManager {
 
         // Show stage
         stage.show();
+
+        ThemeManager.applyTheme(scene);
 
         // Callback
         if (specs.getOnLoadedCallback() != null)

@@ -1,36 +1,45 @@
 package org.example.frontend.theme;
 
 import javafx.scene.Scene;
-import javafx.scene.paint.Color;
 import javafx.scene.layout.Region;
+import javafx.scene.paint.Color;
 
-public class ThemeManager {
+import java.net.URL;
+import java.util.Map;
+
+public final class ThemeManager {
+    private static final String BASE_STYLESHEET = "/org/example/frontend/styles/theme-base.css";
     private static boolean darkMode = false;
 
-    public static void applyTheme(Scene scene) {
-        Region root = (Region) scene.getRoot();
+    private ThemeManager() {
+    }
 
-        if (darkMode) {
-            root.setStyle(String.format("""
-                -fx-background-color: %s;
-                -fx-text-fill: %s;
-                -fx-accent: %s;
-            """,
-                    toHex(ColorConstants.DARK_BACKGROUND),
-                    toHex(ColorConstants.DARK_TEXT_PRIMARY),
-                    toHex(ColorConstants.DARK_ACCENT)
-            ));
-        } else {
-            root.setStyle(String.format("""
-                -fx-background-color: %s;
-                -fx-text-fill: %s;
-                -fx-accent: %s;
-            """,
-                    toHex(ColorConstants.LIGHT_BACKGROUND),
-                    toHex(ColorConstants.LIGHT_TEXT_PRIMARY),
-                    toHex(ColorConstants.LIGHT_ACCENT)
-            ));
+    public static String getBaseStylesheet() {
+        URL resource = ThemeManager.class.getResource(BASE_STYLESHEET);
+        if (resource == null) {
+            throw new IllegalStateException("Base theme stylesheet not found: " + BASE_STYLESHEET);
         }
+        return resource.toExternalForm();
+    }
+
+    public static void applyTheme(Scene scene) {
+        if (scene == null || !(scene.getRoot() instanceof Region root)) {
+            return;
+        }
+
+        Map<String, Color> palette = darkMode
+                ? ColorConstants.DARK_THEME_COLORS
+                : ColorConstants.LIGHT_THEME_COLORS;
+
+        StringBuilder styleBuilder = new StringBuilder();
+        palette.forEach((key, value) -> styleBuilder.append(key)
+                .append(": ")
+                .append(toRgba(value))
+                .append(";"));
+
+        root.setStyle(styleBuilder.toString());
+        root.getStyleClass().removeAll("theme-dark", "theme-light");
+        root.getStyleClass().add(darkMode ? "theme-dark" : "theme-light");
     }
 
     public static void toggleTheme(Scene scene) {
@@ -42,10 +51,11 @@ public class ThemeManager {
         return darkMode;
     }
 
-    private static String toHex(Color color) {
-        return String.format("#%02X%02X%02X",
-                (int) (color.getRed() * 255),
-                (int) (color.getGreen() * 255),
-                (int) (color.getBlue() * 255));
+    private static String toRgba(Color color) {
+        int red = (int) Math.round(color.getRed() * 255);
+        int green = (int) Math.round(color.getGreen() * 255);
+        int blue = (int) Math.round(color.getBlue() * 255);
+        int alpha = (int) Math.round(color.getOpacity() * 255);
+        return String.format("rgba(%d,%d,%d,%.3f)", red, green, blue, alpha / 255.0);
     }
 }
