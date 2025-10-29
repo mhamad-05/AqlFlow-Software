@@ -26,9 +26,9 @@ public class WelcomeController {
 
     private static final double SLIDE_WIDTH = 1280;
     private static final double SLIDE_HEIGHT = 720;
-    private static final String image1 = "org/example/frontend/images/imageSlide1.jpg";
-    private static final String image2 = "org/example/frontend/images/imageSlide2.jpg";
-    private static final String image3 = "org/example/frontend/images/imageSlide3.jpg";
+    private static final String image1 = "/org/example/frontend/images/imageSlide1.png";
+    private static final String image2 = "/org/example/frontend/images/imageSlide2.png";
+    private static final String image3 = "/org/example/frontend/images/imageSlide3.png";
     @FXML
     private ImageView heroImage;
     @FXML
@@ -96,9 +96,9 @@ public class WelcomeController {
         slides.clear();
 
         // Load your static image files from resources
-        slides.add(loadImage("/org/example/frontend/images/imageSlide1.png"));
-        slides.add(loadImage("/org/example/frontend/images/imageSlide2.png"));
-        slides.add(loadImage("/org/example/frontend/images/imageSlide3.png"));
+        slides.add(loadImage(image1));
+        slides.add(loadImage(image2));
+        slides.add(loadImage(image3));
     }
 
     private Image loadImage(String path) {
