@@ -65,19 +65,24 @@
             <children>
                 <Label text="Dashboard"
                        styleClass="sidebar-title"/>
-                <Button mnemonicParsing="false"
-                        text="Data Management"
+                <Button fx:id="dashboardNavButton"
+                        mnemonicParsing="false"
+                        text="Dashboard"
                         styleClass="sidebar-button"/>
                 <Button mnemonicParsing="false"
+                        fx:id="projectsNavButton"
                         text="Projects"
                         styleClass="sidebar-button"/>
-                <Button mnemonicParsing="false"
+                <Button fx:id="hrNavButton"
+                        mnemonicParsing="false"
                         text="HR"
                         styleClass="sidebar-button"/>
-                <Button mnemonicParsing="false"
+                <Button fx:id="financeNavButton"
+                        mnemonicParsing="false"
                         text="Finance"
                         styleClass="sidebar-button"/>
-                <Button mnemonicParsing="false"
+                <Button fx:id="settingsNavButton"
+                        mnemonicParsing="false"
                         text="Settings"
                         styleClass="sidebar-button"/>
             </children>
@@ -97,8 +102,14 @@
                       spacing="12.0"
                       styleClass="mini-header">
                     <children>
-                        <Label text="Dashboard Overview"
+                        <Label fx:id="miniHeaderTitle"
+                               text="Dashboard Overview"
                                styleClass="mini-header-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <HBox fx:id="miniTabsContainer"
+                              alignment="CENTER_LEFT"
+                              spacing="8.0"
+                              styleClass="mini-tabs-container"/>
                     </children>
                     <padding>
                         <Insets bottom="10.0" left="18.0" right="18.0" top="10.0"/>
