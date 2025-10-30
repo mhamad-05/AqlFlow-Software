@@ -13,12 +13,13 @@ import org.example.frontend.util.Scenes;
 import org.example.frontend.client.AuthClient;
 import java.io.IOException;
 import java.util.prefs.Preferences;
+import org.example.frontend.client.AuthClient;
 
 
 
 public class LoginController {
     private final Preferences prefs = Preferences.userNodeForPackage(LoginController.class);
-
+    private AuthClient authClient;
     @FXML
     private TextField emailField;
     @FXML
@@ -48,21 +49,10 @@ public class LoginController {
 
     @FXML
     private void handleLogin() {
-        boolean loggedIn = AuthClient.login(emailField.getText(), passwordField.getText());
-        if(loggedIn) {
-            try {
-                if(rememberMeCheckBox.isSelected()) {
-                    prefs.put(PREF_EMAIL_KEY, emailField.getText());
-                    prefs.put(PREF_PASS_KEY, passwordField.getText());
-                    prefs.putBoolean(PREF_REMEMBER_KEY, true);
-                }
-
-                SceneManager.switcher(Scenes.home());
-
-            } catch (IOException e) {
-                throw new RuntimeException("Unable to open home view", e);
-            }
-        }
+        authClient = new AuthClient();
+        String email = emailField.getText();
+        String password = passwordField.getText();
+        authClient.login(email, password);
     }
 
     @FXML

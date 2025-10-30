@@ -9,6 +9,8 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import org.example.frontend.client.AuthClient;
+import org.example.frontend.model.UserModel;
 import org.example.frontend.theme.ThemeManager;
 import org.example.frontend.util.SceneManager;
 import org.example.frontend.util.Scenes;
@@ -16,7 +18,7 @@ import org.example.frontend.util.Scenes;
 import java.io.IOException;
 
 public class RegisterController {
-
+    private AuthClient authClient;
     @FXML
     private ChoiceBox<String> companySizeChoice;
     @FXML
@@ -55,12 +57,9 @@ public class RegisterController {
 
     @FXML
     private void handleRegister() {
-        if (!termsCheckBox.isSelected()) {
-            termsCheckBox.requestFocus();
-            return;
-        }
-        System.out.printf("Registering %s (%s, %s users)%n",
-                companyNameField.getText(), industryField.getText(), companySizeChoice.getValue());
+        authClient = new AuthClient();
+
+        authClient.register(new UserModel("1", industryField.getText(), emailField.getText(), passwordField.getText(), "HR"));
     }
 
     @FXML
