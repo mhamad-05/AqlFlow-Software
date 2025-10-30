@@ -1,14 +1,30 @@
 package org.example.frontend.controller;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
 import org.example.frontend.theme.ThemeManager;
+
+import java.io.IOException;
 
 public class HomeController {
 
     @FXML
-    private Button themeToggleButton ;
+    private Button themeToggleButton;
 
+    @FXML
+    private StackPane mainSectionContainer;
+
+    @FXML
+    private HeaderController dynamicHeaderController;
+
+    // -------------------------------
+    // 🔘 THEME TOGGLING
+    // -------------------------------
     @FXML
     private void handleThemeToggle() {
         if (themeToggleButton.getScene() != null) {
@@ -19,6 +35,95 @@ public class HomeController {
 
     private void syncThemeToggleIcon() {
         themeToggleButton.setText(ThemeManager.isDarkMode() ? "☀️" : "🌙");
-        themeToggleButton.setAccessibleText(ThemeManager.isDarkMode() ? "Switch to light theme" : "Switch to dark theme");
+        themeToggleButton.setAccessibleText(
+                ThemeManager.isDarkMode() ? "Switch to light theme" : "Switch to dark theme");
+    }
+
+    // -------------------------------
+    // 🔘 MINI SECTION SWITCHER
+    // -------------------------------
+    public static void switchMiniSection(StackPane miniSectionContainer, String fxmlPath) {
+        try {
+            System.out.println("Switching to: " + fxmlPath);
+            FXMLLoader loader = new FXMLLoader(HomeController.class.getResource(fxmlPath));
+            Node sectionView = loader.load();
+            miniSectionContainer.getChildren().setAll(sectionView);
+            System.out.println("Loaded view: " + sectionView);
+        } catch (IOException e) {
+            e.printStackTrace();
+            Label fallback = new Label("Error loading section: " + fxmlPath);
+            miniSectionContainer.getChildren().setAll(fallback);
+        }
+    }
+
+    // -------------------------------
+    // 🔘 MAIN SECTION SWITCHER
+    // -------------------------------
+    private void switchSection(String fxmlPath, String title, String[] miniTabs) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+        Parent sectionContent = loader.load();
+
+        Object controller = loader.getController();
+
+        if (controller instanceof SectionController sectionController) {
+            // Inject the shared header
+            sectionController.injectHeader(dynamicHeaderController);
+
+            // Create header with callback to the section’s own handler
+            dynamicHeaderController.createHeader(title, miniTabs, sectionController::handleMiniTabClick);
+        } else {
+            // Fallback — just create header without callbacks
+            dynamicHeaderController.createHeader(title, miniTabs, tab -> {});
+        }
+
+        mainSectionContainer.getChildren().setAll(sectionContent);
+    }
+
+    // -------------------------------
+    // 🔘 NAVIGATION BUTTON HANDLERS
+    // -------------------------------
+    @FXML
+    public void switchToDataManagement() throws IOException {
+        switchSection(
+                "/org/example/frontend/views/data-management-view.fxml",
+                "Data Management",
+                new String[]{"Section1", "Section2", "Section3"}
+        );
+    }
+
+    @FXML
+    public void switchToProjects() throws IOException {
+        switchSection(
+                "/org/example/frontend/views/projects-view.fxml",
+                "Projects",
+                new String[]{"Section1", "Section2", "Section3"}
+        );
+    }
+
+    @FXML
+    public void switchToHR() throws IOException {
+        switchSection(
+                "/org/example/frontend/views/hr-view.fxml",
+                "HR",
+                new String[]{"Section1", "Section2", "Section3"}
+        );
+    }
+
+    @FXML
+    public void switchToFinance() throws IOException {
+        switchSection(
+                "/org/example/frontend/views/finance-view.fxml",
+                "Finance",
+                new String[]{"Section1", "Section2", "Section3"}
+        );
+    }
+
+    @FXML
+    public void switchToSettings() throws IOException {
+        switchSection(
+                "/org/example/frontend/views/settings-view.fxml",
+                "Settings",
+                new String[]{"Section1", "Section2", "Section3","Section4"}
+        );
     }
 }

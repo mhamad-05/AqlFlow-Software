@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.frontend.controller.HeaderController"
+      alignment="CENTER_LEFT"
+      spacing="12.0"
+      styleClass="mini-header">
+
+    <padding>
+        <Insets top="10" bottom="10" left="16" right="16"/>
+    </padding>
+
+    <children>
+        <Label fx:id="headerLabel" text="" styleClass="mini-header-title"/>
+        <HBox fx:id="miniTabsContainer" spacing="10" alignment="CENTER_LEFT">
+
+        </HBox>
+    </children>
+</HBox>

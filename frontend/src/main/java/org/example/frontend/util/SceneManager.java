@@ -2,6 +2,7 @@ package org.example.frontend.util;
 
 import javafx.animation.FadeTransition;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -90,4 +91,15 @@ public class SceneManager {
         if (specs.getOnLoadedCallback() != null)
             specs.getOnLoadedCallback().accept(controller);
     }
+    public static Node loadPartial(String fxmlPath) {
+        try {
+            FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource(fxmlPath));
+            Node node = loader.load();
+            return node;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
 }

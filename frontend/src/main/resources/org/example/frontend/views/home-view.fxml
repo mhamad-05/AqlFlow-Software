@@ -67,19 +67,24 @@
                        styleClass="sidebar-title"/>
                 <Button mnemonicParsing="false"
                         text="Data Management"
-                        styleClass="sidebar-button"/>
+                        styleClass="sidebar-button"
+                        onAction="#switchToDataManagement"/>
                 <Button mnemonicParsing="false"
                         text="Projects"
-                        styleClass="sidebar-button"/>
+                        styleClass="sidebar-button"
+                        onAction="#switchToProjects"/>
                 <Button mnemonicParsing="false"
                         text="HR"
-                        styleClass="sidebar-button"/>
+                        styleClass="sidebar-button"
+                        onAction="#switchToHR"/>
                 <Button mnemonicParsing="false"
                         text="Finance"
-                        styleClass="sidebar-button"/>
+                        styleClass="sidebar-button"
+                        onAction="#switchToFinance"/>
                 <Button mnemonicParsing="false"
                         text="Settings"
-                        styleClass="sidebar-button"/>
+                        styleClass="sidebar-button"
+                        onAction="#switchToSettings"/>
             </children>
         </VBox>
     </left>
@@ -92,22 +97,12 @@
                 <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
             </padding>
             <children>
-                <HBox fx:id="miniHeader"
-                      alignment="CENTER_LEFT"
-                      spacing="12.0"
-                      styleClass="mini-header">
-                    <children>
-                        <Label text="Dashboard Overview"
-                               styleClass="mini-header-title"/>
-                    </children>
-                    <padding>
-                        <Insets bottom="10.0" left="18.0" right="18.0" top="10.0"/>
-                    </padding>
-                </HBox>
-                <StackPane fx:id="sectionContainer"
-                           prefHeight="540.0"
-                           styleClass="section-container"/>
+                <!-- Header is included only ONCE here -->
+                <fx:include fx:id="dynamicHeader" source="header-view.fxml"/>
+
+                <StackPane fx:id="mainSectionContainer" prefHeight="600.0"/>
             </children>
+
         </VBox>
     </center>
 </BorderPane>
