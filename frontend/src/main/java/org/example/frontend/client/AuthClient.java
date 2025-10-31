@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.example.frontend.model.UserModel;
+import org.example.frontend.requests.RegisterRequest;
 
 import java.io.IOException;
 import java.net.URI;
@@ -23,7 +24,6 @@ public class AuthClient {
 
     public static UserModel login(String email, String password) {
         try {
-            System.out.println(email + " " + password);
             String requestBody = String.format("{\"email\":\"%s\", \"password\":\"%s\"}", email, password);
 
             HttpRequest request = HttpRequest.newBuilder()
@@ -43,18 +43,19 @@ public class AuthClient {
             }
 
         } catch (IOException | InterruptedException e) {
+            if (e instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
             e.printStackTrace();
             return null;
         }
     }
 
-    public static boolean register(UserModel newUser) {
+    public static UserModel register(RegisterRequest newUser) {
         try {
-            System.out.println(newUser + "This is newUser");
             // ✅ Automatically serialize LocalDateTime correctly
 
             String jsonBody = mapper.writeValueAsString(newUser);
-            System.out.println(jsonBody + "This is jsonBody");
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(BASE_URL + "/register"))
@@ -67,11 +68,18 @@ public class AuthClient {
             System.out.println("📤 Register Response Code: " + response.statusCode());
             System.out.println("📥 Response Body: " + response.body());
 
-            return response.statusCode() == 200 || response.statusCode() == 201;
+            if (response.statusCode() == 200 || response.statusCode() == 201) {
+                return mapper.readValue(response.body(), UserModel.class);
+            }
+
+            return null;
 
         } catch (IOException | InterruptedException e) {
+            if (e instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
             e.printStackTrace();
-            return false;
+            return null;
         }
     }
 }
