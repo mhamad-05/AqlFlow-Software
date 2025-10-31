@@ -5,25 +5,25 @@
 }
 
 .theme-light {
-    -fx-background-color: #F5F7FA;
-    -fx-base: #FFFFFF;
-    -fx-control-inner-background: #F8FAFC;
-    -fx-text-base-color: #0F172A;
-    -fx-text-fill: #0F172A;
-    -fx-accent: #2563EB;
-    -fx-focus-color: #2563EB;
-    -fx-faint-focus-color: rgba(37, 99, 235, 0.25);
+    -fx-background-color: #eef2ff;
+    -fx-base: rgba(255, 255, 255, 0.9);
+    -fx-control-inner-background: rgba(255, 255, 255, 0.85);
+    -fx-text-base-color: #0f172a;
+    -fx-text-fill: #0f172a;
+    -fx-accent: #4f46e5;
+    -fx-focus-color: rgba(79, 70, 229, 0.85);
+    -fx-faint-focus-color: rgba(79, 70, 229, 0.25);
 }
 
 .theme-dark {
-    -fx-background-color: #0F172A;
-    -fx-base: #111827;
-    -fx-control-inner-background: #111827;
-    -fx-text-base-color: #E2E8F0;
-    -fx-text-fill: #E2E8F0;
-    -fx-accent: #3B82F6;
-    -fx-focus-color: #3B82F6;
-    -fx-faint-focus-color: rgba(59, 130, 246, 0.35);
+    -fx-background-color: #0b1120;
+    -fx-base: rgba(15, 23, 42, 0.92);
+    -fx-control-inner-background: rgba(15, 23, 42, 0.85);
+    -fx-text-base-color: #e2e8f0;
+    -fx-text-fill: #e2e8f0;
+    -fx-accent: #6366f1;
+    -fx-focus-color: rgba(99, 102, 241, 0.85);
+    -fx-faint-focus-color: rgba(99, 102, 241, 0.35);
 }
 
 .scene-root {
@@ -32,6 +32,10 @@
 
 .label {
     -fx-text-fill: -fx-text-base-color;
+}
+
+.muted-text {
+    -fx-text-fill: rgba(71, 85, 105, 0.85);
 }
 
 .hyperlink {
@@ -44,42 +48,57 @@
 }
 
 .text-input {
-    -fx-background-color: -fx-control-inner-background;
+    -fx-background-color: rgba(255, 255, 255, 0.88);
     -fx-text-fill: -fx-text-base-color;
-    -fx-border-color: transparent;
-    -fx-background-radius: 12;
-    -fx-border-radius: 12;
+    -fx-border-color: rgba(148, 163, 184, 0.35);
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
     -fx-padding: 10 14;
     -fx-effect: null;
 }
 
 .text-input:focused {
-    -fx-border-color: -fx-accent;
-    -fx-border-width: 1.5;
-    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.32), 18, 0.32, 0, 6);
+    -fx-border-color: rgba(79, 70, 229, 0.65);
+    -fx-border-width: 1.6;
+    -fx-effect: dropshadow(gaussian, rgba(79, 70, 229, 0.35), 20, 0.32, 0, 6);
 }
 
 .password-field.text-input {
     -fx-highlight-fill: -fx-accent;
 }
 
+.theme-dark .text-input {
+    -fx-background-color: rgba(15, 23, 42, 0.82);
+    -fx-border-color: rgba(96, 165, 250, 0.32);
+}
+
+.theme-dark .text-input:focused {
+    -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.45), 20, 0.32, 0, 6);
+}
+
 .primary-button {
-    -fx-background-color: -fx-accent;
+    -fx-background-color: linear-gradient(to right, rgba(79, 70, 229, 0.95), rgba(14, 165, 233, 0.9));
     -fx-text-fill: white;
-    -fx-background-radius: 16;
-    -fx-padding: 12 28;
+    -fx-background-radius: 18;
+    -fx-padding: 12 30;
     -fx-font-size: 15px;
     -fx-font-weight: 700;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.35), 24, 0.35, 0, 8);
+    -fx-effect: dropshadow(gaussian, rgba(79, 70, 229, 0.38), 26, 0.35, 0, 10);
+    -fx-border-color: transparent;
 }
 
 .primary-button:hover {
-    -fx-opacity: 0.92;
+    -fx-opacity: 0.93;
 }
 
 .primary-button:pressed {
-    -fx-opacity: 0.85;
+    -fx-opacity: 0.86;
+}
+
+.theme-dark .primary-button {
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 30, 0.38, 0, 12);
 }
 
 .muted-check {
@@ -104,13 +123,16 @@
 }
 
 .theme-toggle-button {
-    -fx-background-color: -fx-base;
-    -fx-text-fill: -fx-text-base-color;
+    -fx-background-color: rgba(255, 255, 255, 0.78);
+    -fx-text-fill: rgba(30, 64, 175, 0.95);
     -fx-border-radius: 999;
     -fx-background-radius: 999;
+    -fx-border-color: rgba(148, 163, 184, 0.32);
+    -fx-border-width: 1;
     -fx-padding: 8 12;
     -fx-font-size: 16px;
     -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(148, 163, 184, 0.25), 20, 0.28, 0, 8);
 }
 
 .theme-light .label.muted-text,
@@ -120,7 +142,7 @@
 .theme-light .auth-hero-body,
 .theme-light .auth-subtitle,
 .theme-light .field-label {
-    -fx-text-fill: #475569;
+    -fx-text-fill: rgba(71, 85, 105, 0.85);
 }
 
 .theme-dark .label.muted-text,
@@ -130,25 +152,12 @@
 .theme-dark .auth-hero-body,
 .theme-dark .auth-subtitle,
 .theme-dark .field-label {
-    -fx-text-fill: #CBD5F5;
-}
-
-.theme-light .theme-toggle-button {
-    -fx-border-color: #E2E8F0;
-    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.24), 16, 0.24, 0, 4);
+    -fx-text-fill: rgba(203, 213, 225, 0.85);
 }
 
 .theme-dark .theme-toggle-button {
-    -fx-border-color: #1F2937;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 16, 0.30, 0, 4);
-    -fx-text-fill: #E2E8F0;
-}
-
-.theme-dark .primary-button {
-    -fx-text-fill: #0B1120;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 24, 0.35, 0, 8);
-}
-
-.theme-dark .text-input:focused {
-    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.45), 18, 0.32, 0, 6);
+    -fx-background-color: rgba(30, 41, 59, 0.92);
+    -fx-text-fill: rgba(226, 232, 240, 0.92);
+    -fx-border-color: rgba(59, 130, 246, 0.35);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 22, 0.32, 0, 8);
 }

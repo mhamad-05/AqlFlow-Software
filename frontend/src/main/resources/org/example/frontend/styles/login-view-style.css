@@ -1,49 +1,163 @@
 /* Login view specific styling */
 
+.auth-scene {
+    -fx-background-color: transparent;
+}
+
+.auth-gradient {
+    -fx-background-color: linear-gradient(to bottom right, rgba(99, 102, 241, 0.28), rgba(14, 165, 233, 0.18));
+}
+
+.auth-blob {
+    -fx-background-radius: 320;
+    -fx-border-radius: 320;
+    -fx-opacity: 0.65;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.26), 48, 0.36, 0, 18);
+}
+
+.blob-one {
+    -fx-background-color: radial-gradient(center 40% 40%, radius 70%, rgba(129, 140, 248, 0.85) 0%, rgba(129, 140, 248, 0.05) 85%);
+}
+
+.blob-two {
+    -fx-background-color: radial-gradient(center 60% 60%, radius 75%, rgba(45, 212, 191, 0.75) 0%, rgba(45, 212, 191, 0.05) 90%);
+}
+
 .auth-layout {
     -fx-alignment: center;
     -fx-background-color: transparent;
 }
 
+.hero-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.62);
+    -fx-background-radius: 36;
+    -fx-border-radius: 36;
+    -fx-border-color: rgba(148, 163, 184, 0.38);
+    -fx-border-width: 1;
+    -fx-spacing: 22;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.18), 32, 0.32, 0, 16);
+}
+
+.hero-illustration {
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.30), 26, 0.32, 0, 14);
+}
+
+.auth-hero-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: 800;
+    -fx-text-fill: rgba(15, 23, 42, 0.95);
+}
+
+.auth-hero-body {
+    -fx-font-size: 14px;
+    -fx-line-spacing: 4;
+    -fx-max-width: 280;
+    -fx-text-fill: rgba(71, 85, 105, 0.92);
+}
+
+.eyebrow-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-letter-spacing: 2;
+    -fx-text-fill: rgba(30, 64, 175, 0.95);
+    -fx-text-transform: uppercase;
+}
+
+.stat-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+}
+
+.stat-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(71, 85, 105, 0.85);
+}
+
 .auth-card {
-    -fx-background-color: -fx-base;
-    -fx-background-radius: 28;
-    -fx-border-radius: 28;
-    -fx-padding: 40 48;
-    -fx-spacing: 18;
-    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.42), 38, 0.42, 0, 16);
-    -fx-max-width: 420;
+    -fx-background-color: rgba(255, 255, 255, 0.86);
+    -fx-background-radius: 32;
+    -fx-border-radius: 32;
+    -fx-border-color: rgba(148, 163, 184, 0.28);
+    -fx-border-width: 1;
+    -fx-padding: 44 56;
+    -fx-spacing: 22;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.24), 42, 0.38, 0, 18);
+    -fx-max-width: 440;
 }
 
 .auth-fields {
     -fx-pref-width: 360;
 }
 
-.auth-hero-title {
-    -fx-font-size: 30px;
-    -fx-font-weight: 700;
-    -fx-text-fill: -fx-accent;
+.auth-meta {
+    -fx-padding: 4 0 0 0;
 }
 
-.auth-hero-body {
-    -fx-font-size: 15px;
-    -fx-max-width: 260;
+.switch-auth {
+    -fx-padding: 6 0 0 0;
 }
 
 .auth-title {
-    -fx-font-size: 28px;
-    -fx-font-weight: 700;
+    -fx-font-size: 30px;
+    -fx-font-weight: 800;
 }
 
 .auth-subtitle {
     -fx-font-size: 14px;
+    -fx-opacity: 0.85;
+    -fx-text-alignment: center;
 }
 
 .field-label {
-    -fx-font-size: 13px;
-    -fx-font-weight: 600;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-letter-spacing: 0.5;
+}
+
+.theme-dark .auth-gradient {
+    -fx-background-color: linear-gradient(to bottom right, rgba(30, 64, 175, 0.40), rgba(15, 118, 110, 0.22));
+}
+
+.theme-dark .hero-panel {
+    -fx-background-color: rgba(15, 23, 42, 0.72);
+    -fx-border-color: rgba(59, 130, 246, 0.28);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 32, 0.38, 0, 18);
+}
+
+.theme-dark .hero-illustration {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.52), 26, 0.42, 0, 16);
+}
+
+.theme-dark .auth-hero-title {
+    -fx-text-fill: rgba(226, 232, 240, 0.92);
+}
+
+.theme-dark .auth-hero-body {
+    -fx-text-fill: rgba(203, 213, 225, 0.78);
+}
+
+.theme-dark .eyebrow-label {
+    -fx-text-fill: rgba(191, 219, 254, 0.85);
+}
+
+.theme-dark .stat-label {
+    -fx-text-fill: rgba(148, 163, 184, 0.78);
 }
 
 .theme-dark .auth-card {
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.40), 24, 0.35, 0, 10);
+    -fx-background-color: rgba(15, 23, 42, 0.82);
+    -fx-border-color: rgba(59, 130, 246, 0.24);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.52), 42, 0.42, 0, 20);
+}
+
+.theme-dark .auth-subtitle {
+    -fx-text-fill: rgba(203, 213, 225, 0.85);
+}
+
+.theme-dark .field-label {
+    -fx-text-fill: rgba(226, 232, 240, 0.88);
+}
+
+.theme-dark .muted-text {
+    -fx-text-fill: rgba(203, 213, 225, 0.78);
 }

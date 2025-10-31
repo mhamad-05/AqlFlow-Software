@@ -40,7 +40,7 @@
                         <Button fx:id="themeToggleButton"
                                 mnemonicParsing="false"
                                 onAction="#handleThemeToggle"
-                                styleClass="theme-toggle-button"
+                                styleClass="theme-toggle-button header-icon-button"
                                 text="🌙"
                                 StackPane.alignment="BOTTOM_LEFT">
                             <StackPane.margin>
@@ -49,6 +49,7 @@
                         </Button>
                         <Button fx:id="logoutButton"
                                 onAction="#handleLogout"
+                                styleClass="header-icon-button"
                                 text="⏻">
                             <tooltip>
                                 <Tooltip text="Logout"/>

@@ -1,4 +1,15 @@
-.hbox {
-    -fx-spacing: 12;
+/* Header include styling */
+
+.mini-header {
     -fx-alignment: center-left;
+}
+
+.mini-header-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+}
+
+.mini-tabs-container {
+    -fx-alignment: center-left;
+    -fx-spacing: 12;
 }

@@ -17,33 +17,62 @@
 <StackPane xmlns:fx="http://javafx.com/fxml"
            fx:controller="org.example.frontend.controller.LoginController"
            prefHeight="720.0" prefWidth="1280.0"
-           styleClass="scene-root">
+           styleClass="scene-root auth-scene">
     <children>
-        <BorderPane maxWidth="1000.0" prefWidth="960.0" styleClass="auth-layout">
+        <Pane mouseTransparent="true" prefHeight="720.0" prefWidth="1280.0" styleClass="auth-gradient"/>
+        <Pane mouseTransparent="true" prefHeight="380.0" prefWidth="380.0" styleClass="auth-blob blob-one" StackPane.alignment="TOP_RIGHT">
+            <StackPane.margin>
+                <Insets right="120.0" top="80.0"/>
+            </StackPane.margin>
+        </Pane>
+        <Pane mouseTransparent="true" prefHeight="320.0" prefWidth="320.0" styleClass="auth-blob blob-two" StackPane.alignment="BOTTOM_LEFT">
+            <StackPane.margin>
+                <Insets bottom="140.0" left="80.0"/>
+            </StackPane.margin>
+        </Pane>
+        <BorderPane maxWidth="1020.0" prefWidth="960.0" styleClass="auth-layout">
             <left>
-                <VBox alignment="CENTER_LEFT" spacing="18.0" BorderPane.alignment="CENTER">
+                <VBox alignment="CENTER_LEFT"
+                      spacing="22.0"
+                      BorderPane.alignment="CENTER"
+                      styleClass="hero-panel">
                     <padding>
-                        <Insets bottom="32.0" left="36.0" right="32.0" top="32.0"/>
+                        <Insets bottom="40.0" left="44.0" right="40.0" top="44.0"/>
                     </padding>
+                    <Label text="OPERATIONAL CLARITY"
+                           styleClass="eyebrow-label"/>
                     <Label text="Stay in control"
                            styleClass="auth-hero-title"/>
-                    <Label text="Track projects, automate approvals, and keep every stakeholder aligned."
+                    <Label text="Track projects, automate approvals, and keep every stakeholder aligned with a single real-time workspace."
                            wrapText="true"
                            styleClass="auth-hero-body"/>
-                    <ImageView fitHeight="220.0" fitWidth="260.0" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fitHeight="240.0" fitWidth="280.0" pickOnBounds="true" preserveRatio="true" styleClass="hero-illustration">
                         <image>
                             <Image url="@../images/automation.gif"/>
                         </image>
                     </ImageView>
+                    <HBox spacing="14.0" alignment="CENTER_LEFT">
+                        <VBox spacing="2.0">
+                            <Label text="98%" styleClass="stat-value"/>
+                            <Label text="Approval accuracy" styleClass="stat-label"/>
+                        </VBox>
+                        <VBox spacing="2.0">
+                            <Label text="24/7" styleClass="stat-value"/>
+                            <Label text="Live monitoring" styleClass="stat-label"/>
+                        </VBox>
+                    </HBox>
                 </VBox>
             </left>
             <center>
-                <VBox alignment="CENTER" spacing="20.0" BorderPane.alignment="CENTER" styleClass="auth-card">
-                    <Label text="Sign in"
+                <VBox alignment="CENTER"
+                      spacing="22.0"
+                      BorderPane.alignment="CENTER"
+                      styleClass="auth-card">
+                    <Label text="Welcome back"
                            styleClass="auth-title"/>
                     <Label text="Use your work email to continue."
                            styleClass="auth-subtitle"/>
-                    <VBox spacing="12.0" styleClass="auth-fields">
+                    <VBox spacing="14.0" styleClass="auth-fields">
                         <VBox spacing="6.0">
                             <Label text="Work email" styleClass="field-label"/>
                             <TextField fx:id="emailField"
@@ -57,19 +86,21 @@
                                            styleClass="text-input"/>
                         </VBox>
                     </VBox>
-                    <CheckBox fx:id="rememberMeCheckBox"
-                              mnemonicParsing="false"
-                              styleClass="muted-check"
-                              text="Remember me"/>
+                    <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="auth-meta">
+                        <CheckBox fx:id="rememberMeCheckBox"
+                                  mnemonicParsing="false"
+                                  styleClass="muted-check"
+                                  text="Remember me"/>
+                        <Hyperlink fx:id="forgotPasswordLink"
+                                   onAction="#handleForgotPassword"
+                                   styleClass="muted-link"
+                                   text="Forgot password?"/>
+                    </HBox>
                     <Button mnemonicParsing="false"
                             onAction="#handleLogin"
                             styleClass="primary-button"
                             text="Sign in"/>
-                    <Hyperlink fx:id="forgotPasswordLink"
-                               onAction="#handleForgotPassword"
-                               styleClass="muted-link"
-                               text="Forgot password?"/>
-                    <HBox alignment="CENTER" spacing="6.0">
+                    <HBox alignment="CENTER" spacing="8.0" styleClass="switch-auth">
                         <Label text="New to AqlFlow?" styleClass="muted-text"/>
                         <Hyperlink onAction="#handleSwitchToRegister"
                                    styleClass="accent-link"
