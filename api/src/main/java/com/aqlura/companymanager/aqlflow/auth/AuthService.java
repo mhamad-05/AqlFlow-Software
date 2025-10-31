@@ -25,6 +25,9 @@ public class AuthService {
     @Autowired
     private AuthenticationManager authenticationManager;
 
+    @Autowired
+    private TokenBlacklistService tokenBlacklistService;
+
     // 📝 Register
     public AuthResponse register(RegisterRequest request) {
 
@@ -96,5 +99,20 @@ public class AuthService {
     // ✅ Token validation (optional middleware helper)
     public boolean validateToken(String token) {
         return jwtUtil.validateToken(token);
+    }
+
+    public void logout(String token) {
+        if (token == null || token.isBlank()) {
+            return;
+        }
+
+        long expiry;
+        try {
+            expiry = jwtUtil.extractExpiration(token).getTime();
+        } catch (Exception ex) {
+            expiry = System.currentTimeMillis();
+        }
+
+        tokenBlacklistService.blacklistToken(token, expiry);
     }
 }

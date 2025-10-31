@@ -52,4 +52,15 @@ public class AuthController {
             return ResponseEntity.badRequest().body("Invalid token");
         }
     }
+
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(@RequestHeader(value = "Authorization", required = false) String authorizationHeader) {
+        if (authorizationHeader == null || !authorizationHeader.startsWith("Bearer ")) {
+            return ResponseEntity.badRequest().body("Authorization header missing or invalid");
+        }
+
+        String token = authorizationHeader.substring(7);
+        authService.logout(token);
+        return ResponseEntity.ok().body("Logged out successfully");
+    }
 }
