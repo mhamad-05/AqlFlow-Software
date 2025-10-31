@@ -16,6 +16,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.layout.Pane?>
 <StackPane xmlns:fx="http://javafx.com/fxml"
            fx:controller="org.example.frontend.controller.RegisterController"
            prefHeight="720.0" prefWidth="1280.0"
