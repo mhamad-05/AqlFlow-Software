@@ -11,6 +11,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import org.example.frontend.client.AuthClient;
 import org.example.frontend.model.UserModel;
+import org.example.frontend.requests.RegisterRequest;
 import org.example.frontend.theme.ThemeManager;
 import org.example.frontend.util.SceneManager;
 import org.example.frontend.util.Scenes;
@@ -18,7 +19,6 @@ import org.example.frontend.util.Scenes;
 import java.io.IOException;
 
 public class RegisterController {
-    private AuthClient authClient;
     @FXML
     private ChoiceBox<String> companySizeChoice;
     @FXML
@@ -57,10 +57,42 @@ public class RegisterController {
 
     @FXML
     private void handleRegister() throws IOException {
-        authClient = new AuthClient();
+        if (!passwordField.getText().equals(confirmPasswordField.getText())) {
+            confirmPasswordField.clear();
+            confirmPasswordField.setPromptText("Passwords do not match");
+            return;
+        }
 
-        authClient.register(new UserModel( industryField.getText(), emailField.getText(), passwordField.getText(), "HR"));
-        SceneManager.switcher(Scenes.home());
+        if (!termsCheckBox.isSelected()) {
+            System.out.println("❗ Please accept the terms to continue.");
+            return;
+        }
+
+        String companyName = companyNameField.getText().trim();
+        String industry = industryField.getText().trim();
+        String phone = phoneField.getText().trim();
+        String website = websiteField.getText().trim();
+        String email = emailField.getText().trim();
+        String password = passwordField.getText();
+
+        RegisterRequest request = new RegisterRequest();
+        request.setCompanyName(companyName);
+        request.setIndustry(industry);
+        request.setCompanySizeChoice(resolveCompanySizeChoice(companySizeChoice.getValue()));
+        request.setPhone(phone);
+        request.setWebsite(website);
+        request.setEmail(email);
+        request.setPassword(password);
+        request.setRole("ADMIN");
+        request.setDepartment("General");
+
+        UserModel registeredUser = AuthClient.register(request);
+
+        if (registeredUser != null && registeredUser.getToken() != null) {
+            SceneManager.switcher(Scenes.home());
+        } else {
+            System.out.println("❌ Registration failed. Please review the provided details.");
+        }
     }
 
     @FXML
@@ -83,5 +115,20 @@ public class RegisterController {
     private void syncThemeToggleIcon() {
         themeToggleButton.setText(ThemeManager.isDarkMode() ? "☀️" : "🌙");
         themeToggleButton.setAccessibleText(ThemeManager.isDarkMode() ? "Switch to light theme" : "Switch to dark theme");
+    }
+
+    private Integer resolveCompanySizeChoice(String selection) {
+        if (selection == null) {
+            return null;
+        }
+
+        return switch (selection) {
+            case "1 - 10" -> 10;
+            case "11 - 50" -> 50;
+            case "51 - 200" -> 200;
+            case "201 - 1,000" -> 1000;
+            case "1,000+" -> 2000;
+            default -> null;
+        };
     }
 }

@@ -8,7 +8,7 @@ public class UserModel {
 
     private String userId;
     private String companyName;
-    private int companySizeChoice;
+    private Integer companySizeChoice;
     private String industry;
     private String email;
     private String password;
@@ -40,7 +40,7 @@ public class UserModel {
     // ---------- GETTERS ----------
     public String getUserId() { return userId; }
     public String getCompanyName() { return companyName; }
-    public int getCompanySizeChoice() { return companySizeChoice; }
+    public Integer getCompanySizeChoice() { return companySizeChoice; }
     public String getIndustry() { return industry; }
     public String getEmail() { return email; }
     public String getPassword() { return password; }
@@ -58,7 +58,7 @@ public class UserModel {
     // ---------- SETTERS ----------
     public void setUserId(String userId) { this.userId = userId; }
     public void setCompanyName(String companyName) { this.companyName = companyName; }
-    public void setCompanySizeChoice(int companySizeChoice) { this.companySizeChoice = companySizeChoice; }
+    public void setCompanySizeChoice(Integer companySizeChoice) { this.companySizeChoice = companySizeChoice; }
     public void setIndustry(String industry) { this.industry = industry; }
     public void setEmail(String email) { this.email = email; }
     public void setWebsite(String website) { this.website = website; }

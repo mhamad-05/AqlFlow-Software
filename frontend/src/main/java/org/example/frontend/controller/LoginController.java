@@ -11,15 +11,12 @@ import org.example.frontend.theme.ThemeManager;
 import org.example.frontend.util.SceneManager;
 import org.example.frontend.util.Scenes;
 import org.example.frontend.client.AuthClient;
+import org.example.frontend.model.UserModel;
 import java.io.IOException;
 import java.util.prefs.Preferences;
-import org.example.frontend.client.AuthClient;
-
-
 
 public class LoginController {
     private final Preferences prefs = Preferences.userNodeForPackage(LoginController.class);
-    private AuthClient authClient;
     @FXML
     private TextField emailField;
     @FXML
@@ -49,11 +46,17 @@ public class LoginController {
 
     @FXML
     private void handleLogin() throws IOException {
-        authClient = new AuthClient();
-        String email = emailField.getText();
+        String email = emailField.getText().trim();
         String password = passwordField.getText();
-        authClient.login(email, password);
-        SceneManager.switcher(Scenes.home());
+        UserModel user = AuthClient.login(email, password);
+
+        if (user != null && user.getToken() != null) {
+            handleRememberMe(email, password);
+            SceneManager.switcher(Scenes.home());
+        } else {
+            passwordField.clear();
+            passwordField.setPromptText("Invalid credentials");
+        }
     }
 
     @FXML
@@ -82,5 +85,17 @@ public class LoginController {
     private void syncThemeToggleIcon() {
         themeToggleButton.setText(ThemeManager.isDarkMode() ? "☀️" : "🌙");
         themeToggleButton.setAccessibleText(ThemeManager.isDarkMode() ? "Switch to light theme" : "Switch to dark theme");
+    }
+
+    private void handleRememberMe(String email, String password) {
+        if (rememberMeCheckBox.isSelected()) {
+            prefs.put(PREF_EMAIL_KEY, email);
+            prefs.put(PREF_PASS_KEY, password);
+            prefs.putBoolean(PREF_REMEMBER_KEY, true);
+        } else {
+            prefs.remove(PREF_EMAIL_KEY);
+            prefs.remove(PREF_PASS_KEY);
+            prefs.putBoolean(PREF_REMEMBER_KEY, false);
+        }
     }
 }
