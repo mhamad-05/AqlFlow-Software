@@ -48,7 +48,7 @@
                       spacing="18.0"
                       styleClass="welcome-header">
                     <Label text="AqlFlow" styleClass="app-name"/>
-                    <Label text="Modern company management, orchestrated." styleClass="app-tagline"/>
+
                 </HBox>
                 <Label text="Orchestrate every workflow"
                        styleClass="hero-title"/>
@@ -61,18 +61,9 @@
                             onAction="#handleProceed"
                             styleClass="proceed-btn"
                             text="Get Started"/>
-                    <VBox spacing="4.0">
-                        <Label text="92%"
-                               styleClass="metric-value"/>
-                        <Label text="Faster stakeholder sign-off"
-                               styleClass="metric-label"/>
-                    </VBox>
+
                 </HBox>
-                <HBox spacing="18.0" alignment="CENTER_LEFT" styleClass="welcome-badges">
-                    <Label text="Live dashboards" styleClass="feature-badge"/>
-                    <Label text="AI-assisted ops" styleClass="feature-badge"/>
-                    <Label text="Enterprise-ready" styleClass="feature-badge"/>
-                </HBox>
+
                 <HBox alignment="CENTER_LEFT" spacing="12.0">
                     <Label text="Preview walkthrough" styleClass="walkthrough-label"/>
                     <HBox alignment="CENTER" spacing="10.0" fx:id="dotContainer"/>

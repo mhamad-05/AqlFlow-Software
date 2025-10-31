@@ -57,7 +57,7 @@
 }
 
 .hero-title {
-    -fx-font-size: 36px;
+    -fx-font-size: 25px;
     -fx-font-weight: 800;
     -fx-text-fill: rgba(15, 23, 42, 0.95);
 }
