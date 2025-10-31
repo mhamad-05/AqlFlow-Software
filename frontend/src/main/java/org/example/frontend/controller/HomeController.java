@@ -1,6 +1,5 @@
 package org.example.frontend.controller;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -8,9 +7,11 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
+import org.example.frontend.client.AuthClient;
 import org.example.frontend.theme.ThemeManager;
 import org.example.frontend.util.SceneManager;
 import org.example.frontend.util.Scenes;
+import org.example.frontend.util.SessionManager;
 
 import java.io.IOException;
 
@@ -38,8 +39,16 @@ public class HomeController {
             syncThemeToggleIcon();
         }
     }
+
+    @FXML
     public void handleLogout() {
         try {
+            String token = SessionManager.getAuthToken();
+            if (token != null) {
+                AuthClient.logout(token);
+            }
+
+            SessionManager.clearSession();
 
             SceneManager.switcher(Scenes.login());
         } catch (IOException e) {

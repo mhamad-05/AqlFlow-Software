@@ -10,6 +10,7 @@ import javafx.scene.control.TextField;
 import org.example.frontend.theme.ThemeManager;
 import org.example.frontend.util.SceneManager;
 import org.example.frontend.util.Scenes;
+import org.example.frontend.util.SessionManager;
 import org.example.frontend.client.AuthClient;
 import org.example.frontend.model.UserModel;
 import java.io.IOException;
@@ -51,6 +52,7 @@ public class LoginController {
         UserModel user = AuthClient.login(email, password);
 
         if (user != null && user.getToken() != null) {
+            SessionManager.startSession(user);
             handleRememberMe(email, password);
             SceneManager.switcher(Scenes.home());
         } else {
