@@ -19,34 +19,67 @@
 <StackPane xmlns:fx="http://javafx.com/fxml"
            fx:controller="org.example.frontend.controller.RegisterController"
            prefHeight="720.0" prefWidth="1280.0"
-           styleClass="scene-root">
+           styleClass="scene-root auth-scene">
     <children>
-        <BorderPane maxWidth="1040.0" prefWidth="980.0" styleClass="auth-layout">
+        <Pane mouseTransparent="true" prefHeight="720.0" prefWidth="1280.0" styleClass="auth-gradient"/>
+        <Pane mouseTransparent="true" prefHeight="360.0" prefWidth="360.0" styleClass="auth-blob blob-one" StackPane.alignment="TOP_LEFT">
+            <StackPane.margin>
+                <Insets left="120.0" top="60.0"/>
+            </StackPane.margin>
+        </Pane>
+        <Pane mouseTransparent="true" prefHeight="400.0" prefWidth="400.0" styleClass="auth-blob blob-three" StackPane.alignment="BOTTOM_RIGHT">
+            <StackPane.margin>
+                <Insets bottom="120.0" right="140.0"/>
+            </StackPane.margin>
+        </Pane>
+        <BorderPane maxWidth="1080.0" prefWidth="1000.0" styleClass="auth-layout">
             <left>
-                <VBox alignment="CENTER_LEFT" spacing="18.0" BorderPane.alignment="CENTER">
+                <VBox alignment="CENTER_LEFT"
+                      spacing="24.0"
+                      BorderPane.alignment="CENTER"
+                      styleClass="hero-panel">
                     <padding>
-                        <Insets bottom="32.0" left="36.0" right="32.0" top="32.0"/>
+                        <Insets bottom="48.0" left="48.0" right="44.0" top="48.0"/>
                     </padding>
+                    <Label text="TEAMS THAT SCALE"
+                           styleClass="eyebrow-label"/>
                     <Label text="Launch your workspace"
                            styleClass="auth-hero-title"/>
-                    <Label text="Centralize contacts, financials, and operations from day one."
+                    <Label text="Centralize contacts, financials, and operations from day one with curated onboarding for every department."
                            wrapText="true"
                            styleClass="auth-hero-body"/>
-                    <ImageView fitHeight="220.0" fitWidth="280.0" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fitHeight="240.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true" styleClass="hero-illustration">
                         <image>
                             <Image url="@../images/team.gif"/>
                         </image>
                     </ImageView>
+                    <VBox spacing="6.0" styleClass="hero-list">
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="•" styleClass="stat-bullet"/>
+                            <Label text="Automated department templates" styleClass="stat-label"/>
+                        </HBox>
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="•" styleClass="stat-bullet"/>
+                            <Label text="Granular role permissions" styleClass="stat-label"/>
+                        </HBox>
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Label text="•" styleClass="stat-bullet"/>
+                            <Label text="Real-time forecasting" styleClass="stat-label"/>
+                        </HBox>
+                    </VBox>
                 </VBox>
             </left>
             <center>
-                <VBox alignment="CENTER" spacing="18.0" BorderPane.alignment="CENTER" styleClass="auth-card">
+                <VBox alignment="CENTER"
+                      spacing="22.0"
+                      BorderPane.alignment="CENTER"
+                      styleClass="auth-card">
                     <Label text="Create your account"
                            styleClass="auth-title"/>
                     <Label text="Tell us about your company to personalize your dashboard."
                            wrapText="true"
                            styleClass="auth-subtitle"/>
-                    <VBox spacing="14.0" styleClass="auth-fields">
+                    <VBox spacing="16.0" styleClass="auth-fields">
                         <VBox spacing="6.0">
                             <Label text="Company name" styleClass="field-label"/>
                             <TextField fx:id="companyNameField"
@@ -54,7 +87,7 @@
                                        styleClass="text-input"/>
                         </VBox>
                         <HBox spacing="12.0">
-                            <VBox spacing="6.0">
+                            <VBox spacing="6.0" VBox.vgrow="ALWAYS">
                                 <Label text="Industry" styleClass="field-label"/>
                                 <TextField fx:id="industryField"
                                            promptText="SaaS, Finance, Retail..."
@@ -81,8 +114,8 @@
                             </VBox>
                         </HBox>
                     </VBox>
-                    <Separator prefWidth="360.0"/>
-                    <VBox spacing="14.0" styleClass="auth-fields">
+                    <Separator prefWidth="380.0" styleClass="auth-separator"/>
+                    <VBox spacing="16.0" styleClass="auth-fields">
                         <VBox spacing="6.0">
                             <Label text="Work email" styleClass="field-label"/>
                             <TextField fx:id="emailField"
@@ -113,7 +146,7 @@
                             onAction="#handleRegister"
                             styleClass="primary-button"
                             text="Create account"/>
-                    <HBox alignment="CENTER" spacing="6.0">
+                    <HBox alignment="CENTER" spacing="8.0" styleClass="switch-auth">
                         <Label text="Already have an account?" styleClass="muted-text"/>
                         <Hyperlink fx:id="loginLink"
                                    onAction="#handleSwitchToLogin"
