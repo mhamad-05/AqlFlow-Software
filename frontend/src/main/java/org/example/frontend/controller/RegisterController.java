@@ -56,10 +56,11 @@ public class RegisterController {
     }
 
     @FXML
-    private void handleRegister() {
+    private void handleRegister() throws IOException {
         authClient = new AuthClient();
 
-        authClient.register(new UserModel("1", industryField.getText(), emailField.getText(), passwordField.getText(), "HR"));
+        authClient.register(new UserModel( industryField.getText(), emailField.getText(), passwordField.getText(), "HR"));
+        SceneManager.switcher(Scenes.home());
     }
 
     @FXML

@@ -1,8 +1,11 @@
 package org.example.frontend.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.time.LocalDateTime;
 
+@JsonIgnoreProperties(ignoreUnknown = true) // prevents crashes if backend adds new fields
 public class UserModel {
+
     private String userId;
     private String companyName;
     private int companySizeChoice;
@@ -10,7 +13,7 @@ public class UserModel {
     private String email;
     private String password;
     private String website;
-    private String role; // e.g., "admin", "manager", "employee"
+    private String role;
     private String department;
     private String phone;
     private String avatarUrl;
@@ -18,10 +21,14 @@ public class UserModel {
     private LocalDateTime joinedAt;
     private LocalDateTime lastLoginAt;
 
+    // ✅ Add these two to match backend AuthResponse
+    private String token;
+    private String type;
+
     public UserModel() {}
 
-    public UserModel(String userId, String companyName, String email, String password, String role) {
-        this.userId = userId;
+    public UserModel( String companyName, String email, String password, String role) {
+
         this.companyName = companyName;
         this.email = email;
         this.password = password;
@@ -36,7 +43,7 @@ public class UserModel {
     public int getCompanySizeChoice() { return companySizeChoice; }
     public String getIndustry() { return industry; }
     public String getEmail() { return email; }
-    public String getPasswordField() { return password; }
+    public String getPassword() { return password; }
     public String getWebsite() { return website; }
     public String getRole() { return role; }
     public String getDepartment() { return department; }
@@ -45,15 +52,17 @@ public class UserModel {
     public boolean isVerified() { return isVerified; }
     public LocalDateTime getJoinedAt() { return joinedAt; }
     public LocalDateTime getLastLoginAt() { return lastLoginAt; }
+    public String getToken() { return token; }
+    public String getType() { return type; }
 
     // ---------- SETTERS ----------
     public void setUserId(String userId) { this.userId = userId; }
     public void setCompanyName(String companyName) { this.companyName = companyName; }
-    public void setCompanySizeChoice(int companySizeChoice) {this.companySizeChoice = companySizeChoice;}
+    public void setCompanySizeChoice(int companySizeChoice) { this.companySizeChoice = companySizeChoice; }
     public void setIndustry(String industry) { this.industry = industry; }
-    public void setEmail(String email) {this.email = email; }
+    public void setEmail(String email) { this.email = email; }
     public void setWebsite(String website) { this.website = website; }
-    public void setPasswordField(String passwordField) { this.password = passwordField; }
+    public void setPassword(String passwordField) { this.password = passwordField; }
     public void setRole(String role) { this.role = role; }
     public void setDepartment(String department) { this.department = department; }
     public void setPhone(String phone) { this.phone = phone; }
@@ -61,6 +70,8 @@ public class UserModel {
     public void setVerified(boolean verified) { isVerified = verified; }
     public void setJoinedAt(LocalDateTime joinedAt) { this.joinedAt = joinedAt; }
     public void setLastLoginAt(LocalDateTime lastLoginAt) { this.lastLoginAt = lastLoginAt; }
+    public void setToken(String token) { this.token = token; }
+    public void setType(String type) { this.type = type; }
 
     // ---------- UTILITIES ----------
     @Override

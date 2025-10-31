@@ -19,6 +19,12 @@
           <artifactId>jackson-datatype-jsr310</artifactId>
           <version>2.17.2</version>
       </dependency>
+      <dependency>
+          <groupId>com.aqlflow</groupId>
+          <artifactId>aqlflow-api</artifactId>
+          <version>1.0.0</version>
+      </dependency>
+
 
       <dependency>
       <groupId>org.openjfx</groupId>
@@ -56,7 +62,14 @@
       <artifactId>junit-jupiter-engine</artifactId>
       <version>${junit.version}</version>
       <scope>test</scope>
-    </dependency>  </dependencies>
+    </dependency>
+      <dependency>
+          <groupId>org.projectlombok</groupId>
+          <artifactId>lombok</artifactId>
+          <version>1.18.40</version>
+          <scope>compile</scope>
+      </dependency>
+  </dependencies>
 
   <build>
     <plugins>

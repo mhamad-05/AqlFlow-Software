@@ -23,6 +23,7 @@ public class AuthClient {
 
     public static UserModel login(String email, String password) {
         try {
+            System.out.println(email + " " + password);
             String requestBody = String.format("{\"email\":\"%s\", \"password\":\"%s\"}", email, password);
 
             HttpRequest request = HttpRequest.newBuilder()
@@ -49,8 +50,11 @@ public class AuthClient {
 
     public static boolean register(UserModel newUser) {
         try {
+            System.out.println(newUser + "This is newUser");
             // ✅ Automatically serialize LocalDateTime correctly
+
             String jsonBody = mapper.writeValueAsString(newUser);
+            System.out.println(jsonBody + "This is jsonBody");
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(BASE_URL + "/register"))

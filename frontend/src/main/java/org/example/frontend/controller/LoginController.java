@@ -48,11 +48,12 @@ public class LoginController {
     }
 
     @FXML
-    private void handleLogin() {
+    private void handleLogin() throws IOException {
         authClient = new AuthClient();
         String email = emailField.getText();
         String password = passwordField.getText();
         authClient.login(email, password);
+        SceneManager.switcher(Scenes.home());
     }
 
     @FXML
