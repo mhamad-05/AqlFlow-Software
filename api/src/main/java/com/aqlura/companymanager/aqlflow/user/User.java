@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
-
 import java.time.LocalDateTime;
 
 @Entity
@@ -21,70 +20,63 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // 🏢 Company Info
+    // 🔑 Unique User ID (optional for external references)
+    @Column(name = "user_id", unique = true, length = 100)
+    private String userId;
+
+    // 🏢 Company Information
     @NotBlank(message = "Company name is required")
     @Size(min = 2, max = 100, message = "Company name must be between 2 and 100 characters")
     @Column(name = "company_name", nullable = false)
     private String companyName;
 
-    @Column(name = "industry", length = 50)
+    @Column(name = "industry", length = 100)
     private String industry;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "team_size", length = 20)
-    private TeamSize teamSize = TeamSize.ONE_TO_TEN;
-
-    public enum TeamSize {
-        ONE_TO_TEN("1 - 10"),
-        ELEVEN_TO_FIFTY("11 - 50"),
-        FIFTY_ONE_TO_TWO_HUNDRED("51 - 200"),
-        TWO_HUNDRED_ONE_TO_ONE_THOUSAND("201 - 1,000"),
-        ONE_THOUSAND_PLUS("1,000+");
-
-        private final String label;
-        TeamSize(String label) { this.label = label; }
-        public String getLabel() { return label; }
-    }
+    // 👥 Company Size (stored as INT in DB)
+    @Column(name = "company_size_choice")
+    private Integer companySizeChoice;
 
     // ☎️ Contact & Web Info
     @Column(length = 30)
     private String phone;
 
-    @Column(length = 100)
+    @Column(length = 150)
     private String website;
 
     // 📧 Authentication
     @NotBlank(message = "Email is required")
     @Email(message = "Email must be valid")
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable = false, length = 100)
     private String email;
 
     @NotBlank(message = "Password is required")
     @Size(min = 6, message = "Password must be at least 6 characters")
-    @Column(nullable = false)
+    @Column(nullable = false, length = 255)
     private String password;
 
-    // ✅ Misc
-    @Column(name = "agreed_terms")
-    private Boolean agreedTerms = false;
-
-    @Column(name = "is_active")
-    private Boolean isActive = true;
-
+    // 🧑‍💼 Role & Department
     @NotNull(message = "Role is required")
-    @Enumerated(EnumType.STRING)
-    @Column(name = "role", nullable = false)
-    private Role role = Role.HR;
+    @Column(name = "role", length = 50, nullable = false)
+    private String role;
 
-    public enum Role {
-        HR("HR"),
-        FINANCE("Finance"),
-        PROJECT_MANAGEMENT("Project Management");
+    @Column(name = "department", length = 100)
+    private String department;
 
-        private final String label;
-        Role(String label) { this.label = label; }
-        public String getLabel() { return label; }
-    }
+    // 🖼️ Profile
+    @Column(name = "avatar_url", columnDefinition = "TEXT")
+    private String avatarUrl;
+
+    // ✅ Status
+    @Column(name = "is_verified", nullable = false)
+    private Boolean isVerified = false;
+
+    // 🕒 Timestamps
+    @Column(name = "joined_at", updatable = false)
+    private LocalDateTime joinedAt = LocalDateTime.now();
+
+    @Column(name = "last_login_at")
+    private LocalDateTime lastLoginAt;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();

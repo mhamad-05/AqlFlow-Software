@@ -8,21 +8,30 @@ public class AuthResponse {
     private String type = "Bearer";
     private Long id;
 
+    // 🏢 Company Info
     private String companyName;
     private String industry;
-    private String teamSize;
+    private Integer companySizeChoice; // replaces teamSize
+
+    // ☎️ Contact & Web Info
     private String phone;
     private String website;
+
+    // 📧 Authentication
     private String email;
+
+    // 👤 Role
     private String role;
 
+    // ✅ Constructor matching AuthService logic
     public AuthResponse(String token, Long id, String companyName, String industry,
-                        String teamSize, String phone, String website, String email, String role) {
+                        Integer companySizeChoice, String phone, String website,
+                        String email, String role) {
         this.token = token;
         this.id = id;
         this.companyName = companyName;
         this.industry = industry;
-        this.teamSize = teamSize;
+        this.companySizeChoice = companySizeChoice;
         this.phone = phone;
         this.website = website;
         this.email = email;

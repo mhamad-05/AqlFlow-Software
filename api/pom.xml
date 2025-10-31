@@ -4,6 +4,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
+    <groupId>com.aqlflow</groupId>
+    <artifactId>aqlflow-api</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -12,9 +16,6 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.aqlura.companymanager</groupId>
-    <artifactId>aqlflow</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
     <name>AqlFlow</name>
     <description>AqlFlow — Intelligent Company Management System by Aqlura</description>
 

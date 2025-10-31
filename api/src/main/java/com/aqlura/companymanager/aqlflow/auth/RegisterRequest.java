@@ -1,6 +1,5 @@
 package com.aqlura.companymanager.aqlflow.auth;
 
-import com.aqlura.companymanager.aqlflow.user.User;
 import lombok.Data;
 
 @Data
@@ -9,7 +8,7 @@ public class RegisterRequest {
     // 🏢 Company Information
     private String companyName;
     private String industry;
-    private User.TeamSize teamSize;
+    private Integer companySizeChoice;  // matches `company_size_choice` INT in DB
 
     // ☎️ Contact & Web Info
     private String phone;
@@ -19,7 +18,13 @@ public class RegisterRequest {
     private String email;
     private String password;
 
-    // 👤 Role & Status
-    private User.Role role;
-    private Boolean agreedTerms;
+    // 👤 Role & Department
+    private String role;        // now plain String (not enum)
+    private String department;  // new field in DB
+
+    // 🖼️ Optional profile data
+    private String avatarUrl;   // added to match DB column
+
+    // ✅ Status
+    private Boolean isVerified = false; // matches DB default
 }

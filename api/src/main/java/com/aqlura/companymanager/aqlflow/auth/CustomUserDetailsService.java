@@ -19,10 +19,11 @@ public class CustomUserDetailsService implements UserDetailsService {
         User user = repo.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
 
+        // Return Spring Security user with roles and password
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())
                 .password(user.getPassword())
-                .roles(user.getRole().name())
+                .roles(user.getRole() != null ? user.getRole().toUpperCase() : "USER") // ✅ role is now String
                 .build();
     }
 }

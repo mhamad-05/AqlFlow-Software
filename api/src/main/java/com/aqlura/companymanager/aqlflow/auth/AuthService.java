@@ -31,41 +31,45 @@ public class AuthService {
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("Email is already in use!");
         }
+        System.out.println("Register request: " + request);
 
-        // Create new user
-        User user = new User();
-        user.setCompanyName(request.getCompanyName());
-        user.setIndustry(request.getIndustry());
-        user.setTeamSize(request.getTeamSize());
-        user.setPhone(request.getPhone());
-        user.setWebsite(request.getWebsite());
-        user.setEmail(request.getEmail());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setRole(request.getRole());
-        user.setAgreedTerms(request.getAgreedTerms());
-        user.setIsActive(true);
+
+        // 🧩 Build the new user based on your current DB + entity
+        User user = User.builder()
+                .companyName(request.getCompanyName())
+                .industry(request.getIndustry())
+                .companySizeChoice(request.getCompanySizeChoice())
+                .phone(request.getPhone())
+                .website(request.getWebsite())
+                .email(request.getEmail())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .role(request.getRole())
+                .department(request.getDepartment())
+                .avatarUrl(request.getAvatarUrl())
+                .isVerified(request.getIsVerified() != null ? request.getIsVerified() : false)
+                .build();
 
         User savedUser = userRepository.save(user);
 
-        // Generate JWT token
+        // 🎫 Generate JWT token
         String token = jwtUtil.generateToken(savedUser.getEmail());
 
+        // 🎯 Return complete response
         return new AuthResponse(
                 token,
                 savedUser.getId(),
                 savedUser.getCompanyName(),
                 savedUser.getIndustry(),
-                savedUser.getTeamSize().name(),
+                savedUser.getCompanySizeChoice(),
                 savedUser.getPhone(),
                 savedUser.getWebsite(),
                 savedUser.getEmail(),
-                savedUser.getRole().name()
+                savedUser.getRole()
         );
     }
 
     // 🔐 Login
     public AuthResponse login(LoginRequest request) {
-
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
         );
@@ -81,15 +85,15 @@ public class AuthService {
                 user.getId(),
                 user.getCompanyName(),
                 user.getIndustry(),
-                user.getTeamSize().name(),
+                user.getCompanySizeChoice(),
                 user.getPhone(),
                 user.getWebsite(),
                 user.getEmail(),
-                user.getRole().name()
+                user.getRole()
         );
     }
 
-    // ✅ Token validation (optional for middleware)
+    // ✅ Token validation (optional middleware helper)
     public boolean validateToken(String token) {
         return jwtUtil.validateToken(token);
     }
