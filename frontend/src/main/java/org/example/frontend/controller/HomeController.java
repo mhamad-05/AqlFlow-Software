@@ -1,5 +1,6 @@
 package org.example.frontend.controller;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -8,6 +9,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import org.example.frontend.theme.ThemeManager;
+import org.example.frontend.util.SceneManager;
+import org.example.frontend.util.Scenes;
 
 import java.io.IOException;
 
@@ -22,6 +25,9 @@ public class HomeController {
     @FXML
     private HeaderController dynamicHeaderController;
 
+    @FXML
+    private Button logoutButton;
+
     // -------------------------------
     // 🔘 THEME TOGGLING
     // -------------------------------
@@ -31,6 +37,15 @@ public class HomeController {
             ThemeManager.toggleTheme(themeToggleButton.getScene());
             syncThemeToggleIcon();
         }
+    }
+    public void handleLogout() {
+        try {
+
+            SceneManager.switcher(Scenes.login());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
     private void syncThemeToggleIcon() {
@@ -126,4 +141,6 @@ public class HomeController {
                 new String[]{"Section1", "Section2", "Section3","Section4"}
         );
     }
+
+
 }

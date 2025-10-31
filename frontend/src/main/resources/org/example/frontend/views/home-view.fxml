@@ -9,6 +9,8 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.control.Tooltip?>
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="org.example.frontend.controller.HomeController"
@@ -44,6 +46,13 @@
                             <StackPane.margin>
                                 <Insets bottom="24.0" left="24.0"/>
                             </StackPane.margin>
+                        </Button>
+                        <Button fx:id="logoutButton"
+                                onAction="#handleLogout"
+                                text="⏻">
+                            <tooltip>
+                                <Tooltip text="Logout"/>
+                            </tooltip>
                         </Button>
                     </children>
                 </HBox>

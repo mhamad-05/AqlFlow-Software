@@ -20,6 +20,8 @@ module org.example.frontend {
     opens org.example.frontend to javafx.fxml, com.fasterxml.jackson.databind;
     opens org.example.frontend.controller to javafx.fxml, com.fasterxml.jackson.databind;
     opens org.example.frontend.model to com.fasterxml.jackson.databind;
+    opens org.example.frontend.requests to com.fasterxml.jackson.databind;
+
 
     // ✅ Export packages for reusability
     exports org.example.frontend;
