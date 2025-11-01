@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.HBox?>
@@ -20,12 +19,10 @@
         <URL value="@../../styles/projects-view-style.css"/>
     </stylesheets>
 
-    <padding>
-        <Insets bottom="22.0" left="22.0" right="22.0" top="22.0"/>
-    </padding>
-
     <children>
-        <VBox spacing="18.0">
+        <VBox spacing="18.0"
+              styleClass="project-card-content"
+              fillWidth="true">
             <children>
                 <HBox spacing="14.0" alignment="CENTER_LEFT">
                     <Label fx:id="projectIcon" styleClass="project-card-icon" text="🚀"/>
@@ -59,7 +56,11 @@
                     </VBox>
                 </VBox>
 
-                <FlowPane fx:id="tagContainer" hgap="8.0" vgap="8.0" prefWrapLength="200.0"/>
+                <FlowPane fx:id="tagContainer"
+                          hgap="8.0"
+                          vgap="8.0"
+                          prefWrapLength="220.0"
+                          styleClass="project-card-tags"/>
 
                 <Label text="Open Detail →" styleClass="project-card-link"/>
             </children>

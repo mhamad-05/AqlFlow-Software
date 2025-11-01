@@ -7,9 +7,9 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 
 <?import java.net.URL?>
@@ -56,60 +56,59 @@
                               styleClass="project-block project-controls">
                             <TextField fx:id="searchField"
                                        prefWidth="320.0"
-                                       promptText="Search projects, owners, or categories"/>
-                            <ComboBox fx:id="statusFilter" prefWidth="170.0"/>
-                            <ComboBox fx:id="sortFilter" prefWidth="150.0"/>
+                                       promptText="Search projects, owners, or categories"
+                                       styleClass="text-input project-search-field"/>
+                            <ComboBox fx:id="statusFilter"
+                                      prefWidth="170.0"
+                                      styleClass="project-control-input"/>
+                            <ComboBox fx:id="sortFilter"
+                                      prefWidth="150.0"
+                                      styleClass="project-control-input"/>
                             <Region HBox.hgrow="ALWAYS"/>
                             <Button text="＋ New Project"
                                     onAction="#handleCreateProject"
                                     styleClass="primary-button project-create-button"/>
                         </HBox>
 
-                        <HBox alignment="CENTER"
-                              maxWidth="860.0"
-                              spacing="18.0"
-                              styleClass="project-block project-stats">
-                            <VBox alignment="CENTER_LEFT"
-                                  prefWidth="200.0"
-                                  spacing="8.0"
-                                  HBox.hgrow="ALWAYS"
-                                  styleClass="stat-card">
-                                <Label text="Total Projects" styleClass="stat-label"/>
-                                <Label fx:id="totalProjectsValue" text="0" styleClass="stat-value"/>
-                            </VBox>
-                            <VBox alignment="CENTER_LEFT"
-                                  prefWidth="200.0"
-                                  spacing="8.0"
-                                  HBox.hgrow="ALWAYS"
-                                  styleClass="stat-card">
-                                <Label text="Active" styleClass="stat-label"/>
-                                <Label fx:id="activeProjectsValue" text="0" styleClass="stat-value"/>
-                            </VBox>
-                            <VBox alignment="CENTER_LEFT"
-                                  prefWidth="200.0"
-                                  spacing="8.0"
-                                  HBox.hgrow="ALWAYS"
-                                  styleClass="stat-card">
-                                <Label text="Completed" styleClass="stat-label"/>
-                                <Label fx:id="completedProjectsValue" text="0" styleClass="stat-value"/>
-                            </VBox>
-                            <VBox alignment="CENTER_LEFT"
-                                  prefWidth="200.0"
-                                  spacing="8.0"
-                                  HBox.hgrow="ALWAYS"
-                                  styleClass="stat-card">
-                                <Label text="Upcoming Milestones" styleClass="stat-label"/>
-                                <Label fx:id="upcomingMilestonesValue" text="0" styleClass="stat-value"/>
-                            </VBox>
-                        </HBox>
+                        <FlowPane alignment="CENTER"
+                                  hgap="18.0"
+                                  maxWidth="860.0"
+                                  prefWrapLength="860.0"
+                                  vgap="18.0"
+                                  styleClass="project-block project-stats">
+                            <children>
+                                <VBox alignment="CENTER_LEFT"
+                                      spacing="8.0"
+                                      styleClass="stat-card">
+                                    <Label text="Total Projects" styleClass="stat-label"/>
+                                    <Label fx:id="totalProjectsValue" text="0" styleClass="stat-value"/>
+                                </VBox>
+                                <VBox alignment="CENTER_LEFT"
+                                      spacing="8.0"
+                                      styleClass="stat-card">
+                                    <Label text="Active" styleClass="stat-label"/>
+                                    <Label fx:id="activeProjectsValue" text="0" styleClass="stat-value"/>
+                                </VBox>
+                                <VBox alignment="CENTER_LEFT"
+                                      spacing="8.0"
+                                      styleClass="stat-card">
+                                    <Label text="Completed" styleClass="stat-label"/>
+                                    <Label fx:id="completedProjectsValue" text="0" styleClass="stat-value"/>
+                                </VBox>
+                                <VBox alignment="CENTER_LEFT"
+                                      spacing="8.0"
+                                      styleClass="stat-card">
+                                    <Label text="Upcoming Milestones" styleClass="stat-label"/>
+                                    <Label fx:id="upcomingMilestonesValue" text="0" styleClass="stat-value"/>
+                                </VBox>
+                            </children>
+                        </FlowPane>
 
-                        <TilePane fx:id="projectCardsPane"
+                        <FlowPane fx:id="projectCardsPane"
                                   alignment="TOP_CENTER"
                                   hgap="24.0"
                                   maxWidth="860.0"
-                                  prefColumns="3"
-                                  prefTileHeight="280.0"
-                                  prefTileWidth="260.0"
+                                  prefWrapLength="860.0"
                                   vgap="24.0"
                                   styleClass="project-grid"/>
                     </children>

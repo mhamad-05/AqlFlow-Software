@@ -39,9 +39,12 @@
     -fx-spacing: 14;
 }
 
+.project-search-field {
+    -fx-pref-width: 320;
+}
+
 .project-stats {
     -fx-alignment: center;
-    -fx-spacing: 18;
 }
 
 .project-section-title {
@@ -76,7 +79,8 @@
 }
 
 .project-controls .text-field,
-.project-controls .combo-box {
+.project-controls .combo-box,
+.project-control-input {
     -fx-background-radius: 18;
     -fx-border-radius: 18;
     -fx-background-color: rgba(241, 245, 249, 0.9);
@@ -86,7 +90,8 @@
 }
 
 .theme-dark .project-controls .text-field,
-.theme-dark .project-controls .combo-box {
+.theme-dark .project-controls .combo-box,
+.theme-dark .project-control-input {
     -fx-background-color: rgba(30, 41, 59, 0.82);
     -fx-border-color: rgba(96, 165, 250, 0.35);
     -fx-text-fill: rgba(226, 232, 240, 0.92);
@@ -103,6 +108,9 @@
     -fx-padding: 18 20;
     -fx-border-color: rgba(79, 70, 229, 0.18);
     -fx-effect: dropshadow(gaussian, rgba(79, 70, 229, 0.18), 26, 0.36, 0, 10);
+    -fx-min-width: 180;
+    -fx-pref-width: 200;
+    -fx-min-height: 132;
 }
 
 .stat-label {
@@ -146,6 +154,7 @@
     -fx-max-width: 260;
     -fx-min-height: 260;
     -fx-pref-height: 280;
+    -fx-padding: 22;
 }
 
 .project-card .progress-bar {
@@ -163,7 +172,7 @@
 }
 
 .project-card:hover {
-    -fx-translate-y: -4;
+    -fx-translate-y: -5;
     -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.32), 40, 0.38, 0, 16);
 }
 
@@ -234,6 +243,10 @@
     -fx-font-weight: 600;
 }
 
+.project-card-tags {
+    -fx-padding: 4 0 0 0;
+}
+
 .theme-dark .project-tag {
     -fx-background-color: rgba(37, 99, 235, 0.28);
     -fx-text-fill: rgba(226, 232, 240, 0.92);
@@ -242,6 +255,12 @@
 .project-card-link {
     -fx-text-fill: rgba(79, 70, 229, 0.95);
     -fx-font-weight: 600;
+    -fx-font-size: 12px;
+    -fx-padding: 6 0 0 0;
+}
+
+.project-card-link:hover {
+    -fx-underline: true;
 }
 
 .theme-dark .project-card-title,
@@ -271,6 +290,7 @@
 
 .project-placeholder-badges {
     -fx-alignment: center-left;
+    -fx-padding: 6 0 0 0;
 }
 
 .theme-dark .project-section-subtitle {

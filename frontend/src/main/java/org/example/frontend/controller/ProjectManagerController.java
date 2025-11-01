@@ -11,7 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.TilePane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -41,7 +41,7 @@ public class ProjectManagerController {
     private ComboBox<String> sortFilter;
 
     @FXML
-    private TilePane projectCardsPane;
+    private FlowPane projectCardsPane;
 
     @FXML
     private Label totalProjectsValue;
