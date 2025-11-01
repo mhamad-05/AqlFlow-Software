@@ -2,13 +2,14 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
 
 <?import java.net.URL?>
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       alignment="CENTER_LEFT"
+      maxWidth="860.0"
       spacing="18.0"
       styleClass="section-container project-placeholder">
 
@@ -26,13 +27,18 @@
         <Label text="Future-ready analytics spanning portfolio health, prioritization signals, and value narratives."
                wrapText="true"
                styleClass="project-section-subtitle"/>
-        <HBox spacing="12.0" styleClass="project-placeholder-badges">
+        <FlowPane alignment="CENTER_LEFT"
+                  hgap="10.0"
+                  maxWidth="780.0"
+                  prefWrapLength="560.0"
+                  vgap="10.0"
+                  styleClass="project-placeholder-badges">
             <children>
                 <Label text="Capacity Planning" styleClass="project-tag"/>
                 <Label text="Scenario Modeling" styleClass="project-tag"/>
                 <Label text="Executive Dashboards" styleClass="project-tag"/>
             </children>
-        </HBox>
+        </FlowPane>
         <Label text="Integrations with finance, HR, and operations modules will power adaptive prioritization and storytelling."
                wrapText="true"
                styleClass="muted-text"/>

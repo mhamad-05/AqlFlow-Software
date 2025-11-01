@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -20,46 +20,68 @@
         <URL value="@../../styles/projects-view-style.css"/>
     </stylesheets>
 
-    <padding>
-        <Insets bottom="22.0" left="22.0" right="22.0" top="22.0"/>
-    </padding>
-
     <children>
-        <VBox spacing="18.0">
+        <VBox spacing="20.0"
+              fillWidth="true"
+              styleClass="project-card-content">
             <children>
-                <HBox spacing="14.0" alignment="CENTER_LEFT">
-                    <Label fx:id="projectIcon" styleClass="project-card-icon" text="🚀"/>
-                    <VBox spacing="6.0" alignment="CENTER_LEFT">
-                        <Label fx:id="projectTitle" text="Project Title" styleClass="project-card-title" wrapText="true"/>
-                        <Label fx:id="projectStatus" text="In Progress" styleClass="project-card-status"/>
+                <HBox spacing="16.0" alignment="CENTER_LEFT">
+                    <StackPane styleClass="project-card-icon-wrapper">
+                        <Label fx:id="projectIcon" styleClass="project-card-icon" text="🚀"/>
+                    </StackPane>
+                    <VBox spacing="6.0" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                        <Label fx:id="projectTitle"
+                               text="Project Title"
+                               wrapText="true"
+                               styleClass="project-card-title"/>
+                        <Label fx:id="projectSubtitle"
+                               text="Experience the next release"
+                               wrapText="true"
+                               styleClass="project-card-subtitle"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="projectStatus" text="In Progress" styleClass="project-card-status"/>
+                </HBox>
+
+                <HBox spacing="16.0"
+                      alignment="CENTER_LEFT"
+                      styleClass="project-meta-row">
+                    <VBox alignment="CENTER_LEFT"
+                          spacing="4.0"
+                          styleClass="project-meta-item">
+                        <Label text="Owner" styleClass="project-meta-label"/>
+                        <Label fx:id="projectOwner" text="Amelia Reed" styleClass="project-meta-value"/>
+                    </VBox>
+                    <VBox alignment="CENTER_LEFT"
+                          spacing="4.0"
+                          styleClass="project-meta-item">
+                        <Label text="Category" styleClass="project-meta-label"/>
+                        <Label fx:id="projectCategory" text="Automation" styleClass="project-meta-value"/>
+                    </VBox>
+                    <VBox alignment="CENTER_LEFT"
+                          spacing="4.0"
+                          styleClass="project-meta-item">
+                        <Label text="Due" styleClass="project-meta-label"/>
+                        <Label fx:id="projectDueDate" text="Oct 12" styleClass="project-meta-value"/>
                     </VBox>
                 </HBox>
 
-                <VBox spacing="10.0" alignment="CENTER_LEFT">
-                    <HBox spacing="12.0" styleClass="project-card-meta">
-                        <children>
-                            <Label text="Owner" styleClass="project-meta-label"/>
-                            <Label fx:id="projectOwner" text="Amelia Reed" styleClass="project-meta-value"/>
-                            <Label text="Due" styleClass="project-meta-label"/>
-                            <Label fx:id="projectDueDate" text="Oct 12" styleClass="project-meta-value"/>
-                        </children>
+                <VBox spacing="10.0"
+                      alignment="CENTER_LEFT"
+                      fx:id="progressWrapper"
+                      styleClass="project-progress-block">
+                    <Label text="Delivery Progress" styleClass="project-progress-label"/>
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <ProgressBar fx:id="projectProgress" prefWidth="200.0"/>
+                        <Label fx:id="projectProgressLabel" text="72%" styleClass="project-progress-value"/>
                     </HBox>
-                    <HBox spacing="12.0" styleClass="project-card-meta">
-                        <children>
-                            <Label text="Category" styleClass="project-meta-label"/>
-                            <Label fx:id="projectCategory" text="Automation" styleClass="project-meta-value"/>
-                        </children>
-                    </HBox>
-                    <VBox spacing="8.0" fx:id="progressWrapper">
-                        <Label text="Delivery Progress" styleClass="project-meta-label"/>
-                        <HBox spacing="10.0" alignment="CENTER_LEFT">
-                            <ProgressBar fx:id="projectProgress" prefWidth="180.0"/>
-                            <Label fx:id="projectProgressLabel" text="72%" styleClass="project-progress-label"/>
-                        </HBox>
-                    </VBox>
                 </VBox>
 
-                <FlowPane fx:id="tagContainer" hgap="8.0" vgap="8.0" prefWrapLength="200.0"/>
+                <FlowPane fx:id="tagContainer"
+                          hgap="8.0"
+                          vgap="8.0"
+                          prefWrapLength="236.0"
+                          styleClass="project-card-tags"/>
 
                 <Label text="Open Detail →" styleClass="project-card-link"/>
             </children>
