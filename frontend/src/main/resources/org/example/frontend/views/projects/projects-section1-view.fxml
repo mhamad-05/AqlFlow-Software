@@ -17,7 +17,8 @@
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="org.example.frontend.controller.ProjectManagerController"
             fx:id="sectionRoot"
-            prefWidth="1080.0"
+            maxWidth="Infinity"
+            maxHeight="Infinity"
             styleClass="section-container project-manager-root">
 
     <stylesheets>
@@ -26,13 +27,17 @@
 
     <center>
         <ScrollPane fitToWidth="true"
+                    fitToHeight="true"
                     hbarPolicy="NEVER"
                     vbarPolicy="AS_NEEDED"
                     BorderPane.alignment="CENTER"
+                    maxWidth="Infinity"
+                    maxHeight="Infinity"
                     styleClass="project-content-scroll">
             <content>
                 <VBox alignment="TOP_CENTER"
                       spacing="32.0"
+                      maxWidth="Infinity"
                       styleClass="project-content">
                     <padding>
                         <Insets bottom="40.0" left="36.0" right="36.0" top="32.0"/>
@@ -107,10 +112,13 @@
 
                         <StackPane fx:id="projectCardsWrapper"
                                    alignment="TOP_CENTER"
+                                   maxWidth="Infinity"
+                                   maxHeight="Infinity"
                                    VBox.vgrow="ALWAYS"
                                    styleClass="project-grid-wrapper">
                             <children>
                                 <FlowPane fx:id="projectCardsPane"
+                                          maxWidth="Infinity"
                                           alignment="TOP_CENTER"
                                           hgap="24.0"
                                           vgap="24.0"
