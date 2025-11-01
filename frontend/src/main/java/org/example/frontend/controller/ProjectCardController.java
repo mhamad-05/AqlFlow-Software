@@ -52,6 +52,7 @@ public class ProjectCardController {
     private Consumer<Project> onOpenDetail;
 
     public void setProject(Project project) {
+        System.out.println(project.getName());
         this.project = project;
         projectIcon.setText(project.getIcon() != null ? project.getIcon() : "🚀");
         projectTitle.setText(project.getName());

@@ -13,6 +13,7 @@ import com.lowagie.text.pdf.PdfWriter;
 import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.time.format.DateTimeFormatter;
 import java.util.stream.Collectors;
 
@@ -67,6 +68,8 @@ public class ProjectPdfRenderer {
             return outputStream.toByteArray();
         } catch (DocumentException e) {
             throw new IllegalStateException("Unable to generate project PDF", e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
