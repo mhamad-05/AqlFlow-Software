@@ -43,6 +43,10 @@ public class ProjectManagerController {
     @FXML
     private FlowPane projectCardsPane;
     @FXML
+    private StackPane projectCardsWrapper;
+    @FXML
+    private Label emptyPlaceholder;
+    @FXML
     private Label totalProjectsValue;
     @FXML
     private Label activeProjectsValue;
@@ -57,9 +61,15 @@ public class ProjectManagerController {
 
     @FXML
     private void initialize() {
+        configureProjectGrid();
         configureFilters();
         searchDebounce.setOnFinished(evt -> fetchProjects());
         fetchProjects();
+    }
+
+    private void configureProjectGrid() {
+        projectCardsPane.prefWidthProperty().bind(projectCardsWrapper.widthProperty());
+        projectCardsPane.prefWrapLengthProperty().bind(projectCardsWrapper.widthProperty());
     }
 
     private void configureFilters() {
@@ -115,6 +125,11 @@ public class ProjectManagerController {
 
     private void renderProjects(List<Project> items) {
         projectCardsPane.getChildren().clear();
+        boolean hasProjects = items != null && !items.isEmpty();
+        updateEmptyState(hasProjects);
+        if (!hasProjects) {
+            return;
+        }
         for (Project project : items) {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/frontend/views/projects/project-card.fxml"));
@@ -205,6 +220,8 @@ public class ProjectManagerController {
         sectionRoot.setCursor(loading ? Cursor.WAIT : Cursor.DEFAULT);
         projectCardsPane.setDisable(loading);
         projectCardsPane.setOpacity(loading ? 0.5 : 1.0);
+        emptyPlaceholder.setDisable(loading);
+        emptyPlaceholder.setOpacity(loading ? 0.5 : 1.0);
     }
 
     private String resolveStatusFilter() {
@@ -232,6 +249,11 @@ public class ProjectManagerController {
         alert.setHeaderText(message);
         alert.setContentText(throwable != null ? throwable.getMessage() : "Unexpected error");
         alert.show();
+    }
+
+    private void updateEmptyState(boolean hasProjects) {
+        emptyPlaceholder.setVisible(!hasProjects);
+        emptyPlaceholder.setManaged(!hasProjects);
     }
 
     private record ProjectsPayload(List<Project> projects, ProjectSummary summary) {

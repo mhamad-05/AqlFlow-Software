@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <?import java.net.URL?>
@@ -105,13 +105,25 @@
                             </FlowPane>
                         </HBox>
 
-                        <FlowPane fx:id="projectCardsPane"
-                                  alignment="TOP_CENTER"
-                                  hgap="24.0"
-                                  maxWidth="960.0"
-                                  prefWrapLength="960.0"
-                                  vgap="24.0"
-                                  styleClass="project-grid"/>
+                        <StackPane fx:id="projectCardsWrapper"
+                                   alignment="TOP_CENTER"
+                                   VBox.vgrow="ALWAYS"
+                                   styleClass="project-grid-wrapper">
+                            <children>
+                                <FlowPane fx:id="projectCardsPane"
+                                          alignment="TOP_CENTER"
+                                          hgap="24.0"
+                                          vgap="24.0"
+                                          StackPane.alignment="TOP_CENTER"
+                                          styleClass="project-grid"/>
+                                <Label fx:id="emptyPlaceholder"
+                                       text="No projects yet"
+                                       visible="false"
+                                       managed="false"
+                                       StackPane.alignment="CENTER"
+                                       styleClass="project-empty-placeholder"/>
+                            </children>
+                        </StackPane>
                     </children>
                 </VBox>
             </content>
