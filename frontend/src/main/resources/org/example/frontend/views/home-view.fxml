@@ -110,7 +110,7 @@
                 <!-- Header is included only ONCE here -->
                 <fx:include fx:id="dynamicHeader" source="header-view.fxml"/>
 
-                <StackPane fx:id="mainSectionContainer" prefHeight="600.0"/>
+                <StackPane fx:id="mainSectionContainer" VBox.vgrow="ALWAYS"/>
             </children>
 
         </VBox>

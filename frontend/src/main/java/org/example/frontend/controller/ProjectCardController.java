@@ -53,25 +53,25 @@ public class ProjectCardController {
 
     public void setProject(Project project) {
         this.project = project;
-        projectIcon.setText(project.getIconGlyph());
-        projectTitle.setText(project.getTitle());
-        projectStatus.setText(project.getStatus());
-        String subtitle = formatSubtitle(project.getDescription());
+        projectIcon.setText(project.getIcon() != null ? project.getIcon() : "🚀");
+        projectTitle.setText(project.getName());
+        projectStatus.setText(project.getStatusDisplay());
+        String subtitle = formatSubtitle(project.getHeadline());
         projectSubtitle.setText(subtitle);
         boolean showSubtitle = !subtitle.isEmpty();
         projectSubtitle.setVisible(showSubtitle);
         projectSubtitle.setManaged(showSubtitle);
         projectOwner.setText(project.getOwner());
-        projectDueDate.setText(project.getDueDate());
+        projectDueDate.setText(project.getDueDate() != null ? project.getDueDate().toString() : "—");
         projectCategory.setText(project.getCategory());
-        double progressValue = Math.max(0, Math.min(100, project.getCompletion())) / 100.0;
+        double progressValue = Math.max(0, Math.min(100, project.getProgress())) / 100.0;
         projectProgress.setProgress(progressValue);
-        projectProgressLabel.setText(String.format("%d%%", project.getCompletion()));
-        boolean showProgress = project.getCompletion() > 0;
+        projectProgressLabel.setText(String.format("%d%%", project.getProgress()));
+        boolean showProgress = project.getProgress() > 0;
         progressWrapper.setVisible(showProgress);
         progressWrapper.setManaged(showProgress);
 
-        cardRoot.setStyle(String.format("-project-accent: %s;", project.getAccentColor()));
+        cardRoot.setStyle(String.format("-project-accent: %s;", project.getAccentColorOrDefault()));
 
         tagContainer.getChildren().clear();
         project.getTags().forEach(tag -> {
