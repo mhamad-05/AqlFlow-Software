@@ -9,8 +9,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.TilePane;
+import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -27,7 +29,7 @@ import java.util.stream.Collectors;
 public class ProjectManagerController {
 
     @FXML
-    private VBox sectionRoot;
+    private BorderPane sectionRoot;
 
     @FXML
     private TextField searchField;
@@ -39,7 +41,7 @@ public class ProjectManagerController {
     private ComboBox<String> sortFilter;
 
     @FXML
-    private FlowPane projectCardsPane;
+    private TilePane projectCardsPane;
 
     @FXML
     private Label totalProjectsValue;
@@ -207,13 +209,15 @@ public class ProjectManagerController {
             scene.getStylesheets().add(ThemeManager.getBaseStylesheet());
             scene.getStylesheets().add(getClass().getResource("/org/example/frontend/styles/project-detail-view-style.css").toExternalForm());
             ThemeManager.applyTheme(scene);
+            scene.setFill(Color.TRANSPARENT);
 
-            Stage stage = new Stage(StageStyle.DECORATED);
+            Stage stage = new Stage(StageStyle.TRANSPARENT);
             stage.initOwner(sectionRoot.getScene().getWindow());
             stage.initModality(Modality.WINDOW_MODAL);
             stage.setTitle(project.getTitle());
             stage.setScene(scene);
             stage.setResizable(false);
+            stage.centerOnScreen();
             stage.show();
         } catch (IOException e) {
             throw new RuntimeException("Unable to open project detail view", e);
