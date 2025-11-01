@@ -1,0 +1,233 @@
+.project-manager-root {
+    -fx-background-color: rgba(255, 255, 255, 0.82);
+    -fx-background-radius: 32;
+    -fx-border-radius: 32;
+    -fx-border-color: rgba(148, 163, 184, 0.26);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(148, 163, 184, 0.24), 38, 0.36, 0, 14);
+}
+
+.project-section-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+    -fx-text-fill: rgba(15, 23, 42, 0.95);
+}
+
+.project-section-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(71, 85, 105, 0.85);
+    -fx-line-spacing: 2px;
+}
+
+.theme-dark .project-manager-root {
+    -fx-background-color: rgba(15, 23, 42, 0.88);
+    -fx-border-color: rgba(59, 130, 246, 0.28);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 40, 0.38, 0, 16);
+}
+
+.project-controls .text-field,
+.project-controls .combo-box {
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-background-color: rgba(241, 245, 249, 0.9);
+    -fx-border-color: rgba(148, 163, 184, 0.32);
+    -fx-padding: 10 14;
+    -fx-effect: null;
+}
+
+.theme-dark .project-controls .text-field,
+.theme-dark .project-controls .combo-box {
+    -fx-background-color: rgba(30, 41, 59, 0.82);
+    -fx-border-color: rgba(96, 165, 250, 0.35);
+    -fx-text-fill: rgba(226, 232, 240, 0.92);
+}
+
+.project-create-button {
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.32), 26, 0.32, 0, 12);
+}
+
+.project-stats {
+    -fx-alignment: center-left;
+}
+
+.stat-card {
+    -fx-background-color: rgba(79, 70, 229, 0.1);
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-padding: 18 20;
+    -fx-border-color: rgba(79, 70, 229, 0.18);
+}
+
+.stat-label {
+    -fx-text-fill: rgba(71, 85, 105, 0.85);
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.stat-value {
+    -fx-text-fill: rgba(30, 64, 175, 0.95);
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+}
+
+.theme-dark .stat-card {
+    -fx-background-color: rgba(37, 99, 235, 0.22);
+    -fx-border-color: rgba(37, 99, 235, 0.32);
+}
+
+.theme-dark .stat-value {
+    -fx-text-fill: rgba(224, 231, 255, 0.95);
+}
+
+.project-scroll {
+    -fx-background-color: transparent;
+    -fx-padding: 4 6 12 2;
+}
+
+.project-grid {
+    -fx-padding: 4 4 24 4;
+}
+
+.project-card {
+    -project-accent: rgba(79, 70, 229, 1.0);
+    -fx-background-color: rgba(255, 255, 255, 0.9);
+    -fx-background-radius: 26;
+    -fx-border-radius: 26;
+    -fx-border-color: rgba(148, 163, 184, 0.26);
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(148, 163, 184, 0.26), 32, 0.32, 0, 14);
+}
+
+.project-card .progress-bar {
+    -fx-background-color: transparent;
+}
+
+.project-card .progress-bar .track {
+    -fx-background-color: rgba(148, 163, 184, 0.22);
+    -fx-background-radius: 10;
+}
+
+.project-card .progress-bar .bar {
+    -fx-background-color: linear-gradient(to right, derive(-project-accent, 15%), -project-accent);
+    -fx-background-radius: 10;
+}
+
+.project-card:hover {
+    -fx-translate-y: -4;
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.32), 40, 0.38, 0, 16);
+}
+
+.project-card:pressed {
+    -fx-translate-y: 0;
+}
+
+.theme-dark .project-card {
+    -fx-background-color: rgba(15, 23, 42, 0.92);
+    -fx-border-color: rgba(96, 165, 250, 0.32);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 40, 0.38, 0, 16);
+}
+
+.theme-dark .project-card .progress-bar .track {
+    -fx-background-color: rgba(37, 99, 235, 0.22);
+}
+
+.theme-dark .project-card .progress-bar .bar {
+    -fx-background-color: linear-gradient(to right, rgba(59, 130, 246, 0.65), rgba(14, 165, 233, 0.85));
+}
+
+.project-card-icon {
+    -fx-font-size: 28px;
+}
+
+.project-card-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+    -fx-text-fill: rgba(15, 23, 42, 0.92);
+}
+
+.project-card-status {
+    -fx-background-color: linear-gradient(to right, rgba(79, 70, 229, 0.18), rgba(14, 165, 233, 0.24));
+    -fx-text-fill: rgba(30, 64, 175, 0.95);
+    -fx-font-size: 12px;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
+
+.project-card-meta {
+    -fx-alignment: center-left;
+}
+
+.project-meta-label {
+    -fx-text-fill: rgba(71, 85, 105, 0.7);
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.project-meta-value {
+    -fx-text-fill: rgba(30, 41, 59, 0.92);
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+.project-progress-label {
+    -fx-font-weight: 700;
+    -fx-text-fill: rgba(30, 41, 59, 0.92);
+}
+
+.project-tag {
+    -fx-background-color: rgba(148, 163, 184, 0.22);
+    -fx-text-fill: rgba(30, 41, 59, 0.85);
+    -fx-padding: 4 12;
+    -fx-background-radius: 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.theme-dark .project-tag {
+    -fx-background-color: rgba(37, 99, 235, 0.28);
+    -fx-text-fill: rgba(226, 232, 240, 0.92);
+}
+
+.project-card-link {
+    -fx-text-fill: rgba(79, 70, 229, 0.95);
+    -fx-font-weight: 600;
+}
+
+.theme-dark .project-card-title,
+.theme-dark .project-meta-value,
+.theme-dark .project-progress-label {
+    -fx-text-fill: rgba(226, 232, 240, 0.92);
+}
+
+.theme-dark .project-card-status {
+    -fx-text-fill: rgba(224, 231, 255, 0.95);
+}
+
+.project-placeholder {
+    -fx-background-color: rgba(255, 255, 255, 0.82);
+    -fx-background-radius: 32;
+    -fx-border-radius: 32;
+    -fx-border-color: rgba(148, 163, 184, 0.26);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(148, 163, 184, 0.22), 32, 0.28, 0, 12);
+}
+
+.theme-dark .project-placeholder {
+    -fx-background-color: rgba(15, 23, 42, 0.88);
+    -fx-border-color: rgba(96, 165, 250, 0.28);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 36, 0.32, 0, 14);
+}
+
+.project-placeholder-badges {
+    -fx-alignment: center-left;
+}
+
+.theme-dark .project-section-subtitle {
+    -fx-text-fill: rgba(203, 213, 225, 0.85);
+}
+
+.theme-dark .project-meta-label {
+    -fx-text-fill: rgba(148, 163, 184, 0.75);
+}

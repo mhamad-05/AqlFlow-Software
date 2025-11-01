@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.frontend.controller.ProjectDetailController"
+           prefHeight="620.0"
+           prefWidth="880.0"
+           styleClass="project-detail-root">
+
+    <stylesheets>
+        <URL value="@../../styles/project-detail-view-style.css"/>
+    </stylesheets>
+
+    <children>
+        <BorderPane>
+            <top>
+                <StackPane fx:id="heroBanner" prefHeight="220.0" styleClass="project-hero" BorderPane.alignment="CENTER">
+                    <children>
+                        <ImageView fx:id="heroImage" fitHeight="220.0" preserveRatio="true" opacity="0.22"/>
+                        <VBox alignment="CENTER_LEFT" spacing="16.0" styleClass="project-hero-overlay">
+                            <children>
+                                <Label fx:id="projectIcon" text="🚀" styleClass="project-hero-icon"/>
+                                <Label fx:id="projectTitle" text="Project Title" styleClass="project-hero-title" wrapText="true"/>
+                                <Label fx:id="projectStatus" text="In Progress" styleClass="project-hero-status"/>
+                            </children>
+                        </VBox>
+                        <Button fx:id="closeButton" text="✕" onAction="#handleClose" styleClass="detail-close-button"
+                                StackPane.alignment="TOP_RIGHT">
+                            <StackPane.margin>
+                                <Insets top="18.0" right="18.0"/>
+                            </StackPane.margin>
+                        </Button>
+                    </children>
+                </StackPane>
+            </top>
+            <center>
+                <VBox spacing="18.0">
+                    <padding>
+                        <Insets top="24.0" right="32.0" bottom="32.0" left="32.0"/>
+                    </padding>
+                    <children>
+                        <HBox spacing="18.0" alignment="CENTER_LEFT" styleClass="detail-metadata">
+                            <children>
+                                <VBox spacing="6.0">
+                                    <Label text="Project ID" styleClass="detail-meta-label"/>
+                                    <Label fx:id="projectId" text="PRJ-001" styleClass="detail-meta-value"/>
+                                </VBox>
+                                <VBox spacing="6.0">
+                                    <Label text="Owner" styleClass="detail-meta-label"/>
+                                    <Label fx:id="projectOwner" text="Amelia Reed" styleClass="detail-meta-value"/>
+                                </VBox>
+                                <VBox spacing="6.0">
+                                    <Label text="Due Date" styleClass="detail-meta-label"/>
+                                    <Label fx:id="projectDueDate" text="Oct 12, 2024" styleClass="detail-meta-value"/>
+                                </VBox>
+                                <VBox spacing="6.0">
+                                    <Label text="Category" styleClass="detail-meta-label"/>
+                                    <Label fx:id="projectCategory" text="Automation" styleClass="detail-meta-value"/>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <VBox spacing="12.0">
+                            <Label text="Project Narrative" styleClass="detail-section-title"/>
+                            <Label fx:id="projectDescription" wrapText="true" styleClass="detail-description"/>
+                        </VBox>
+
+                        <VBox spacing="12.0">
+                            <Label text="Key Streams" styleClass="detail-section-title"/>
+                            <FlowPane fx:id="tagContainer" hgap="10.0" vgap="10.0"/>
+                        </VBox>
+                    </children>
+                </VBox>
+            </center>
+            <bottom>
+                <HBox alignment="CENTER_RIGHT" spacing="14.0" BorderPane.alignment="CENTER">
+                    <padding>
+                        <Insets top="0.0" right="32.0" bottom="26.0" left="32.0"/>
+                    </padding>
+                    <children>
+                        <Button text="Generate Brief PDF" onAction="#handleGeneratePdf" styleClass="detail-action-button"/>
+                        <Button text="Edit" onAction="#handleEditProject" styleClass="detail-action-button secondary"/>
+                        <Button text="Delete" onAction="#handleDeleteProject" styleClass="detail-action-button danger"/>
+                    </children>
+                </HBox>
+            </bottom>
+        </BorderPane>
+    </children>
+</StackPane>
