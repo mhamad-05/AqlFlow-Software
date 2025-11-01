@@ -1,0 +1,162 @@
+.project-detail-root {
+    -fx-background-color: transparent;
+}
+
+.project-detail-root > .border-pane {
+    -fx-background-color: rgba(255, 255, 255, 0.92);
+    -fx-background-radius: 32;
+    -fx-border-radius: 32;
+    -fx-border-color: rgba(148, 163, 184, 0.28);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(148, 163, 184, 0.28), 40, 0.36, 0, 18);
+}
+
+.project-hero {
+    -project-accent: #6366F1;
+    -fx-background-color: linear-gradient(to bottom right, derive(-project-accent, 25%), -project-accent);
+    -fx-background-radius: 32 32 0 0;
+    -fx-border-radius: 32 32 0 0;
+}
+
+.project-hero-overlay {
+    -fx-padding: 32 36 28 36;
+}
+
+.project-hero-icon {
+    -fx-font-size: 36px;
+}
+
+.project-hero-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: 800;
+    -fx-text-fill: white;
+}
+
+.project-hero-status {
+    -fx-text-fill: rgba(241, 245, 249, 0.9);
+    -fx-font-size: 14px;
+    -fx-background-color: rgba(15, 23, 42, 0.35);
+    -fx-background-radius: 14;
+    -fx-padding: 6 14;
+    -fx-font-weight: 600;
+}
+
+.detail-close-button {
+    -fx-background-color: rgba(15, 23, 42, 0.45);
+    -fx-text-fill: rgba(241, 245, 249, 0.92);
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 6 10;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.detail-close-button:hover {
+    -fx-background-color: rgba(15, 23, 42, 0.65);
+}
+
+.detail-metadata {
+    -fx-padding: 0 0 12 0;
+}
+
+.detail-meta-label {
+    -fx-text-fill: rgba(71, 85, 105, 0.75);
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.detail-meta-value {
+    -fx-text-fill: rgba(15, 23, 42, 0.92);
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+}
+
+.detail-section-title {
+    -fx-text-fill: rgba(15, 23, 42, 0.92);
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+}
+
+.detail-description {
+    -fx-text-fill: rgba(71, 85, 105, 0.9);
+    -fx-font-size: 14px;
+    -fx-line-spacing: 3px;
+}
+
+.detail-tag {
+    -fx-background-color: rgba(148, 163, 184, 0.2);
+    -fx-text-fill: rgba(30, 41, 59, 0.85);
+    -fx-padding: 6 14;
+    -fx-background-radius: 14;
+    -fx-font-weight: 600;
+    -fx-font-size: 12px;
+}
+
+.detail-action-button {
+    -fx-background-color: linear-gradient(to right, rgba(79, 70, 229, 0.9), rgba(14, 165, 233, 0.85));
+    -fx-text-fill: white;
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-padding: 10 22;
+    -fx-font-weight: 700;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.detail-action-button:hover {
+    -fx-opacity: 0.92;
+}
+
+.detail-action-button.secondary {
+    -fx-background-color: rgba(148, 163, 184, 0.22);
+    -fx-text-fill: rgba(30, 41, 59, 0.92);
+}
+
+.detail-action-button.secondary:hover {
+    -fx-background-color: rgba(148, 163, 184, 0.32);
+}
+
+.detail-action-button.danger {
+    -fx-background-color: rgba(239, 68, 68, 0.92);
+}
+
+.detail-action-button.danger:hover {
+    -fx-background-color: rgba(220, 38, 38, 0.95);
+}
+
+.theme-dark .project-detail-root > .border-pane {
+    -fx-background-color: rgba(15, 23, 42, 0.95);
+    -fx-border-color: rgba(96, 165, 250, 0.32);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 42, 0.36, 0, 18);
+}
+
+.theme-dark .detail-meta-label {
+    -fx-text-fill: rgba(148, 163, 184, 0.75);
+}
+
+.theme-dark .detail-meta-value,
+.theme-dark .detail-section-title {
+    -fx-text-fill: rgba(226, 232, 240, 0.92);
+}
+
+.theme-dark .detail-description {
+    -fx-text-fill: rgba(203, 213, 225, 0.85);
+}
+
+.theme-dark .detail-tag {
+    -fx-background-color: rgba(37, 99, 235, 0.32);
+    -fx-text-fill: rgba(226, 232, 240, 0.92);
+}
+
+.theme-dark .detail-action-button.secondary {
+    -fx-background-color: rgba(30, 41, 59, 0.85);
+    -fx-text-fill: rgba(226, 232, 240, 0.92);
+}
+
+.theme-dark .detail-action-button.secondary:hover {
+    -fx-background-color: rgba(37, 99, 235, 0.45);
+}
+
+.theme-dark .detail-action-button.danger {
+    -fx-background-color: rgba(239, 68, 68, 0.85);
+}

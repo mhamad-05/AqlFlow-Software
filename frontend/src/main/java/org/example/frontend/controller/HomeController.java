@@ -90,11 +90,7 @@ public class HomeController {
         Object controller = loader.getController();
 
         if (controller instanceof SectionController sectionController) {
-            // Inject the shared header
             sectionController.injectHeader(dynamicHeaderController);
-
-            // Create header with callback to the section’s own handler
-            dynamicHeaderController.createHeader(title, miniTabs, sectionController::handleMiniTabClick);
         } else {
             // Fallback — just create header without callbacks
             dynamicHeaderController.createHeader(title, miniTabs, tab -> {});

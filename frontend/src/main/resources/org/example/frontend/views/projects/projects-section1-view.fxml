@@ -1,10 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.example.frontend.controller.DataManagementController"
-            prefHeight="400.0" prefWidth="600.0">
-            <Label text="Hi 1" />
-</AnchorPane>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.frontend.controller.ProjectManagerController"
+      fx:id="sectionRoot"
+      spacing="24.0"
+      styleClass="section-container project-manager-root">
+
+    <stylesheets>
+        <URL value="@../../styles/projects-view-style.css"/>
+    </stylesheets>
+
+    <padding>
+        <Insets bottom="4.0" left="4.0" right="4.0" top="4.0"/>
+    </padding>
+
+    <children>
+        <VBox spacing="8.0">
+            <children>
+                <Label text="Project Manager" styleClass="project-section-title"/>
+                <Label text="Monitor cross-functional delivery, track momentum, and launch new initiatives with ease."
+                       styleClass="project-section-subtitle" wrapText="true"/>
+            </children>
+        </VBox>
+
+        <HBox spacing="16.0" alignment="CENTER_LEFT" styleClass="project-controls">
+            <children>
+                <TextField fx:id="searchField" promptText="Search projects, owners, or categories"/>
+                <ComboBox fx:id="statusFilter" prefWidth="170.0"/>
+                <ComboBox fx:id="sortFilter" prefWidth="150.0"/>
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Button text="＋ New Project" onAction="#handleCreateProject" styleClass="primary-button project-create-button"/>
+            </children>
+        </HBox>
+
+        <HBox spacing="16.0" styleClass="project-stats">
+            <children>
+                <VBox alignment="CENTER_LEFT" spacing="6.0" styleClass="stat-card">
+                    <Label text="Total Projects" styleClass="stat-label"/>
+                    <Label fx:id="totalProjectsValue" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox alignment="CENTER_LEFT" spacing="6.0" styleClass="stat-card">
+                    <Label text="Active" styleClass="stat-label"/>
+                    <Label fx:id="activeProjectsValue" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox alignment="CENTER_LEFT" spacing="6.0" styleClass="stat-card">
+                    <Label text="Completed" styleClass="stat-label"/>
+                    <Label fx:id="completedProjectsValue" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox alignment="CENTER_LEFT" spacing="6.0" styleClass="stat-card">
+                    <Label text="Upcoming Milestones" styleClass="stat-label"/>
+                    <Label fx:id="upcomingMilestonesValue" text="0" styleClass="stat-value"/>
+                </VBox>
+            </children>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="project-scroll">
+            <content>
+                <FlowPane fx:id="projectCardsPane" hgap="24.0" vgap="24.0" prefWidth="Infinity"
+                          styleClass="project-grid"/>
+            </content>
+        </ScrollPane>
+    </children>
+</VBox>

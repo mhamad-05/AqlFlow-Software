@@ -1,10 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.example.frontend.controller.DataManagementController"
-            prefHeight="400.0" prefWidth="600.0">
-    <Label text="Hi 3" />
-</AnchorPane>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      alignment="CENTER_LEFT"
+      spacing="18.0"
+      styleClass="section-container project-placeholder">
+
+    <stylesheets>
+        <URL value="@../../styles/projects-view-style.css"/>
+    </stylesheets>
+
+    <padding>
+        <Insets bottom="32.0" left="32.0" right="32.0" top="32.0"/>
+    </padding>
+
+    <children>
+        <Label text="Portfolio Intelligence"
+               styleClass="project-section-title"/>
+        <Label text="Future-ready analytics spanning portfolio health, prioritization signals, and value narratives."
+               wrapText="true"
+               styleClass="project-section-subtitle"/>
+        <HBox spacing="12.0" styleClass="project-placeholder-badges">
+            <children>
+                <Label text="Capacity Planning" styleClass="project-tag"/>
+                <Label text="Scenario Modeling" styleClass="project-tag"/>
+                <Label text="Executive Dashboards" styleClass="project-tag"/>
+            </children>
+        </HBox>
+        <Label text="Integrations with finance, HR, and operations modules will power adaptive prioritization and storytelling."
+               wrapText="true"
+               styleClass="muted-text"/>
+    </children>
+</VBox>

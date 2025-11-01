@@ -2,6 +2,8 @@ package org.example.frontend.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.StackPane;
+
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class ProjectsController implements SectionController {
@@ -9,17 +11,30 @@ public class ProjectsController implements SectionController {
     @FXML
     private StackPane miniSectionContainer;
 
-    private HeaderController headerController;
+    private final Map<String, String> miniSections = new LinkedHashMap<>();
 
-    // Map each tab to its corresponding view
-    private final Map<String, String> miniSections = Map.of(
-            "Section1", "/org/example/frontend/views/projects/projects-section1-view.fxml",
-            "Section2", "/org/example/frontend/views/projects/projects-section2-view.fxml",
-            "Section3", "/org/example/frontend/views/projects/projects-section3-view.fxml"
-    );
+    public ProjectsController() {
+        miniSections.put("Project Manager", "/org/example/frontend/views/projects/projects-section1-view.fxml");
+        miniSections.put("Proposals", "/org/example/frontend/views/projects/projects-section2-view.fxml");
+        miniSections.put("Portfolio", "/org/example/frontend/views/projects/projects-section3-view.fxml");
+    }
 
     @Override
     public void handleMiniTabClick(String tabName) {
+        switchMiniSection(tabName);
+    }
+
+    @Override
+    public void injectHeader(HeaderController headerController) {
+        headerController.createHeader(
+                "Projects",
+                miniSections.keySet().toArray(new String[0]),
+                this::switchMiniSection
+        );
+        switchMiniSection("Project Manager");
+    }
+
+    private void switchMiniSection(String tabName) {
         String fxmlPath = miniSections.get(tabName);
         if (fxmlPath != null) {
             HomeController.switchMiniSection(miniSectionContainer, fxmlPath);
@@ -27,28 +42,4 @@ public class ProjectsController implements SectionController {
             System.out.println("⚠️ Unknown tab clicked: " + tabName);
         }
     }
-
-
-    @Override
-    public void injectHeader(HeaderController headerController) {
-        this.headerController = headerController;
-
-        // Pass the header title, tabs, and callback
-        headerController.createHeader(
-                "Projects",
-                miniSections.keySet().toArray(new String[0]),
-                this::switchMiniSection
-        );
-
-        // Load first section automatically
-        switchMiniSection("Section1");
-    }
-
-    private void switchMiniSection(String tabName) {
-        String fxmlPath = miniSections.get(tabName);
-        if (fxmlPath != null) {
-            HomeController.switchMiniSection(miniSectionContainer, fxmlPath);
-        }
-    }
-
 }
