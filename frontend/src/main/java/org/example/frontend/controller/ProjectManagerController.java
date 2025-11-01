@@ -1,178 +1,116 @@
 package org.example.frontend.controller;
 
+import javafx.animation.PauseTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import javafx.util.Duration;
+import org.example.frontend.client.ProjectsClient;
 import org.example.frontend.model.Project;
+import org.example.frontend.model.ProjectSummary;
 import org.example.frontend.theme.ThemeManager;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.stream.Collectors;
 
 public class ProjectManagerController {
 
     @FXML
     private BorderPane sectionRoot;
-
     @FXML
     private TextField searchField;
-
     @FXML
     private ComboBox<String> statusFilter;
-
     @FXML
     private ComboBox<String> sortFilter;
-
     @FXML
     private FlowPane projectCardsPane;
-
     @FXML
     private Label totalProjectsValue;
-
     @FXML
     private Label activeProjectsValue;
-
     @FXML
     private Label completedProjectsValue;
-
     @FXML
     private Label upcomingMilestonesValue;
 
     private final ObservableList<Project> projects = FXCollections.observableArrayList();
+    private final PauseTransition searchDebounce = new PauseTransition(Duration.millis(320));
+    private Task<ProjectsPayload> currentTask;
 
     @FXML
     private void initialize() {
         configureFilters();
-        seedProjects();
-        renderProjects(projects);
-        updateSummary(projects);
-
-        searchField.textProperty().addListener((obs, oldValue, newValue) -> applyFilters());
-        statusFilter.valueProperty().addListener((obs, oldValue, newValue) -> applyFilters());
-        sortFilter.valueProperty().addListener((obs, oldValue, newValue) -> applyFilters());
+        searchDebounce.setOnFinished(evt -> fetchProjects());
+        fetchProjects();
     }
 
     private void configureFilters() {
-        statusFilter.setItems(FXCollections.observableArrayList("All", "In Progress", "Planning", "Completed", "On Hold"));
+        statusFilter.setItems(FXCollections.observableArrayList("All", "In Progress", "Planning", "Completed", "On Hold", "Cancelled"));
         statusFilter.getSelectionModel().selectFirst();
-
         sortFilter.setItems(FXCollections.observableArrayList("Due Date", "Progress", "Title"));
         sortFilter.getSelectionModel().selectFirst();
+
+        searchField.textProperty().addListener((obs, oldValue, newValue) -> {
+            searchDebounce.playFromStart();
+        });
+        statusFilter.valueProperty().addListener((obs, oldValue, newValue) -> fetchProjects());
+        sortFilter.valueProperty().addListener((obs, oldValue, newValue) -> fetchProjects());
     }
 
-    private void seedProjects() {
-        projects.setAll(
-                new Project(
-                        "PRJ-001",
-                        "AI Chatbot Platform",
-                        "Amelia Reed",
-                        "In Progress",
-                        "Oct 12, 2024",
-                        68,
-                        "Automation",
-                        "Unified conversational AI platform connecting support, marketing, and sales workflows.",
-                        List.of("AI", "Customer Success", "Automation"),
-                        "/org/example/frontend/images/imageSlide1.png",
-                        "🤖",
-                        "#6366F1"
-                ),
-                new Project(
-                        "PRJ-002",
-                        "Revenue Intelligence Dashboard",
-                        "Marcus Lee",
-                        "Planning",
-                        "Dec 3, 2024",
-                        32,
-                        "Analytics",
-                        "Interactive analytics workspace integrating finance KPIs with predictive forecasting.",
-                        List.of("Finance", "Analytics", "Dashboard"),
-                        "/org/example/frontend/images/imageSlide2.png",
-                        "📊",
-                        "#0EA5E9"
-                ),
-                new Project(
-                        "PRJ-003",
-                        "PeopleOps Automation Suite",
-                        "Sara Collins",
-                        "Completed",
-                        "Aug 21, 2024",
-                        100,
-                        "HR",
-                        "Automated onboarding, learning, and compliance flows tailored to distributed teams.",
-                        List.of("HR", "Automation", "Compliance"),
-                        "/org/example/frontend/images/imageSlide3.png",
-                        "🧩",
-                        "#10B981"
-                ),
-                new Project(
-                        "PRJ-004",
-                        "Procurement Modernization",
-                        "David Nwosu",
-                        "In Progress",
-                        "Nov 8, 2024",
-                        54,
-                        "Operations",
-                        "Digitized vendor evaluation, contract workflows, and AI-assisted spend controls.",
-                        List.of("Operations", "Vendors", "AI"),
-                        "/org/example/frontend/images/imageSlide2.png",
-                        "🛠",
-                        "#F59E0B"
-                ),
-                new Project(
-                        "PRJ-005",
-                        "Sustainability Insights Hub",
-                        "Talia Gomez",
-                        "On Hold",
-                        "Jan 15, 2025",
-                        18,
-                        "ESG",
-                        "Consolidated ESG reporting hub with automated carbon intelligence and supplier scoring.",
-                        List.of("ESG", "Sustainability", "Reporting"),
-                        "/org/example/frontend/images/imageSlide1.png",
-                        "🌿",
-                        "#22D3EE"
-                )
-        );
-    }
+    private void fetchProjects() {
+        String search = searchField.getText();
+        String status = resolveStatusFilter();
+        String sort = resolveSortFilter();
 
-    private void applyFilters() {
-        String query = searchField.getText() == null ? "" : searchField.getText().trim().toLowerCase(Locale.ENGLISH);
-        String statusSelection = statusFilter.getValue();
-        String sortSelection = sortFilter.getValue();
-
-        List<Project> filtered = projects.stream()
-                .filter(project -> query.isEmpty() || project.getTitle().toLowerCase(Locale.ENGLISH).contains(query)
-                        || project.getOwner().toLowerCase(Locale.ENGLISH).contains(query)
-                        || project.getCategory().toLowerCase(Locale.ENGLISH).contains(query))
-                .filter(project -> "All".equals(statusSelection) || project.getStatus().equalsIgnoreCase(statusSelection))
-                .collect(Collectors.toCollection(ArrayList::new));
-
-        Comparator<Project> comparator = switch (sortSelection) {
-            case "Progress" -> Comparator.comparingInt(Project::getCompletion).reversed();
-            case "Title" -> Comparator.comparing(Project::getTitle, String.CASE_INSENSITIVE_ORDER);
-            default -> Comparator.comparing(Project::getDueDate);
+        setLoading(true);
+        Task<ProjectsPayload> task = new Task<>() {
+            @Override
+            protected ProjectsPayload call() {
+                List<Project> data = ProjectsClient.fetchProjects(search, status, null, null, sort);
+                ProjectSummary summary = ProjectsClient.fetchSummary(search, status, null, null);
+                return new ProjectsPayload(data, summary);
+            }
         };
-        filtered.sort(comparator);
-
-        renderProjects(filtered);
-        updateSummary(filtered);
+        currentTask = task;
+        task.setOnSucceeded(evt -> {
+            if (currentTask != task) {
+                return;
+            }
+            ProjectsPayload payload = task.getValue();
+            projects.setAll(payload.projects());
+            System.out.println(projects);
+            renderProjects(projects);
+            applySummary(payload.summary());
+            setLoading(false);
+        });
+        task.setOnFailed(evt -> {
+            if (currentTask != task) {
+                return;
+            }
+            setLoading(false);
+            showError("Unable to load projects", task.getException());
+        });
+        Thread thread = new Thread(task, "projects-loader");
+        thread.setDaemon(true);
+        thread.start();
     }
 
     private void renderProjects(List<Project> items) {
@@ -191,11 +129,18 @@ public class ProjectManagerController {
         }
     }
 
-    private void updateSummary(List<Project> filtered) {
-        totalProjectsValue.setText(String.valueOf(filtered.size()));
-        activeProjectsValue.setText(String.valueOf(filtered.stream().filter(p -> "In Progress".equalsIgnoreCase(p.getStatus())).count()));
-        completedProjectsValue.setText(String.valueOf(filtered.stream().filter(p -> p.getCompletion() >= 100).count()));
-        upcomingMilestonesValue.setText(String.valueOf(Math.max(1, filtered.size() / 2)));
+    private void applySummary(ProjectSummary summary) {
+        if (summary == null) {
+            totalProjectsValue.setText("0");
+            activeProjectsValue.setText("0");
+            completedProjectsValue.setText("0");
+            upcomingMilestonesValue.setText("0");
+            return;
+        }
+        totalProjectsValue.setText(String.valueOf(summary.getTotal()));
+        activeProjectsValue.setText(String.valueOf(summary.getActive()));
+        completedProjectsValue.setText(String.valueOf(summary.getCompleted()));
+        upcomingMilestonesValue.setText(String.valueOf(summary.getUpcoming()));
     }
 
     private void openProjectDetail(Project project) {
@@ -204,6 +149,11 @@ public class ProjectManagerController {
             StackPane detailRoot = loader.load();
             ProjectDetailController detailController = loader.getController();
             detailController.setProject(project);
+
+            detailController.setOnProjectUpdated(updated -> {
+                fetchProjects();
+            });
+            detailController.setOnProjectDeleted(() -> fetchProjects());
 
             Scene scene = new Scene(detailRoot);
             scene.getStylesheets().add(ThemeManager.getBaseStylesheet());
@@ -214,7 +164,7 @@ public class ProjectManagerController {
             Stage stage = new Stage(StageStyle.TRANSPARENT);
             stage.initOwner(sectionRoot.getScene().getWindow());
             stage.initModality(Modality.WINDOW_MODAL);
-            stage.setTitle(project.getTitle());
+            stage.setTitle(project.getName());
             stage.setScene(scene);
             stage.setResizable(false);
             stage.centerOnScreen();
@@ -226,6 +176,64 @@ public class ProjectManagerController {
 
     @FXML
     private void handleCreateProject() {
-        System.out.println("Create Project action triggered (placeholder)");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/frontend/views/projects/project-form-dialog.fxml"));
+            StackPane dialogRoot = loader.load();
+            ProjectFormController formController = loader.getController();
+            Stage stage = new Stage(StageStyle.TRANSPARENT);
+            formController.setStage(stage);
+            formController.setOnProjectSaved(project -> fetchProjects());
+
+            Scene scene = new Scene(dialogRoot);
+            scene.getStylesheets().add(ThemeManager.getBaseStylesheet());
+            scene.getStylesheets().add(getClass().getResource("/org/example/frontend/styles/project-detail-view-style.css").toExternalForm());
+            ThemeManager.applyTheme(scene);
+            scene.setFill(Color.TRANSPARENT);
+
+            stage.initOwner(sectionRoot.getScene().getWindow());
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.setScene(scene);
+            stage.setResizable(false);
+            stage.centerOnScreen();
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException("Unable to open project form", e);
+        }
+    }
+
+    private void setLoading(boolean loading) {
+        sectionRoot.setCursor(loading ? Cursor.WAIT : Cursor.DEFAULT);
+        projectCardsPane.setDisable(loading);
+        projectCardsPane.setOpacity(loading ? 0.5 : 1.0);
+    }
+
+    private String resolveStatusFilter() {
+        String selected = statusFilter.getValue();
+        if (selected == null || "All".equalsIgnoreCase(selected)) {
+            return null;
+        }
+        return selected.replace(" ", "_").toUpperCase(Locale.ENGLISH);
+    }
+
+    private String resolveSortFilter() {
+        String selected = sortFilter.getValue();
+        if (selected == null) {
+            return null;
+        }
+        return switch (selected) {
+            case "Progress" -> "progress";
+            case "Title" -> "title";
+            default -> "dueDate";
+        };
+    }
+
+    private void showError(String message, Throwable throwable) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setHeaderText(message);
+        alert.setContentText(throwable != null ? throwable.getMessage() : "Unexpected error");
+        alert.show();
+    }
+
+    private record ProjectsPayload(List<Project> projects, ProjectSummary summary) {
     }
 }

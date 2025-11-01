@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import org.example.frontend.client.AuthClient;
 import org.example.frontend.theme.ThemeManager;
@@ -71,11 +72,13 @@ public class HomeController {
             System.out.println("Switching to: " + fxmlPath);
             FXMLLoader loader = new FXMLLoader(HomeController.class.getResource(fxmlPath));
             Node sectionView = loader.load();
+            applyFullSize(sectionView, miniSectionContainer);
             miniSectionContainer.getChildren().setAll(sectionView);
             System.out.println("Loaded view: " + sectionView);
         } catch (IOException e) {
             e.printStackTrace();
             Label fallback = new Label("Error loading section: " + fxmlPath);
+            applyFullSize(fallback, miniSectionContainer);
             miniSectionContainer.getChildren().setAll(fallback);
         }
     }
@@ -96,6 +99,7 @@ public class HomeController {
             dynamicHeaderController.createHeader(title, miniTabs, tab -> {});
         }
 
+        applyFullSize(sectionContent, mainSectionContainer);
         mainSectionContainer.getChildren().setAll(sectionContent);
     }
 
@@ -147,5 +151,15 @@ public class HomeController {
         );
     }
 
-
+    private static void applyFullSize(Node node, StackPane container) {
+        if (node instanceof Region region) {
+            region.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+            if (!region.prefWidthProperty().isBound()) {
+                region.prefWidthProperty().bind(container.widthProperty());
+            }
+            if (!region.prefHeightProperty().isBound()) {
+                region.prefHeightProperty().bind(container.heightProperty());
+            }
+        }
+    }
 }

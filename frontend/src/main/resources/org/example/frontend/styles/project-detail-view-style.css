@@ -124,6 +124,63 @@
     -fx-background-color: rgba(220, 38, 38, 0.95);
 }
 
+.detail-content {
+    -fx-spacing: 22;
+}
+
+.detail-grid .text-field,
+.detail-grid .combo-box,
+.detail-grid .date-picker,
+.detail-grid .spinner,
+.project-form-container .text-field,
+.project-form-container .combo-box,
+.project-form-container .date-picker,
+.project-form-container .spinner,
+.project-form-container .text-area {
+    -fx-background-color: rgba(241, 245, 249, 0.55);
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: transparent;
+    -fx-padding: 6 12;
+}
+
+.detail-grid .text-field:focused,
+.detail-grid .combo-box:focused,
+.detail-grid .date-picker:focused,
+.detail-grid .spinner:focused,
+.project-form-container .text-field:focused,
+.project-form-container .combo-box:focused,
+.project-form-container .date-picker:focused,
+.project-form-container .spinner:focused,
+.project-form-container .text-area:focused {
+    -fx-border-color: rgba(79, 70, 229, 0.45);
+    -fx-border-width: 1.2;
+}
+
+.tag-flow {
+    -fx-hgap: 10;
+    -fx-vgap: 10;
+}
+
+.project-form-root {
+    -fx-background-color: rgba(255, 255, 255, 0.92);
+    -fx-background-radius: 28;
+    -fx-border-radius: 28;
+    -fx-border-color: rgba(148, 163, 184, 0.24);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(148, 163, 184, 0.24), 36, 0.32, 0, 16);
+}
+
+.project-form-container {
+    -fx-spacing: 18;
+}
+
+.project-form-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+    -fx-text-fill: rgba(15, 23, 42, 0.92);
+}
+
 .theme-dark .project-detail-root > .border-pane {
     -fx-background-color: rgba(15, 23, 42, 0.95);
     -fx-border-color: rgba(96, 165, 250, 0.32);
@@ -159,4 +216,26 @@
 
 .theme-dark .detail-action-button.danger {
     -fx-background-color: rgba(239, 68, 68, 0.85);
+}
+
+.theme-dark .project-form-root {
+    -fx-background-color: rgba(15, 23, 42, 0.95);
+    -fx-border-color: rgba(96, 165, 250, 0.32);
+}
+
+.theme-dark .project-form-title {
+    -fx-text-fill: rgba(226, 232, 240, 0.92);
+}
+
+.theme-dark .project-form-container .text-field,
+.theme-dark .project-form-container .combo-box,
+.theme-dark .project-form-container .date-picker,
+.theme-dark .project-form-container .spinner,
+.theme-dark .project-form-container .text-area,
+.theme-dark .detail-grid .text-field,
+.theme-dark .detail-grid .combo-box,
+.theme-dark .detail-grid .date-picker,
+.theme-dark .detail-grid .spinner {
+    -fx-background-color: rgba(30, 41, 59, 0.85);
+    -fx-text-fill: rgba(226, 232, 240, 0.92);
 }
