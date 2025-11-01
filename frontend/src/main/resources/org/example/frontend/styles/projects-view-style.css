@@ -1,10 +1,47 @@
 .project-manager-root {
-    -fx-background-color: rgba(255, 255, 255, 0.82);
+    -fx-background-color: rgba(255, 255, 255, 0.9);
     -fx-background-radius: 32;
     -fx-border-radius: 32;
-    -fx-border-color: rgba(148, 163, 184, 0.26);
+    -fx-border-color: rgba(148, 163, 184, 0.22);
     -fx-border-width: 1;
-    -fx-effect: dropshadow(gaussian, rgba(148, 163, 184, 0.24), 38, 0.36, 0, 14);
+    -fx-effect: dropshadow(gaussian, rgba(148, 163, 184, 0.26), 38, 0.36, 0, 16);
+}
+
+.project-content-scroll {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.project-content {
+    -fx-alignment: top-center;
+    -fx-spacing: 28;
+}
+
+.project-block {
+    -fx-background-color: rgba(248, 250, 252, 0.72);
+    -fx-background-radius: 24;
+    -fx-border-radius: 24;
+    -fx-border-color: rgba(148, 163, 184, 0.18);
+    -fx-border-width: 1;
+    -fx-padding: 24 28;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 24, 0.28, 0, 8);
+}
+
+.project-intro {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-effect: null;
+}
+
+.project-controls {
+    -fx-alignment: center-left;
+    -fx-spacing: 14;
+}
+
+.project-stats {
+    -fx-alignment: center;
+    -fx-spacing: 18;
 }
 
 .project-section-title {
@@ -19,10 +56,23 @@
     -fx-line-spacing: 2px;
 }
 
+
 .theme-dark .project-manager-root {
-    -fx-background-color: rgba(15, 23, 42, 0.88);
-    -fx-border-color: rgba(59, 130, 246, 0.28);
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 40, 0.38, 0, 16);
+    -fx-background-color: rgba(15, 23, 42, 0.92);
+    -fx-border-color: rgba(96, 165, 250, 0.32);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.58), 42, 0.36, 0, 20);
+}
+
+.theme-dark .project-block {
+    -fx-background-color: rgba(30, 41, 59, 0.78);
+    -fx-border-color: rgba(96, 165, 250, 0.28);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.46), 28, 0.36, 0, 12);
+}
+
+.theme-dark .project-intro {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
 }
 
 .project-controls .text-field,
@@ -46,16 +96,13 @@
     -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.32), 26, 0.32, 0, 12);
 }
 
-.project-stats {
-    -fx-alignment: center-left;
-}
-
 .stat-card {
-    -fx-background-color: rgba(79, 70, 229, 0.1);
+    -fx-background-color: rgba(255, 255, 255, 0.9);
     -fx-background-radius: 20;
     -fx-border-radius: 20;
     -fx-padding: 18 20;
     -fx-border-color: rgba(79, 70, 229, 0.18);
+    -fx-effect: dropshadow(gaussian, rgba(79, 70, 229, 0.18), 26, 0.36, 0, 10);
 }
 
 .stat-label {
@@ -72,20 +119,17 @@
 
 .theme-dark .stat-card {
     -fx-background-color: rgba(37, 99, 235, 0.22);
-    -fx-border-color: rgba(37, 99, 235, 0.32);
+    -fx-border-color: rgba(37, 99, 235, 0.34);
+    -fx-effect: dropshadow(gaussian, rgba(14, 116, 144, 0.38), 28, 0.38, 0, 10);
 }
 
 .theme-dark .stat-value {
     -fx-text-fill: rgba(224, 231, 255, 0.95);
 }
 
-.project-scroll {
-    -fx-background-color: transparent;
-    -fx-padding: 4 6 12 2;
-}
-
 .project-grid {
-    -fx-padding: 4 4 24 4;
+    -fx-alignment: center;
+    -fx-padding: 12 0 12 0;
 }
 
 .project-card {
@@ -97,6 +141,11 @@
     -fx-border-width: 1;
     -fx-cursor: hand;
     -fx-effect: dropshadow(gaussian, rgba(148, 163, 184, 0.26), 32, 0.32, 0, 14);
+    -fx-min-width: 260;
+    -fx-pref-width: 260;
+    -fx-max-width: 260;
+    -fx-min-height: 260;
+    -fx-pref-height: 280;
 }
 
 .project-card .progress-bar {
