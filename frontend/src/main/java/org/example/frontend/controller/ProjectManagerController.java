@@ -106,7 +106,6 @@ public class ProjectManagerController {
             }
             ProjectsPayload payload = task.getValue();
             projects.setAll(payload.projects());
-            System.out.println(projects);
             renderProjects(projects);
             applySummary(payload.summary());
             setLoading(false);
