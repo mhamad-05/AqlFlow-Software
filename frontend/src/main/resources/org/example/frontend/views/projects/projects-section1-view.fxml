@@ -32,16 +32,16 @@
                     styleClass="project-content-scroll">
             <content>
                 <VBox alignment="TOP_CENTER"
-                      spacing="28.0"
+                      spacing="32.0"
                       styleClass="project-content">
                     <padding>
-                        <Insets bottom="40.0" left="40.0" right="40.0" top="36.0"/>
+                        <Insets bottom="40.0" left="36.0" right="36.0" top="32.0"/>
                     </padding>
                     <children>
-                        <VBox spacing="10.0"
+                        <VBox spacing="12.0"
                               alignment="CENTER_LEFT"
-                              maxWidth="860.0"
-                              styleClass="project-block project-intro">
+                              maxWidth="960.0"
+                              styleClass="project-hero">
                             <children>
                                 <Label text="Project Manager" styleClass="project-section-title"/>
                                 <Label text="Monitor cross-functional delivery, track momentum, and launch new initiatives with ease."
@@ -51,64 +51,65 @@
                         </VBox>
 
                         <HBox alignment="CENTER_LEFT"
-                              maxWidth="860.0"
-                              spacing="14.0"
-                              styleClass="project-block project-controls">
-                            <TextField fx:id="searchField"
-                                       prefWidth="320.0"
-                                       promptText="Search projects, owners, or categories"
-                                       styleClass="text-input project-search-field"/>
-                            <ComboBox fx:id="statusFilter"
-                                      prefWidth="170.0"
-                                      styleClass="project-control-input"/>
-                            <ComboBox fx:id="sortFilter"
-                                      prefWidth="150.0"
-                                      styleClass="project-control-input"/>
-                            <Region HBox.hgrow="ALWAYS"/>
-                            <Button text="＋ New Project"
-                                    onAction="#handleCreateProject"
-                                    styleClass="primary-button project-create-button"/>
+                              maxWidth="960.0"
+                              spacing="24.0"
+                              styleClass="project-toolbar">
+                            <FlowPane hgap="12.0"
+                                      vgap="12.0"
+                                      prefWrapLength="520.0"
+                                      styleClass="project-filter-group"
+                                      HBox.hgrow="ALWAYS">
+                                <TextField fx:id="searchField"
+                                           prefWidth="260.0"
+                                           promptText="Search projects, owners, or categories"
+                                           styleClass="text-input project-search-field"/>
+                                <ComboBox fx:id="statusFilter"
+                                          prefWidth="180.0"
+                                          styleClass="project-control-input"/>
+                                <ComboBox fx:id="sortFilter"
+                                          prefWidth="160.0"
+                                          styleClass="project-control-input"/>
+                                <Button text="＋ New Project"
+                                        onAction="#handleCreateProject"
+                                        styleClass="primary-button project-create-button"/>
+                            </FlowPane>
+                            <FlowPane alignment="TOP_RIGHT"
+                                      hgap="14.0"
+                                      vgap="14.0"
+                                      prefWrapLength="360.0"
+                                      styleClass="project-stat-group">
+                                <VBox alignment="CENTER_LEFT"
+                                      spacing="6.0"
+                                      styleClass="project-stat-card">
+                                    <Label text="Total Projects" styleClass="project-stat-label"/>
+                                    <Label fx:id="totalProjectsValue" text="0" styleClass="project-stat-value"/>
+                                </VBox>
+                                <VBox alignment="CENTER_LEFT"
+                                      spacing="6.0"
+                                      styleClass="project-stat-card">
+                                    <Label text="Active" styleClass="project-stat-label"/>
+                                    <Label fx:id="activeProjectsValue" text="0" styleClass="project-stat-value"/>
+                                </VBox>
+                                <VBox alignment="CENTER_LEFT"
+                                      spacing="6.0"
+                                      styleClass="project-stat-card">
+                                    <Label text="Completed" styleClass="project-stat-label"/>
+                                    <Label fx:id="completedProjectsValue" text="0" styleClass="project-stat-value"/>
+                                </VBox>
+                                <VBox alignment="CENTER_LEFT"
+                                      spacing="6.0"
+                                      styleClass="project-stat-card">
+                                    <Label text="Upcoming Milestones" styleClass="project-stat-label"/>
+                                    <Label fx:id="upcomingMilestonesValue" text="0" styleClass="project-stat-value"/>
+                                </VBox>
+                            </FlowPane>
                         </HBox>
-
-                        <FlowPane alignment="CENTER"
-                                  hgap="18.0"
-                                  maxWidth="860.0"
-                                  prefWrapLength="860.0"
-                                  vgap="18.0"
-                                  styleClass="project-block project-stats">
-                            <children>
-                                <VBox alignment="CENTER_LEFT"
-                                      spacing="8.0"
-                                      styleClass="stat-card">
-                                    <Label text="Total Projects" styleClass="stat-label"/>
-                                    <Label fx:id="totalProjectsValue" text="0" styleClass="stat-value"/>
-                                </VBox>
-                                <VBox alignment="CENTER_LEFT"
-                                      spacing="8.0"
-                                      styleClass="stat-card">
-                                    <Label text="Active" styleClass="stat-label"/>
-                                    <Label fx:id="activeProjectsValue" text="0" styleClass="stat-value"/>
-                                </VBox>
-                                <VBox alignment="CENTER_LEFT"
-                                      spacing="8.0"
-                                      styleClass="stat-card">
-                                    <Label text="Completed" styleClass="stat-label"/>
-                                    <Label fx:id="completedProjectsValue" text="0" styleClass="stat-value"/>
-                                </VBox>
-                                <VBox alignment="CENTER_LEFT"
-                                      spacing="8.0"
-                                      styleClass="stat-card">
-                                    <Label text="Upcoming Milestones" styleClass="stat-label"/>
-                                    <Label fx:id="upcomingMilestonesValue" text="0" styleClass="stat-value"/>
-                                </VBox>
-                            </children>
-                        </FlowPane>
 
                         <FlowPane fx:id="projectCardsPane"
                                   alignment="TOP_CENTER"
                                   hgap="24.0"
-                                  maxWidth="860.0"
-                                  prefWrapLength="860.0"
+                                  maxWidth="960.0"
+                                  prefWrapLength="960.0"
                                   vgap="24.0"
                                   styleClass="project-grid"/>
                     </children>
