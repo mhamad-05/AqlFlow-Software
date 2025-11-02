@@ -1,0 +1,139 @@
+/* Finance Section Specific Styles */
+.finance-root {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.finance-container {
+    -fx-background-color: derive(-fx-base, 5%);
+    -fx-background-radius: 12px;
+    -fx-padding: 20px;
+    -fx-spacing: 15px;
+}
+
+/* Financial Cards */
+.finance-card {
+    -fx-background-color: -fx-background;
+    -fx-background-radius: 8px;
+    -fx-border-color: derive(-fx-base, -10%);
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);
+}
+
+.finance-card:hover {
+    -fx-background-color: derive(-fx-background, 5%);
+    -fx-border-color: -fx-accent;
+}
+
+/* Financial Metrics */
+.metric-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-accent;
+}
+
+.metric-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: derive(-fx-text-base-color, -30%);
+    -fx-font-weight: 500;
+}
+
+.metric-change-positive {
+    -fx-text-fill: #4CAF50;
+    -fx-font-weight: bold;
+}
+
+.metric-change-negative {
+    -fx-text-fill: #F44336;
+    -fx-font-weight: bold;
+}
+
+/* Budget Progress Bars */
+.budget-progress {
+    -fx-background-color: derive(-fx-base, -20%);
+    -fx-background-radius: 6px;
+    -fx-pref-height: 8px;
+}
+
+.budget-progress .bar {
+    -fx-background-color: linear-gradient(to right, #4CAF50, #8BC34A);
+    -fx-background-radius: 6px;
+}
+
+.budget-progress-warning .bar {
+    -fx-background-color: linear-gradient(to right, #FF9800, #FFC107);
+}
+
+.budget-progress-danger .bar {
+    -fx-background-color: linear-gradient(to right, #F44336, #FF5722);
+}
+
+/* Transaction List */
+.transaction-item {
+    -fx-background-color: transparent;
+    -fx-padding: 12px 16px;
+    -fx-border-color: transparent transparent derive(-fx-base, -15%) transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.transaction-item:hover {
+    -fx-background-color: derive(-fx-base, 10%);
+}
+
+.transaction-amount-positive {
+    -fx-text-fill: #4CAF50;
+    -fx-font-weight: bold;
+}
+
+.transaction-amount-negative {
+    -fx-text-fill: #F44336;
+    -fx-font-weight: bold;
+}
+
+/* Charts Container */
+.chart-container {
+    -fx-background-color: -fx-background;
+    -fx-background-radius: 8px;
+    -fx-padding: 16px;
+    -fx-border-color: derive(-fx-base, -10%);
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+/* Action Buttons */
+.finance-action-button {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.finance-action-button:hover {
+    -fx-background-color: derive(-fx-accent, 10%);
+}
+
+.finance-secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-accent;
+    -fx-border-color: -fx-accent;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.finance-secondary-button:hover {
+    -fx-background-color: derive(-fx-accent, 90%);
+}
+
+/* Section Title */
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-base-color;
+}

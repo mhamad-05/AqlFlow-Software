@@ -59,7 +59,7 @@ public class HomeController {
     }
 
     private void syncThemeToggleIcon() {
-        themeToggleButton.setText(ThemeManager.isDarkMode() ? "☀️" : "🌙");
+        themeToggleButton.setText(ThemeManager.isDarkMode() ? "☀" : "🌙");
         themeToggleButton.setAccessibleText(
                 ThemeManager.isDarkMode() ? "Switch to light theme" : "Switch to dark theme");
     }
@@ -73,6 +73,13 @@ public class HomeController {
             FXMLLoader loader = new FXMLLoader(HomeController.class.getResource(fxmlPath));
             Node sectionView = loader.load();
             applyFullSize(sectionView, miniSectionContainer);
+
+            // Apply finance CSS if it's a finance section
+            if (fxmlPath.contains("finance/") && sectionView instanceof Parent) {
+                String financeCss = HomeController.class.getResource("/org/example/frontend/styles/finance-view-style.css").toExternalForm();
+                ((Parent) sectionView).getStylesheets().add(financeCss);
+            }
+
             miniSectionContainer.getChildren().setAll(sectionView);
             System.out.println("Loaded view: " + sectionView);
         } catch (IOException e) {
@@ -138,7 +145,7 @@ public class HomeController {
         switchSection(
                 "/org/example/frontend/views/finance-view.fxml",
                 "Finance",
-                new String[]{"Section1", "Section2", "Section3"}
+                new String[]{"Dashboard", "Budget Management", "Expense Tracking", "Financial Reports"}
         );
     }
 

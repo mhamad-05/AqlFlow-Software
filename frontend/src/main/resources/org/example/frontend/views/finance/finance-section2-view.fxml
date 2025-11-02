@@ -1,10 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.example.frontend.controller.DataManagementController"
-            prefHeight="400.0" prefWidth="600.0">
-    <Label text="Hi 2" />
-</AnchorPane>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.frontend.controller.BudgetManagementController">
+    <content>
+        <VBox spacing="20.0" styleClass="finance-container">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+
+            <Label styleClass="section-title" text="Budget Management" />
+            <Label text="Budget management functionality will be implemented here." />
+
+            <!-- Placeholder content -->
+            <VBox spacing="15.0" styleClass="finance-card">
+                <Label text="• Create and manage budgets" />
+                <Label text="• Set budget categories and limits" />
+                <Label text="• Monitor budget performance" />
+                <Label text="• Receive budget alerts" />
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

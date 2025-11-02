@@ -2,6 +2,8 @@ package org.example.frontend.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.StackPane;
+
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class FinanceController implements SectionController {
@@ -9,46 +11,36 @@ public class FinanceController implements SectionController {
     @FXML
     private StackPane miniSectionContainer;
 
-    private HeaderController headerController;
+    private final Map<String, String> miniSections = new LinkedHashMap<>();
 
-    // Map each tab to its corresponding view
-    private final Map<String, String> miniSections = Map.of(
-            "Section1", "/org/example/frontend/views/finance/finance-section1-view.fxml",
-            "Section2", "/org/example/frontend/views/finance/finance-section2-view.fxml",
-            "Section3", "/org/example/frontend/views/finance/finance-section3-view.fxml"
-    );
+    public FinanceController() {
+        miniSections.put("Dashboard", "/org/example/frontend/views/finance/finance-section1-view.fxml");
+        miniSections.put("Budget Management", "/org/example/frontend/views/finance/finance-section2-view.fxml");
+        miniSections.put("Expense Tracking", "/org/example/frontend/views/finance/finance-section3-view.fxml");
+        miniSections.put("Financial Reports", "/org/example/frontend/views/finance/finance-section4-view.fxml");
+    }
 
     @Override
     public void handleMiniTabClick(String tabName) {
-        String fxmlPath = miniSections.get(tabName);
-        if (fxmlPath != null) {
-            HomeController.switchMiniSection(miniSectionContainer, fxmlPath);
-        } else {
-            System.out.println("⚠️ Unknown tab clicked: " + tabName);
-        }
+        switchMiniSection(tabName);
     }
-
 
     @Override
     public void injectHeader(HeaderController headerController) {
-        this.headerController = headerController;
-
-        // Pass the header title, tabs, and callback
         headerController.createHeader(
                 "Finance",
                 miniSections.keySet().toArray(new String[0]),
                 this::switchMiniSection
         );
-
-        // Load first section automatically
-        switchMiniSection("Section1");
+        switchMiniSection("Dashboard");
     }
 
     private void switchMiniSection(String tabName) {
         String fxmlPath = miniSections.get(tabName);
         if (fxmlPath != null) {
             HomeController.switchMiniSection(miniSectionContainer, fxmlPath);
+        } else {
+            System.out.println("⚠ Unknown tab clicked: " + tabName);
         }
     }
-
 }
