@@ -1,3 +1,4 @@
+// Coordinates project listings, filters, and modal dialogs.
 package org.example.frontend.controller;
 
 import javafx.animation.PauseTransition;
@@ -30,6 +31,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 
+// Fetches projects and renders cards along with summary metrics.
 public class ProjectManagerController {
 
     @FXML
@@ -67,11 +69,13 @@ public class ProjectManagerController {
         fetchProjects();
     }
 
+    // Ensures the card grid spans the available width.
     private void configureProjectGrid() {
         projectCardsPane.prefWidthProperty().bind(projectCardsWrapper.widthProperty());
         projectCardsPane.prefWrapLengthProperty().bind(projectCardsWrapper.widthProperty());
     }
 
+    // Wires up search, status, and sort controls to reload projects.
     private void configureFilters() {
         statusFilter.setItems(FXCollections.observableArrayList("All", "In Progress", "Planning", "Completed", "On Hold", "Cancelled"));
         statusFilter.getSelectionModel().selectFirst();
@@ -85,6 +89,7 @@ public class ProjectManagerController {
         sortFilter.valueProperty().addListener((obs, oldValue, newValue) -> fetchProjects());
     }
 
+    // Loads projects from the API along with summary statistics.
     private void fetchProjects() {
         String search = searchField.getText();
         String status = resolveStatusFilter();
@@ -122,6 +127,7 @@ public class ProjectManagerController {
         thread.start();
     }
 
+    // Renders the set of project cards for the provided list.
     private void renderProjects(List<Project> items) {
         projectCardsPane.getChildren().clear();
         boolean hasProjects = items != null && !items.isEmpty();
@@ -143,6 +149,7 @@ public class ProjectManagerController {
         }
     }
 
+    // Updates the metric tiles with the latest summary information.
     private void applySummary(ProjectSummary summary) {
         if (summary == null) {
             totalProjectsValue.setText("0");
@@ -157,6 +164,7 @@ public class ProjectManagerController {
         upcomingMilestonesValue.setText(String.valueOf(summary.getUpcoming()));
     }
 
+    // Opens the detailed project dialog for inspection or editing.
     private void openProjectDetail(Project project) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/frontend/views/projects/project-detail-view.fxml"));
@@ -189,6 +197,7 @@ public class ProjectManagerController {
     }
 
     @FXML
+    // Opens the project form dialog for creating a new entry.
     private void handleCreateProject() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/frontend/views/projects/project-form-dialog.fxml"));
@@ -215,6 +224,7 @@ public class ProjectManagerController {
         }
     }
 
+    // Adjusts UI feedback while project data is loading.
     private void setLoading(boolean loading) {
         sectionRoot.setCursor(loading ? Cursor.WAIT : Cursor.DEFAULT);
         projectCardsPane.setDisable(loading);
@@ -223,6 +233,7 @@ public class ProjectManagerController {
         emptyPlaceholder.setOpacity(loading ? 0.5 : 1.0);
     }
 
+    // Converts the selected status filter into a backend-friendly value.
     private String resolveStatusFilter() {
         String selected = statusFilter.getValue();
         if (selected == null || "All".equalsIgnoreCase(selected)) {
@@ -231,6 +242,7 @@ public class ProjectManagerController {
         return selected.replace(" ", "_").toUpperCase(Locale.ENGLISH);
     }
 
+    // Converts the chosen sort label into an API sort parameter.
     private String resolveSortFilter() {
         String selected = sortFilter.getValue();
         if (selected == null) {
@@ -243,6 +255,7 @@ public class ProjectManagerController {
         };
     }
 
+    // Displays an error alert when project fetching fails.
     private void showError(String message, Throwable throwable) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setHeaderText(message);
@@ -250,6 +263,7 @@ public class ProjectManagerController {
         alert.show();
     }
 
+    // Shows or hides the empty-state message based on project availability.
     private void updateEmptyState(boolean hasProjects) {
         emptyPlaceholder.setVisible(!hasProjects);
         emptyPlaceholder.setManaged(!hasProjects);

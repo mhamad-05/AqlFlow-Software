@@ -1,3 +1,4 @@
+// Orchestrates the main dashboard layout and navigation.
 package org.example.frontend.controller;
 
 import javafx.fxml.FXML;
@@ -16,6 +17,7 @@ import org.example.frontend.util.SessionManager;
 
 import java.io.IOException;
 
+// Coordinates section switching and account actions on the home screen.
 public class HomeController {
 
     @FXML
@@ -30,9 +32,7 @@ public class HomeController {
     @FXML
     private Button logoutButton;
 
-    // -------------------------------
-    // 🔘 THEME TOGGLING
-    // -------------------------------
+    // Handles theme toggle and logout.
     @FXML
     private void handleThemeToggle() {
         if (themeToggleButton.getScene() != null) {
@@ -59,40 +59,32 @@ public class HomeController {
     }
 
     private void syncThemeToggleIcon() {
-        themeToggleButton.setText(ThemeManager.isDarkMode() ? "☀" : "🌙");
+        themeToggleButton.setText(ThemeManager.isDarkMode() ? "Light" : "Dark");
         themeToggleButton.setAccessibleText(
                 ThemeManager.isDarkMode() ? "Switch to light theme" : "Switch to dark theme");
     }
 
-    // -------------------------------
-    // 🔘 MINI SECTION SWITCHER
-    // -------------------------------
+    // Loads the requested subsection into the supplied mini container.
     public static void switchMiniSection(StackPane miniSectionContainer, String fxmlPath) {
         try {
-            System.out.println("Switching to: " + fxmlPath);
             FXMLLoader loader = new FXMLLoader(HomeController.class.getResource(fxmlPath));
             Node sectionView = loader.load();
             applyFullSize(sectionView, miniSectionContainer);
 
-            // Apply finance CSS if it's a finance section
             if (fxmlPath.contains("finance/") && sectionView instanceof Parent) {
                 String financeCss = HomeController.class.getResource("/org/example/frontend/styles/finance-view-style.css").toExternalForm();
                 ((Parent) sectionView).getStylesheets().add(financeCss);
             }
 
             miniSectionContainer.getChildren().setAll(sectionView);
-            System.out.println("Loaded view: " + sectionView);
         } catch (IOException e) {
-            e.printStackTrace();
             Label fallback = new Label("Error loading section: " + fxmlPath);
             applyFullSize(fallback, miniSectionContainer);
             miniSectionContainer.getChildren().setAll(fallback);
         }
     }
 
-    // -------------------------------
-    // 🔘 MAIN SECTION SWITCHER
-    // -------------------------------
+    // Replaces the main content region with the chosen section view.
     private void switchSection(String fxmlPath, String title, String[] miniTabs) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
         Parent sectionContent = loader.load();
@@ -102,7 +94,6 @@ public class HomeController {
         if (controller instanceof SectionController sectionController) {
             sectionController.injectHeader(dynamicHeaderController);
         } else {
-            // Fallback — just create header without callbacks
             dynamicHeaderController.createHeader(title, miniTabs, tab -> {});
         }
 
@@ -110,10 +101,8 @@ public class HomeController {
         mainSectionContainer.getChildren().setAll(sectionContent);
     }
 
-    // -------------------------------
-    // 🔘 NAVIGATION BUTTON HANDLERS
-    // -------------------------------
     @FXML
+    // Loads the Data Management section into the main content area.
     public void switchToDataManagement() throws IOException {
         switchSection(
                 "/org/example/frontend/views/data-management-view.fxml",
@@ -123,6 +112,7 @@ public class HomeController {
     }
 
     @FXML
+    // Loads the Projects section and its tabs.
     public void switchToProjects() throws IOException {
         switchSection(
                 "/org/example/frontend/views/projects-view.fxml",
@@ -132,6 +122,7 @@ public class HomeController {
     }
 
     @FXML
+    // Displays the HR section content.
     public void switchToHR() throws IOException {
         switchSection(
                 "/org/example/frontend/views/hr-view.fxml",
@@ -141,6 +132,7 @@ public class HomeController {
     }
 
     @FXML
+    // Shows finance dashboards and sub-sections.
     public void switchToFinance() throws IOException {
         switchSection(
                 "/org/example/frontend/views/finance-view.fxml",
@@ -150,6 +142,7 @@ public class HomeController {
     }
 
     @FXML
+    // Navigates to the Settings section for configuration options.
     public void switchToSettings() throws IOException {
         switchSection(
                 "/org/example/frontend/views/settings-view.fxml",
@@ -158,6 +151,7 @@ public class HomeController {
         );
     }
 
+    // Ensures child nodes expand to fill the given container.
     private static void applyFullSize(Node node, StackPane container) {
         if (node instanceof Region region) {
             region.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);

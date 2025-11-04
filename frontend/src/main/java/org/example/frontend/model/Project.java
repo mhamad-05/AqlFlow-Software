@@ -1,3 +1,4 @@
+// Represents project data used throughout the client UI.
 package org.example.frontend.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -10,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
+// Simple POJO for mapping project responses.
 public class Project {
 
     private Long id;
@@ -202,6 +204,7 @@ public class Project {
         return name;
     }
 
+    // Builds initials from the owner name for avatar badges.
     public String getOwnerInitials() {
         if (owner == null || owner.isBlank()) {
             return "";
@@ -213,10 +216,12 @@ public class Project {
         return (parts[0].substring(0, 1) + parts[parts.length - 1].substring(0, 1)).toUpperCase();
     }
 
+    // Returns a color ensuring a fallback accent when absent.
     public String getAccentColorOrDefault() {
         return accentColor != null && !accentColor.isBlank() ? accentColor : "#6366F1";
     }
 
+    // Formats the status text for display labels.
     public String getStatusDisplay() {
         return status != null ? status.replace('_', ' ') : "Unknown";
     }

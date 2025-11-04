@@ -1,5 +1,7 @@
+// Stores shared sizing values for UI components.
 package org.example.frontend.theme;
 
+// Utility class providing layout spacing constants.
 public final class SizingConstants {
     private SizingConstants() {}
 

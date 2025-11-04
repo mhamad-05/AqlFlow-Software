@@ -1,3 +1,4 @@
+// Presents sample finance metrics and charts on the dashboard.
 package org.example.frontend.controller;
 
 import javafx.fxml.FXML;
@@ -11,6 +12,7 @@ import javafx.collections.ObservableList;
 import javafx.scene.*;
 
 
+// Populates finance dashboard widgets with placeholder content.
 public class FinanceDashboardController {
 
     @FXML
@@ -82,7 +84,7 @@ public class FinanceDashboardController {
     }
 
     private void loadFinancialMetrics() {
-        // TODO: Replace with actual data from backend
+        // Placeholder values until backend integration is available.
         totalRevenueLabel.setText("$125,430");
         totalExpensesLabel.setText("$89,210");
         netProfitLabel.setText("$36,220");
@@ -121,10 +123,7 @@ public class FinanceDashboardController {
     }
 
     private void loadCharts() {
-        // TODO: Load actual chart data from backend
-        // This is placeholder data structure
-
-        // Expense Distribution Pie Chart
+        // Builds placeholder data until server-driven charts are implemented.
         ObservableList<PieChart.Data> expenseData = FXCollections.observableArrayList(
                 new PieChart.Data("Salaries", 45),
                 new PieChart.Data("Marketing", 20),
@@ -137,11 +136,9 @@ public class FinanceDashboardController {
     }
 
     private void loadRecentTransactions() {
-        // TODO: Load actual transaction data from backend
-        // This will be populated when backend integration is implemented
+        // Placeholder list until the backend supplies recent transaction data.
         recentTransactionsList.getChildren().clear();
 
-        // Placeholder for transaction items
         Label placeholder = new Label("Recent transactions will appear here");
         placeholder.getStyleClass().add("metric-label");
         recentTransactionsList.getChildren().add(placeholder);
@@ -149,19 +146,16 @@ public class FinanceDashboardController {
 
     @FXML
     private void handleAddTransaction() {
-        // TODO: Open transaction form dialog
         System.out.println("Add Transaction clicked");
     }
 
     @FXML
     private void handleViewAllTransactions() {
-        // TODO: Navigate to expense tracking section
         System.out.println("View All Transactions clicked");
     }
 
     @FXML
     private void handleExportReport() {
-        // TODO: Generate and download financial report
         System.out.println("Export Report clicked");
     }
 }

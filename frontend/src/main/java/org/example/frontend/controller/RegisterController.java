@@ -1,3 +1,4 @@
+// Manages the registration form and account creation flow.
 package org.example.frontend.controller;
 
 import javafx.application.Platform;
@@ -18,6 +19,7 @@ import org.example.frontend.util.Scenes;
 
 import java.io.IOException;
 
+// Collects user details and submits a registration request.
 public class RegisterController {
     @FXML
     private ChoiceBox<String> companySizeChoice;
@@ -64,7 +66,7 @@ public class RegisterController {
         }
 
         if (!termsCheckBox.isSelected()) {
-            System.out.println("❗ Please accept the terms to continue.");
+            System.out.println("Please accept the terms to continue.");
             return;
         }
 
@@ -91,7 +93,7 @@ public class RegisterController {
         if (registeredUser != null && registeredUser.getToken() != null) {
             SceneManager.switcher(Scenes.home());
         } else {
-            System.out.println("❌ Registration failed. Please review the provided details.");
+            System.out.println("Registration failed. Please review the provided details.");
         }
     }
 
@@ -113,10 +115,11 @@ public class RegisterController {
     }
 
     private void syncThemeToggleIcon() {
-        themeToggleButton.setText(ThemeManager.isDarkMode() ? "☀️" : "🌙");
+        themeToggleButton.setText(ThemeManager.isDarkMode() ? "Light" : "Dark");
         themeToggleButton.setAccessibleText(ThemeManager.isDarkMode() ? "Switch to light theme" : "Switch to dark theme");
     }
 
+    // Converts the selected company size label into an approximate employee count.
     private Integer resolveCompanySizeChoice(String selection) {
         if (selection == null) {
             return null;

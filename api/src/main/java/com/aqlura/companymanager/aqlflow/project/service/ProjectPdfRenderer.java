@@ -1,3 +1,4 @@
+// Builds PDF summaries for exported projects.
 package com.aqlura.companymanager.aqlflow.project.service;
 
 import com.aqlura.companymanager.aqlflow.project.Project;
@@ -18,10 +19,12 @@ import java.time.format.DateTimeFormatter;
 import java.util.stream.Collectors;
 
 @Component
+// Converts project details into a styled PDF document.
 public class ProjectPdfRenderer {
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("MMM d, yyyy");
 
+    // Renders the supplied project as a PDF byte array.
     public byte[] render(Project project) {
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
             Document document = new Document();
@@ -73,6 +76,7 @@ public class ProjectPdfRenderer {
         }
     }
 
+    // Adds a single metadata row to the summary table.
     private void addMetaRow(PdfPTable table, String label, String value) {
         Font labelFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 11);
         Font valueFont = FontFactory.getFont(FontFactory.HELVETICA, 11);

@@ -1,14 +1,13 @@
+// Placeholder controller for the expense tracking view.
 package org.example.frontend.controller;
 
 import javafx.fxml.FXML;
 
+// Sets up hooks for future expense tracking features.
 public class ExpenseTrackingController {
 
     @FXML
     private void initialize() {
-        // TODO: Initialize expense tracking functionality
-        System.out.println("Expense Tracking Controller initialized");
+        // Reserved for future expense tracking initialization logic.
     }
-
-    // TODO: Add expense tracking methods
 }

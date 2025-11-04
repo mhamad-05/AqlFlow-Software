@@ -1,3 +1,4 @@
+// Represents a user account persisted in the system database.
 package com.aqlura.companymanager.aqlflow.user;
 
 import jakarta.persistence.*;
@@ -14,17 +15,16 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+// Defines the data captured for each registered user.
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // 🔑 Unique User ID (optional for external references)
     @Column(name = "user_id", unique = true, length = 100)
     private String userId;
 
-    // 🏢 Company Information
     @NotBlank(message = "Company name is required")
     @Size(min = 2, max = 100, message = "Company name must be between 2 and 100 characters")
     @Column(name = "company_name", nullable = false)
@@ -33,18 +33,15 @@ public class User {
     @Column(name = "industry", length = 100)
     private String industry;
 
-    // 👥 Company Size (stored as INT in DB)
     @Column(name = "company_size_choice")
     private Integer companySizeChoice;
 
-    // ☎️ Contact & Web Info
     @Column(length = 30)
     private String phone;
 
     @Column(length = 150)
     private String website;
 
-    // 📧 Authentication
     @NotBlank(message = "Email is required")
     @Email(message = "Email must be valid")
     @Column(unique = true, nullable = false, length = 100)
@@ -55,7 +52,6 @@ public class User {
     @Column(nullable = false, length = 255)
     private String password;
 
-    // 🧑‍💼 Role & Department
     @NotNull(message = "Role is required")
     @Column(name = "role", length = 50, nullable = false)
     private String role;
@@ -63,15 +59,12 @@ public class User {
     @Column(name = "department", length = 100)
     private String department;
 
-    // 🖼️ Profile
     @Column(name = "avatar_url", columnDefinition = "TEXT")
     private String avatarUrl;
 
-    // ✅ Status
     @Column(name = "is_verified", nullable = false)
     private Boolean isVerified = false;
 
-    // 🕒 Timestamps
     @Column(name = "joined_at", updatable = false)
     private LocalDateTime joinedAt = LocalDateTime.now();
 

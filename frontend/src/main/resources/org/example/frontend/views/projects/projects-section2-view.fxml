@@ -1,5 +1,5 @@
+<!-- Layout for projects section2 view. -->
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.FlowPane?>
@@ -39,7 +39,7 @@
                 <Label text="Live Collaboration" styleClass="project-tag"/>
             </children>
         </FlowPane>
-        <Label text="This workspace will surface proposal templates, storyboard flows, and AI-assisted briefs."
+        <Label text="This workspace will surface proposal templates, storyboard flows, and guided briefing notes."
                wrapText="true"
                styleClass="muted-text"/>
     </children>

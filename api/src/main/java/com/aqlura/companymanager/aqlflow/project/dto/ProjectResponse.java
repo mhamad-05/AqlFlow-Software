@@ -1,3 +1,4 @@
+// Transfers project details from the API to clients.
 package com.aqlura.companymanager.aqlflow.project.dto;
 
 import com.aqlura.companymanager.aqlflow.project.ProjectStatus;
@@ -11,6 +12,7 @@ import java.util.List;
 
 @Value
 @Builder
+// Immutable representation of a project for client consumption.
 public class ProjectResponse {
     Long id;
     String projectCode;

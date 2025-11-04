@@ -1,3 +1,4 @@
+// Controls scene loading and switching within the JavaFX client.
 package org.example.frontend.util;
 
 import javafx.animation.FadeTransition;
@@ -10,6 +11,7 @@ import java.io.IOException;
 
 import org.example.frontend.theme.ThemeManager;
 
+// Utility for managing the primary stage and view transitions.
 public class SceneManager {
     private static Stage stage;
     private static boolean stageInitialized;
@@ -17,11 +19,13 @@ public class SceneManager {
     private SceneManager() {
     }
 
+    // Captures the primary stage so future transitions can reuse it.
     public static void initialize(Stage primaryStage) {
         stage = primaryStage;
         stageInitialized = false;
     }
 
+    // Replaces the active scene based on the provided specification.
     public static void switcher(SceneSpecs specs) throws IOException {
         if (stage == null) {
             throw new IllegalStateException("SceneManager.initialize must be called before switching scenes");
@@ -54,7 +58,7 @@ public class SceneManager {
             }
         }
 
-        // Setup stage
+        // Configure stage state on first load.
         if (!stageInitialized) {
             stage.initStyle(specs.getStageStyle());
             stageInitialized = true;
@@ -64,7 +68,7 @@ public class SceneManager {
         stage.setFullScreen(specs.isFullscreen());
         stage.setScene(scene);
 
-        // Pass data to controller (if needed)
+        // Pass data to controller when supported.
         Object controller = loader.getController();
         if (controller != null && specs.getControllerData() != null) {
             try {
@@ -74,7 +78,7 @@ public class SceneManager {
             catch (Exception e) { e.printStackTrace(); }
         }
 
-        // Animation
+        // Trigger fade animation when requested.
         if (specs.isEnableTransition() && "fade".equalsIgnoreCase(specs.getTransitionType())) {
             FadeTransition ft = new FadeTransition(specs.getTransitionDuration(), scene.getRoot());
             ft.setFromValue(0.0);
@@ -82,15 +86,17 @@ public class SceneManager {
             ft.play();
         }
 
-        // Show stage
+        // Display the updated scene and apply theming.
         stage.show();
 
         ThemeManager.applyTheme(scene);
 
-        // Callback
-        if (specs.getOnLoadedCallback() != null)
+        // Notify listener once the scene has loaded.
+        if (specs.getOnLoadedCallback() != null) {
             specs.getOnLoadedCallback().accept(controller);
+        }
     }
+    // Loads a partial view for embedding within other layouts.
     public static Node loadPartial(String fxmlPath) {
         try {
             FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource(fxmlPath));

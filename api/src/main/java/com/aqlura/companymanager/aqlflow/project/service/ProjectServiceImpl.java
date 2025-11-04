@@ -1,3 +1,4 @@
+// Implements project-related operations and business rules.
 package com.aqlura.companymanager.aqlflow.project.service;
 
 import com.aqlura.companymanager.aqlflow.project.Project;
@@ -24,6 +25,7 @@ import java.util.stream.Collectors;
 
 @Service
 @Transactional
+// Provides the concrete behavior defined by ProjectService.
 public class ProjectServiceImpl implements ProjectService {
 
     private final ProjectRepository repository;
@@ -42,6 +44,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
+    // Finds a page of projects by composing dynamic specifications.
     public Page<ProjectResponse> findProjects(String search, ProjectStatus status, String owner, String category, Pageable pageable) {
         Specification<Project> spec = Specification.where(ProjectSpecifications.search(search))
                 .and(ProjectSpecifications.hasStatus(status))
@@ -51,6 +54,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
+    // Returns all matching projects sorted by due date.
     public List<ProjectResponse> findAllProjects(String search, ProjectStatus status, String owner, String category) {
         Specification<Project> spec = Specification.where(ProjectSpecifications.search(search))
                 .and(ProjectSpecifications.hasStatus(status))
@@ -63,11 +67,13 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
+    // Loads a single project and maps it to a response object.
     public ProjectResponse getProject(Long id) {
         return mapper.toResponse(loadProject(id));
     }
 
     @Override
+    // Validates and creates a new project entry.
     public ProjectResponse createProject(ProjectRequest request) {
         validator.validate(request);
         ensureProjectCode(request);
@@ -80,6 +86,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
+    // Applies updates to an existing project while preserving unique codes.
     public ProjectResponse updateProject(Long id, ProjectRequest request) {
         validator.validate(request);
         Project existing = loadProject(id);
@@ -95,12 +102,14 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
+    // Deletes the project once it is located.
     public void deleteProject(Long id) {
         Project project = loadProject(id);
         repository.delete(project);
     }
 
     @Override
+    // Builds a dashboard summary from the filtered results.
     public ProjectSummaryResponse summarize(String search, ProjectStatus status, String owner, String category) {
         List<ProjectResponse> responses = findAllProjects(search, status, owner, category);
         long total = responses.size();
@@ -119,15 +128,18 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
+    // Delegates PDF creation to the renderer component.
     public byte[] exportProjectPdf(Long id) {
         Project project = loadProject(id);
         return pdfRenderer.render(project);
     }
 
+    // Retrieves a project or throws if it is missing.
     private Project loadProject(Long id) {
         return repository.findById(id).orElseThrow(() -> new ProjectNotFoundException(id));
     }
 
+    // Ensures a project code exists by generating one when absent.
     private void ensureProjectCode(ProjectRequest request) {
         if (!StringUtils.hasText(request.getProjectCode())) {
             String base = StringUtils.trimAllWhitespace(request.getName()).toUpperCase();

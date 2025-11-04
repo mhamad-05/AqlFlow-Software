@@ -1,3 +1,4 @@
+// Coordinates registration, login, and token lifecycle operations.
 package com.aqlura.companymanager.aqlflow.auth;
 
 import com.aqlura.companymanager.aqlflow.user.User;
@@ -11,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
+// Encapsulates the authentication business logic.
 public class AuthService {
 
     @Autowired
@@ -28,16 +30,12 @@ public class AuthService {
     @Autowired
     private TokenBlacklistService tokenBlacklistService;
 
-    // 📝 Register
+    // Registers a new account and returns its authentication context.
     public AuthResponse register(RegisterRequest request) {
 
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("Email is already in use!");
         }
-        System.out.println("Register request: " + request);
-
-
-        // 🧩 Build the new user based on your current DB + entity
         User user = User.builder()
                 .companyName(request.getCompanyName())
                 .industry(request.getIndustry())
@@ -54,10 +52,10 @@ public class AuthService {
 
         User savedUser = userRepository.save(user);
 
-        // 🎫 Generate JWT token
+        // Generate JWT token
         String token = jwtUtil.generateToken(savedUser.getEmail());
 
-        // 🎯 Return complete response
+        // Return complete response
         return new AuthResponse(
                 token,
                 savedUser.getId(),
@@ -71,7 +69,7 @@ public class AuthService {
         );
     }
 
-    // 🔐 Login
+    // Authenticates a user and issues a new JWT.
     public AuthResponse login(LoginRequest request) {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
@@ -96,11 +94,12 @@ public class AuthService {
         );
     }
 
-    // ✅ Token validation (optional middleware helper)
+    // Validates an incoming token to confirm it was issued by the system.
     public boolean validateToken(String token) {
         return jwtUtil.validateToken(token);
     }
 
+    // Adds the supplied token to the blacklist until it expires.
     public void logout(String token) {
         if (token == null || token.isBlank()) {
             return;

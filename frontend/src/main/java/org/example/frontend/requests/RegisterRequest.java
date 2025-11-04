@@ -1,30 +1,20 @@
+// Represents the user registration payload submitted from the client.
 package org.example.frontend.requests;
 
 import lombok.Data;
 
 @Data
+// Data transfer object for signup requests.
 public class RegisterRequest {
-
-    // 🏢 Company Information
     private String companyName;
     private String industry;
-    private Integer companySizeChoice;  // matches `company_size_choice` INT in DB
-
-    // ☎️ Contact & Web Info
+    private Integer companySizeChoice;
     private String phone;
     private String website;
-
-    // 📧 Authentication
     private String email;
     private String password;
-
-    // 👤 Role & Department
-    private String role;        // now plain String (not enum)
-    private String department;  // new field in DB
-
-    // 🖼️ Optional profile data
-    private String avatarUrl;   // added to match DB column
-
-    // ✅ Status
-    private Boolean isVerified = false; // matches DB default
+    private String role;
+    private String department;
+    private String avatarUrl;
+    private Boolean isVerified = false;
 }

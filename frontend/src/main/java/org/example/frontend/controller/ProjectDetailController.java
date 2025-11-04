@@ -1,3 +1,4 @@
+// Provides an editable detail view for a single project.
 package org.example.frontend.controller;
 
 import javafx.application.Platform;
@@ -25,6 +26,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
 
+// Handles displaying and editing project information.
 public class ProjectDetailController {
 
     @FXML
@@ -112,6 +114,7 @@ public class ProjectDetailController {
         setEditing(false);
     }
 
+    // Applies the supplied project values to the form.
     public void setProject(Project project) {
         this.project = project;
         if (project == null) {
@@ -134,7 +137,7 @@ public class ProjectDetailController {
         headlineField.setText(project.getHeadline());
         descriptionArea.setText(project.getDescription());
         updateTagsDisplay(project.getTags());
-        projectIcon.setText(project.getIcon() != null ? project.getIcon() : "🚀");
+        projectIcon.setText(project.getIcon() != null ? project.getIcon() : "•");
         projectTitle.setText(project.getName());
         projectStatus.setText(project.getStatusDisplay());
         heroBanner.setStyle(String.format("-project-accent: %s;", project.getAccentColorOrDefault()));
@@ -142,10 +145,12 @@ public class ProjectDetailController {
         setEditing(false);
     }
 
+    // Registers a callback invoked when the project is saved.
     public void setOnProjectUpdated(Consumer<Project> onProjectUpdated) {
         this.onProjectUpdated = onProjectUpdated;
     }
 
+    // Registers a callback invoked after the project is deleted.
     public void setOnProjectDeleted(Runnable onProjectDeleted) {
         this.onProjectDeleted = onProjectDeleted;
     }

@@ -1,9 +1,11 @@
+// Provides convenience builders for common application scenes.
 package org.example.frontend.util;
 
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 import org.example.frontend.theme.ThemeManager;
 
+// Factory class that constructs configured SceneSpecs instances.
 public final class Scenes {
     private static final String WELCOME_CSS = "/org/example/frontend/styles/welcome-view-style.css";
     private static final String LOGIN_CSS = "/org/example/frontend/styles/login-view-style.css";
@@ -13,6 +15,7 @@ public final class Scenes {
     private Scenes() {
     }
 
+    // Prepares the welcome screen configuration.
     public static SceneSpecs welcome() {
         return new SceneSpecs.Builder("welcome-view")
                 .title("Welcome to AqlFlow")
@@ -25,6 +28,7 @@ public final class Scenes {
                 .build();
     }
 
+    // Defines the login screen layout and animation.
     public static SceneSpecs login() {
         return new SceneSpecs.Builder("login-view")
                 .title("Sign in to AqlFlow")
@@ -37,6 +41,7 @@ public final class Scenes {
                 .build();
     }
 
+    // Sets up the registration screen appearance.
     public static SceneSpecs register() {
         return new SceneSpecs.Builder("register-view")
                 .title("Create your AqlFlow workspace")
@@ -48,6 +53,7 @@ public final class Scenes {
                 .withTransition("fade", Duration.millis(250))
                 .build();
     }
+    // Supplies the main home scene specification.
     public static SceneSpecs home() {
         return new SceneSpecs.Builder("home-view")
                 .title("Home")
