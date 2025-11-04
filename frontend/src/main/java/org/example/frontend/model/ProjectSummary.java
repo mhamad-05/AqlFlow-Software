@@ -1,8 +1,10 @@
+// Holds summary counts returned from the project API.
 package org.example.frontend.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
+// Simple container for dashboard metrics.
 public class ProjectSummary {
     private long total;
     private long active;

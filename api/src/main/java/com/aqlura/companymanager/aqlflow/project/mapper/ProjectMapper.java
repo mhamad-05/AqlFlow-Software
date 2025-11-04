@@ -1,3 +1,4 @@
+// Converts between project entities and DTO representations.
 package com.aqlura.companymanager.aqlflow.project.mapper;
 
 import com.aqlura.companymanager.aqlflow.project.Project;
@@ -9,8 +10,10 @@ import java.util.ArrayList;
 import java.util.Optional;
 
 @Component
+// Handles simple mapping logic for project transfers.
 public class ProjectMapper {
 
+    // Builds a response DTO from a project entity.
     public ProjectResponse toResponse(Project project) {
         return ProjectResponse.builder()
                 .id(project.getId())
@@ -36,6 +39,7 @@ public class ProjectMapper {
                 .build();
     }
 
+    // Applies request values onto an existing project entity.
     public void updateEntity(Project project, ProjectRequest request) {
         project.setProjectCode(request.getProjectCode());
         project.setName(request.getName());
@@ -56,6 +60,7 @@ public class ProjectMapper {
         project.setTags(Optional.ofNullable(request.getTags()).map(ArrayList::new).orElseGet(ArrayList::new));
     }
 
+    // Creates a new project entity populated from the request.
     public Project toEntity(ProjectRequest request) {
         Project project = new Project();
         updateEntity(project, request);

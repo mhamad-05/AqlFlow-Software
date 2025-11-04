@@ -1,3 +1,4 @@
+// Intercepts requests to authenticate users via JWT tokens.
 package com.aqlura.companymanager.aqlflow.auth;
 
 import jakarta.servlet.FilterChain;
@@ -15,6 +16,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
 @Component
+// Populates the security context when a valid token is present.
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     @Autowired
@@ -43,7 +45,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 return;
             }
             try {
-                // extract email from JWT instead of username
                 email = jwtUtil.extractUsername(jwt);
             } catch (Exception e) {
                 logger.error("Invalid or expired JWT token", e);

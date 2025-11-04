@@ -1,9 +1,11 @@
+// Mirrors the authentication payload returned by the backend.
 package org.example.frontend.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.time.LocalDateTime;
 
-@JsonIgnoreProperties(ignoreUnknown = true) // prevents crashes if backend adds new fields
+@JsonIgnoreProperties(ignoreUnknown = true)
+// Captures the session user information for the client.
 public class UserModel {
 
     private String userId;
@@ -21,7 +23,6 @@ public class UserModel {
     private LocalDateTime joinedAt;
     private LocalDateTime lastLoginAt;
 
-    // ✅ Add these two to match backend AuthResponse
     private String token;
     private String type;
 

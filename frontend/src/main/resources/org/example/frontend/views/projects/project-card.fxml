@@ -1,5 +1,5 @@
+<!-- Layout for project card view. -->
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.HBox?>
@@ -27,7 +27,7 @@
             <children>
                 <HBox spacing="16.0" alignment="CENTER_LEFT">
                     <StackPane styleClass="project-card-icon-wrapper">
-                        <Label fx:id="projectIcon" styleClass="project-card-icon" text="🚀"/>
+                        <Label fx:id="projectIcon" styleClass="project-card-icon" text="•"/>
                     </StackPane>
                     <VBox spacing="6.0" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                         <Label fx:id="projectTitle"

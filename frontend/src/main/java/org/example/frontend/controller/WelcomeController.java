@@ -1,18 +1,14 @@
+// Drives the welcome carousel view and theme toggle.
 package org.example.frontend.controller;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.WritableImage;
 import javafx.scene.layout.HBox;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import org.example.frontend.theme.ThemeManager;
 import org.example.frontend.util.SceneManager;
 import org.example.frontend.util.Scenes;
@@ -22,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+// Handles user interaction on the welcome screen.
 public class WelcomeController {
 
     private static final double SLIDE_WIDTH = 1280;
@@ -46,6 +43,7 @@ public class WelcomeController {
     private int currentIndex;
 
     @FXML
+    // Prepares slides, dots, and initial state once the view loads.
     private void initialize() {
         buildSlides();
         buildDots();
@@ -59,6 +57,7 @@ public class WelcomeController {
     }
 
     @FXML
+    // Switches between the light and dark theme when invoked.
     private void handleThemeToggle() {
         if (themeToggleButton.getScene() != null) {
             ThemeManager.toggleTheme(themeToggleButton.getScene());
@@ -67,6 +66,7 @@ public class WelcomeController {
     }
 
     @FXML
+    // Moves the user from the welcome view to the login screen.
     private void handleProceed() {
         try {
             SceneManager.switcher(Scenes.login());
@@ -75,16 +75,19 @@ public class WelcomeController {
         }
     }
 
+    // Navigates to the previous slide in the carousel.
     private void showPrevious() {
         currentIndex = (currentIndex - 1 + slides.size()) % slides.size();
         updateSlide();
     }
 
+    // Advances to the next slide in the carousel.
     private void showNext() {
         currentIndex = (currentIndex + 1) % slides.size();
         updateSlide();
     }
 
+    // Renders the active slide and updates the navigation dots.
     private void updateSlide() {
         heroImage.setImage(slides.get(currentIndex));
         updateDots();
@@ -92,26 +95,27 @@ public class WelcomeController {
         nextBtn.setDisable(slides.size() <= 1);
     }
 
+    // Loads the static hero images bundled with the application.
     private void buildSlides() {
         slides.clear();
 
-        // Load your static image files from resources
         slides.add(loadImage(image1));
         slides.add(loadImage(image2));
         slides.add(loadImage(image3));
     }
 
+    // Retrieves an image from the packaged resources, falling back to blank if missing.
     private Image loadImage(String path) {
         try {
             return new Image(getClass().getResource(path).toExternalForm(), SLIDE_WIDTH, SLIDE_HEIGHT, true, true);
         } catch (NullPointerException e) {
-            System.err.println("⚠️ Image not found: " + path);
-            // return a fallback image to avoid crash
+            System.err.println("Image not found: " + path);
             return new WritableImage((int) SLIDE_WIDTH, (int) SLIDE_HEIGHT);
         }
     }
 
 
+    // Creates dot indicators to reflect the current slide index.
     private void buildDots() {
         dotContainer.getChildren().clear();
         for (int i = 0; i < slides.size(); i++) {
@@ -121,6 +125,7 @@ public class WelcomeController {
         }
     }
 
+    // Updates each dot to reflect whether it is active.
     private void updateDots() {
         for (int i = 0; i < dotContainer.getChildren().size(); i++) {
             if (dotContainer.getChildren().get(i) instanceof Label dot) {
@@ -131,35 +136,9 @@ public class WelcomeController {
         }
     }
 
+    // Updates the toggle button text to match the active theme.
     private void syncThemeToggleIcon() {
-        themeToggleButton.setText(ThemeManager.isDarkMode() ? "\uD83C\uDF1E" : "🌙");
+        themeToggleButton.setText(ThemeManager.isDarkMode() ? "Light" : "Dark");
         themeToggleButton.setAccessibleText(ThemeManager.isDarkMode() ? "Switch to light theme" : "Switch to dark theme");
     }
-/*
-    private Image createSlide(String title, String description, Color primary, Color secondary) {
-        Canvas canvas = new Canvas(SLIDE_WIDTH, SLIDE_HEIGHT);
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-
-        gc.setFill(primary);
-        gc.fillRoundRect(0, 0, SLIDE_WIDTH, SLIDE_HEIGHT, 64, 64);
-
-        gc.setFill(secondary.deriveColor(0, 1, 1, 0.65));
-        gc.fillOval(SLIDE_WIDTH * 0.55, SLIDE_HEIGHT * 0.1, SLIDE_WIDTH * 0.4, SLIDE_HEIGHT * 0.5);
-
-        gc.setFill(Color.rgb(255, 255, 255, 0.9));
-        gc.fillRoundRect(SLIDE_WIDTH * 0.08, SLIDE_HEIGHT * 0.15, SLIDE_WIDTH * 0.38, SLIDE_HEIGHT * 0.6, 48, 48);
-
-        gc.setFill(primary);
-        gc.setFont(Font.font("Inter", FontWeight.BOLD, 72));
-        gc.fillText(title, SLIDE_WIDTH * 0.12, SLIDE_HEIGHT * 0.38);
-
-        gc.setFill(Color.rgb(255, 255, 255, 0.92));
-        gc.setFont(Font.font("Inter", FontWeight.MEDIUM, 32));
-        gc.fillText(description, SLIDE_WIDTH * 0.12, SLIDE_HEIGHT * 0.52, SLIDE_WIDTH * 0.38);
-
-        WritableImage snapshot = new WritableImage((int) SLIDE_WIDTH, (int) SLIDE_HEIGHT);
-        canvas.snapshot(null, snapshot);
-        return snapshot;
-    }
-    */
 }

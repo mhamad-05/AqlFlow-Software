@@ -1,3 +1,4 @@
+// Exposes REST endpoints for managing projects.
 package com.aqlura.companymanager.aqlflow.project;
 
 import com.aqlura.companymanager.aqlflow.project.ProjectStatus;
@@ -22,6 +23,7 @@ import java.util.List;
 @RequestMapping("/api/projects")
 @CrossOrigin(origins = "*")
 @Validated
+// Delegates project operations to the service layer.
 public class ProjectController {
 
     private final ProjectService service;
@@ -31,6 +33,7 @@ public class ProjectController {
     }
 
     @GetMapping
+    // Returns projects filtered and optionally sorted by request parameters.
     public List<ProjectResponse> listProjects(@RequestParam(value = "search", required = false) String search,
                                               @RequestParam(value = "status", required = false) ProjectStatus status,
                                               @RequestParam(value = "owner", required = false) String owner,
@@ -47,6 +50,7 @@ public class ProjectController {
     }
 
     @GetMapping("/paged")
+    // Provides a paginated view of projects for large result sets.
     public Page<ProjectResponse> listProjectsPaged(@RequestParam(value = "search", required = false) String search,
                                                    @RequestParam(value = "status", required = false) ProjectStatus status,
                                                    @RequestParam(value = "owner", required = false) String owner,
@@ -65,6 +69,7 @@ public class ProjectController {
     }
 
     @GetMapping("/summary")
+    // Summarizes progress metrics for dashboards.
     public ProjectSummaryResponse getSummary(@RequestParam(value = "search", required = false) String search,
                                              @RequestParam(value = "status", required = false) ProjectStatus status,
                                              @RequestParam(value = "owner", required = false) String owner,
@@ -73,28 +78,33 @@ public class ProjectController {
     }
 
     @GetMapping("/{id}")
+    // Retrieves a single project by identifier.
     public ProjectResponse getProject(@PathVariable Long id) {
         return service.getProject(id);
     }
 
     @PostMapping
+    // Creates a project and returns its representation with a 201 status.
     public ResponseEntity<ProjectResponse> create(@Valid @RequestBody ProjectRequest request) {
         ProjectResponse created = service.createProject(request);
         return ResponseEntity.status(201).body(created);
     }
 
     @PutMapping("/{id}")
+    // Updates an existing project using the provided payload.
     public ProjectResponse update(@PathVariable Long id, @Valid @RequestBody ProjectRequest request) {
         return service.updateProject(id, request);
     }
 
     @DeleteMapping("/{id}")
+    // Removes a project when it is no longer needed.
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.deleteProject(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping(value = "/{id}/export", produces = MediaType.APPLICATION_PDF_VALUE)
+    // Generates a PDF export for the requested project.
     public ResponseEntity<byte[]> export(@PathVariable Long id) {
         byte[] pdf = service.exportProjectPdf(id);
         HttpHeaders headers = new HttpHeaders();

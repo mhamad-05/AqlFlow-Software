@@ -1,5 +1,5 @@
+<!-- Layout for project detail view. -->
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
@@ -48,7 +48,7 @@
                               styleClass="project-hero-overlay">
                             <children>
                                 <Label fx:id="projectIcon"
-                                       text="🚀"
+                                       text="•"
                                        styleClass="project-hero-icon"/>
                                 <Label fx:id="projectTitle"
                                        text="Project Title"

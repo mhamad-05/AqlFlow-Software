@@ -1,3 +1,4 @@
+// Controls the shared header and mini-tab navigation.
 package org.example.frontend.controller;
 
 import javafx.fxml.FXML;
@@ -6,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import java.util.function.Consumer;
 
+// Builds header titles and tab buttons for section views.
 public class HeaderController {
 
     @FXML
@@ -18,13 +20,7 @@ public class HeaderController {
         return miniTabsContainer;
     }
 
-    /**
-     * Creates the header title and dynamic tab buttons.
-     *
-     * @param title Header title (e.g., "Data Management")
-     * @param sectionNames Tab labels (e.g., ["Section1", "Section2"])
-     * @param onTabClicked Callback when a tab is clicked
-     */
+    // Creates the header title and dynamic tab buttons.
     public void createHeader(String title, String[] sectionNames, Consumer<String> onTabClicked) {
         headerLabel.setText(title);
         miniTabsContainer.getChildren().clear();
@@ -33,10 +29,8 @@ public class HeaderController {
             Button tabButton = new Button(name);
             tabButton.getStyleClass().add("mini-tab-button");
 
-            // Handle clicks: notify controller + style active tab
+            // Handle clicks: notify controller and style the active tab.
             tabButton.setOnAction(event -> {
-                System.out.println("Clicked tab: " + name);
-
                 onTabClicked.accept(name);
 
                 miniTabsContainer.getChildren().forEach(

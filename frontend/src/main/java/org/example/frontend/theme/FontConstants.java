@@ -1,5 +1,7 @@
+// Centralizes the font families and sizes used in the UI.
 package org.example.frontend.theme;
 
+// Utility container for font styling constants.
 public final class FontConstants {
     private FontConstants() {}
 

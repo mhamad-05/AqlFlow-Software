@@ -1,6 +1,5 @@
+// Configures HTTP security and authentication components for the API.
 package com.aqlura.companymanager.aqlflow.core.config;
-
-
 import com.aqlura.companymanager.aqlflow.auth.CustomUserDetailsService;
 import com.aqlura.companymanager.aqlflow.auth.JwtAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +18,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
+// Registers beans that secure the REST endpoints with JWT authentication.
 public class SecurityConfig {
 
     @Autowired
@@ -28,11 +28,13 @@ public class SecurityConfig {
     private JwtAuthenticationFilter jwtAuthenticationFilter;
 
     @Bean
+    // Supplies the encoder used to hash and verify passwords.
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
+    // Binds the custom user service to the authentication provider.
     public DaoAuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
         provider.setUserDetailsService(userDetailsService);
@@ -41,11 +43,13 @@ public class SecurityConfig {
     }
 
     @Bean
+    // Exposes the authentication manager supplied by Spring.
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
 
     @Bean
+    // Defines the security filter chain including JWT support and route rules.
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable())
                 .authenticationProvider(authenticationProvider())

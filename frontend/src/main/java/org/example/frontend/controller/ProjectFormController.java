@@ -1,3 +1,4 @@
+// Handles creation and editing of projects within a modal form.
 package org.example.frontend.controller;
 
 import javafx.fxml.FXML;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
 
+// Captures user input and submits project payloads to the API.
 public class ProjectFormController {
 
     @FXML

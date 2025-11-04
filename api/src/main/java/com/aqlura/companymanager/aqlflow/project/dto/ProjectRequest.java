@@ -1,3 +1,4 @@
+// Captures incoming project data from client requests.
 package com.aqlura.companymanager.aqlflow.project.dto;
 
 import com.aqlura.companymanager.aqlflow.project.ProjectStatus;
@@ -20,6 +21,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+// Mutable payload used when creating or updating projects.
 public class ProjectRequest {
 
     private Long id;

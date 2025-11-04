@@ -1,3 +1,4 @@
+// Handles login form interactions and theme switching.
 package org.example.frontend.controller;
 
 import javafx.application.Platform;
@@ -16,6 +17,7 @@ import org.example.frontend.model.UserModel;
 import java.io.IOException;
 import java.util.prefs.Preferences;
 
+// Coordinates authentication input and session creation.
 public class LoginController {
     private final Preferences prefs = Preferences.userNodeForPackage(LoginController.class);
     @FXML
@@ -85,7 +87,7 @@ public class LoginController {
     }
 
     private void syncThemeToggleIcon() {
-        themeToggleButton.setText(ThemeManager.isDarkMode() ? "☀️" : "🌙");
+        themeToggleButton.setText(ThemeManager.isDarkMode() ? "Light" : "Dark");
         themeToggleButton.setAccessibleText(ThemeManager.isDarkMode() ? "Switch to light theme" : "Switch to dark theme");
     }
 

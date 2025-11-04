@@ -1,3 +1,4 @@
+// Describes configuration details for loading JavaFX scenes.
 package org.example.frontend.util;
 
 import javafx.scene.paint.Color;
@@ -7,39 +8,35 @@ import javafx.scene.input.KeyCombination;
 import java.util.function.Consumer;
 import javafx.util.Duration;
 
-/**
- * SceneSpecs
- * Defines all customizable parameters for loading and displaying a JavaFX scene.
- * Used with SceneManager to keep scene switching flexible and declarative.
- */
+// Holds scene metadata that SceneManager uses to initialize views.
 public class SceneSpecs {
     private final String viewName;
     private final String title;
     private final int width;
     private final int height;
 
-    // Stage / window behavior
+    // Stage and window behavior.
     private final boolean resizable;
     private final boolean fullscreen;
     private final StageStyle stageStyle;
     private final Modality modality;
     private final KeyCombination fullscreenExitKey;
 
-    // Style and visuals
+    // Style and visual presentation details.
     private final Color backgroundColor;
     private final String themeStylesheet;
     private final String customCssPath;
 
-    // Animation / transitions
+    // Animation and transition metadata.
     private final boolean enableTransition;
     private final Duration transitionDuration;
     private final String transitionType; // fade, slide, zoom...
 
-    // Controller injection
+    // Controller configuration hooks.
     private final Object controllerData;
     private final Consumer<Object> onLoadedCallback;
 
-    // Builder pattern for flexibility
+    // Builder pattern for flexibility.
     private SceneSpecs(Builder builder) {
         this.viewName = builder.viewName;
         this.title = builder.title;
@@ -60,7 +57,7 @@ public class SceneSpecs {
         this.onLoadedCallback = builder.onLoadedCallback;
     }
 
-    // ✅ Getters
+    // Accessors for the stored configuration.
     public String getViewName() { return viewName; }
     public String getTitle() { return title; }
     public int getWidth() { return width; }
@@ -79,7 +76,7 @@ public class SceneSpecs {
     public Object getControllerData() { return controllerData; }
     public Consumer<Object> getOnLoadedCallback() { return onLoadedCallback; }
 
-    // ✅ Builder Pattern for clean creation
+    // Fluent builder used to assemble the configuration.
     public static class Builder {
         private String viewName;
         private String title = "";
@@ -103,7 +100,7 @@ public class SceneSpecs {
             this.viewName = viewName;
         }
 
-        // Builder setters
+        // Builder setters for optional attributes.
         public Builder title(String title) { this.title = title; return this; }
         public Builder size(int width, int height) { this.width = width; this.height = height; return this; }
         public Builder resizable(boolean resizable) { this.resizable = resizable; return this; }

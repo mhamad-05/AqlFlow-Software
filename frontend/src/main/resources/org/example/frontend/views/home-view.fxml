@@ -1,5 +1,5 @@
+<!-- Layout for home view. -->
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -41,7 +41,7 @@
                                 mnemonicParsing="false"
                                 onAction="#handleThemeToggle"
                                 styleClass="theme-toggle-button header-icon-button"
-                                text="🌙"
+                                text="Dark"
                                 StackPane.alignment="BOTTOM_LEFT">
                             <StackPane.margin>
                                 <Insets bottom="24.0" left="24.0"/>

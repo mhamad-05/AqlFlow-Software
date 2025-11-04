@@ -1,16 +1,14 @@
+// Provides basic user management endpoints.
 package com.aqlura.companymanager.aqlflow.user;
 
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
 @CrossOrigin(origins = "*")
+// Handles user CRUD actions exposed to clients.
 public class UserController {
 
     private final UserRepository repo;
@@ -21,10 +19,11 @@ public class UserController {
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
-    // 🧾 Create user (register)
+    // Registers a new user record and returns the stored entity.
     @PostMapping
-    public  User create(@Valid @RequestBody User user){
-        return  repo.save(user);
+    public User create(@Valid @RequestBody User user){
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        return repo.save(user);
     }
 
 

@@ -1,3 +1,4 @@
+// Performs additional business validations on project requests.
 package com.aqlura.companymanager.aqlflow.project.validator;
 
 import com.aqlura.companymanager.aqlflow.project.dto.ProjectRequest;
@@ -5,8 +6,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
 @Component
+// Applies domain-specific validation rules.
 public class ProjectValidator {
 
+    // Ensures date, color, icon, and tag fields meet business expectations.
     public void validate(ProjectRequest request) {
         if (request.getStartDate() != null && request.getDueDate() != null) {
             if (request.getDueDate().isBefore(request.getStartDate())) {

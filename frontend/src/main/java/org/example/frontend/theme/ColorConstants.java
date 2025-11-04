@@ -1,9 +1,11 @@
+// Defines reusable color tokens for light and dark themes.
 package org.example.frontend.theme;
 
 import javafx.scene.paint.Color;
 
 import java.util.Map;
 
+// Utility class holding theme color mappings.
 public final class ColorConstants {
     private ColorConstants() {}
 

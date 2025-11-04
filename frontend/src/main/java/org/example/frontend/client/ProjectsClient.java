@@ -1,3 +1,4 @@
+// Communicates with the backend project endpoints.
 package org.example.frontend.client;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -19,6 +20,7 @@ import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 
+// Provides static helpers for retrieving and mutating project data.
 public final class ProjectsClient {
 
     private static final String BASE_URL = "http://localhost:8081/api/projects";
@@ -32,6 +34,7 @@ public final class ProjectsClient {
     private ProjectsClient() {
     }
 
+    // Loads a filtered list of projects from the API.
     public static List<Project> fetchProjects(String search, String status, String owner, String category, String sort) {
         try {
             String query = buildQuery(search, status, owner, category, sort);
@@ -45,6 +48,7 @@ public final class ProjectsClient {
         }
     }
 
+    // Retrieves aggregate project metrics for dashboards.
     public static ProjectSummary fetchSummary(String search, String status, String owner, String category) {
         try {
             String query = buildQuery(search, status, owner, category, null);
@@ -58,6 +62,7 @@ public final class ProjectsClient {
         }
     }
 
+    // Fetches a single project by identifier.
     public static Project fetchProject(long id) {
         try {
             HttpRequest request = requestBuilder(BASE_URL + "/" + id).GET().build();
@@ -70,6 +75,7 @@ public final class ProjectsClient {
         }
     }
 
+    // Creates a new project entry on the backend.
     public static Project createProject(ProjectRequest payload) {
         try {
             String body = MAPPER.writeValueAsString(payload);
@@ -86,6 +92,7 @@ public final class ProjectsClient {
         }
     }
 
+    // Updates an existing project using the provided payload.
     public static Project updateProject(long id, ProjectRequest payload) {
         try {
             String body = MAPPER.writeValueAsString(payload);
@@ -102,6 +109,7 @@ public final class ProjectsClient {
         }
     }
 
+    // Removes a project by identifier.
     public static void deleteProject(long id) {
         try {
             HttpRequest request = requestBuilder(BASE_URL + "/" + id)
@@ -117,6 +125,7 @@ public final class ProjectsClient {
         }
     }
 
+    // Downloads a project export in PDF format.
     public static byte[] downloadProjectPdf(long id) {
         try {
             HttpRequest request = requestBuilder(BASE_URL + "/" + id + "/export").GET().build();
@@ -131,6 +140,7 @@ public final class ProjectsClient {
         }
     }
 
+    // Builds the query string based on filters and sorting.
     private static String buildQuery(String search, String status, String owner, String category, String sort) {
         StringBuilder builder = new StringBuilder();
         builder.append("?");
@@ -155,6 +165,7 @@ public final class ProjectsClient {
         return builder.toString().replaceFirst("&", "");
     }
 
+    // Appends a single encoded parameter to the query builder.
     private static void appendQuery(StringBuilder builder, String key, String value) {
         builder.append("&")
                 .append(URLEncoder.encode(key, StandardCharsets.UTF_8))
@@ -162,6 +173,7 @@ public final class ProjectsClient {
                 .append(URLEncoder.encode(value, StandardCharsets.UTF_8));
     }
 
+    // Prepares a request builder with shared headers and timeouts.
     private static HttpRequest.Builder requestBuilder(String url) {
         HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(url))
                 .timeout(Duration.ofSeconds(10));
@@ -172,6 +184,7 @@ public final class ProjectsClient {
         return builder;
     }
 
+    // Verifies response status codes and throws on failure.
     private static void ensureSuccess(HttpResponse<?> response) {
         if (response.statusCode() >= 200 && response.statusCode() < 300) {
             return;
@@ -179,6 +192,7 @@ public final class ProjectsClient {
         throw new IllegalStateException("Request failed with status " + response.statusCode());
     }
 
+    // Restores the interrupt flag when interruptions occur.
     private static void handleInterrupted(Exception e) {
         if (e instanceof InterruptedException) {
             Thread.currentThread().interrupt();

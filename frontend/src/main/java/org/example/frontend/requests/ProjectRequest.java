@@ -1,3 +1,4 @@
+// Encapsulates the payload sent when creating or updating projects.
 package org.example.frontend.requests;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -9,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
+// Data transfer object used to submit project changes.
 public class ProjectRequest {
     private Long id;
     private String projectCode;
@@ -29,6 +31,7 @@ public class ProjectRequest {
     private String accentColor;
     private List<String> tags = new ArrayList<>();
 
+    // Builds a request object from an existing project model.
     public static ProjectRequest from(Project project) {
         ProjectRequest request = new ProjectRequest();
         request.setId(project.getId());

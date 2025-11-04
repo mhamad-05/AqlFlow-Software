@@ -1,3 +1,4 @@
+// Maps the project aggregate to the database schema.
 package com.aqlura.companymanager.aqlflow.project;
 
 import jakarta.persistence.CollectionTable;
@@ -37,6 +38,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+// Represents a project tracked by the management platform.
 public class Project {
 
     @Id
@@ -116,6 +118,7 @@ public class Project {
     private LocalDateTime updatedAt;
 
     @PrePersist
+    // Initializes timestamps and default progress on insert.
     void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = createdAt;
@@ -125,6 +128,7 @@ public class Project {
     }
 
     @PreUpdate
+    // Refreshes the update timestamp on every modification.
     void onUpdate() {
         updatedAt = LocalDateTime.now();
     }

@@ -1,3 +1,4 @@
+// Renders a project summary card within list views.
 package org.example.frontend.controller;
 
 import javafx.fxml.FXML;
@@ -10,6 +11,7 @@ import org.example.frontend.model.Project;
 
 import java.util.function.Consumer;
 
+// Binds project details to the card template and notifies on click.
 public class ProjectCardController {
 
     @FXML
@@ -51,10 +53,10 @@ public class ProjectCardController {
     private Project project;
     private Consumer<Project> onOpenDetail;
 
+    // Populates the card with details from the provided project.
     public void setProject(Project project) {
-        System.out.println(project.getName());
         this.project = project;
-        projectIcon.setText(project.getIcon() != null ? project.getIcon() : "🚀");
+        projectIcon.setText(project.getIcon() != null ? project.getIcon() : "•");
         projectTitle.setText(project.getName());
         projectStatus.setText(project.getStatusDisplay());
         String subtitle = formatSubtitle(project.getHeadline());
@@ -93,6 +95,7 @@ public class ProjectCardController {
         return trimmed.substring(0, 69).trim() + "…";
     }
 
+    // Registers a callback that opens the detailed view when tapped.
     public void setOnOpenDetail(Consumer<Project> onOpenDetail) {
         this.onOpenDetail = onOpenDetail;
     }
